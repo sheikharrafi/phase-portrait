@@ -6,9 +6,10 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node --check server.js && node --check lib/seo.js && node --check public/math.js && node --check public/app.js && node --check public/theme-init.js",
-    "lint": "node --check server.js && node --check lib/seo.js && node --check public/math.js && node --check public/app.js && node --check public/theme-init.js",
-    "test": "node --test tests/*.test.js"
+    "build": "node --check server.js && node --check lib/seo.js && node --check scripts/submit-indexnow.js && node --check public/math.js && node --check public/app.js && node --check public/theme-init.js",
+    "lint": "node --check server.js && node --check lib/seo.js && node --check scripts/submit-indexnow.js && node --check public/math.js && node --check public/app.js && node --check public/theme-init.js",
+    "test": "node --test tests/*.test.js",
+    "indexnow": "node scripts/submit-indexnow.js"
   },
   "dependencies": {
     "express": "^5.3.0"

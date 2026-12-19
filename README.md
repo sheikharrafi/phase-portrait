@@ -96,6 +96,17 @@ Copy `.env.example` to `.env` when deploying with Node (`server.js`):
 - **Node.js Hosting (Recommended):** Run `npm start` (`node server.js`). Serves hardened security headers (CSP, HSTS, `nosniff`), dynamic canonical/OG/JSON-LD injection, ETag revalidation, and dynamic SEO endpoints (`/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/manifest.webmanifest`, `/.well-known/ard.json`).
 - **Static Hosting (GitHub Pages / Cloudflare Pages / Netlify / Vercel):** Deploy the `public/` directory. Pre-generated static `sitemap.xml`, `robots.txt`, `llms.txt`, `manifest.webmanifest`, and `.well-known/ard.json` files are included so crawlers receive valid XML/JSON/text without hitting SPA fallbacks.
 
+### IndexNow (Bing / Yandex / Seznam / Naver)
+
+1. Generate a key at [Bing IndexNow Get Started](https://www.bing.com/indexnow/getstarted).
+2. Host a UTF-8 file at `public/<YOUR_KEY>.txt` containing only `<YOUR_KEY>` (or set `INDEXNOW_KEY` on Node hosting, which serves `/<YOUR_KEY>.txt` automatically).
+3. Submit all URLs to `api.indexnow.org` after deploying:
+   ```bash
+   INDEXNOW_KEY=<YOUR_KEY> APP_URL=https://phaselab.skrafi.dev npm run indexnow
+   ```
+   *(If your domain uses Cloudflare, you can also enable **Crawler Hints** directly in Cloudflare.)*
+4. Confirm submitted URLs in [Bing Webmaster Tools](https://www.bing.com/webmasters).
+
 ---
 
 ## Project Structure
