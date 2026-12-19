@@ -1,0 +1,17 @@
+{
+  "name": "PhaseLab — Interactive 2D & 3D Phase Portrait Plotter",
+  "short_name": "PhaseLab",
+  "description": "Plot 2D and 3D phase portraits, vector fields, nullclines, eigenvalues, and ODE trajectories in real time. Free interactive dynamical systems tool with RK4.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f8f8",
+  "theme_color": "#2d7049",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

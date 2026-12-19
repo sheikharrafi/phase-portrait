@@ -1,0 +1,26 @@
+# PhaseLab
+
+> Plot 2D and 3D phase portraits, vector fields, nullclines, eigenvalues, and ODE trajectories in real time. Free interactive dynamical systems tool with RK4.
+
+## Core Capabilities
+- Interactive 2×2 and 3×3 linear ODE phase portrait plotting with exact eigenvalues, eigenvectors, Wronskian, generalized eigenbasis, and Poincaré (Tr, Det) stability diagram.
+- Custom nonlinear ODE system plotter with forward/backward RK4 integration, direction vector field, and marching-squares nullclines.
+- Parametric solution family plotter X(t) with interactive c₁, c₂, c₃ integration constant sliders.
+- 3D phase space viewer with inertial orbit, plane projections (Iso, XY, XZ, YZ), and Lorenz/Rössler attractors.
+- High-DPI PNG export, shareable deep-link URLs, algebraic report copy, and local saved history.
+
+## Direct Example Links
+- [Stable Node (Sink) Phase Portrait](https://phaselab.skrafi.dev/?preset=2_sink): Interactive 2D phase portrait of a stable node (sink) with negative real eigenvalues, eigenvector lines, and Poincaré trace-determinant classification.
+- [Saddle Point Phase Portrait Plotter](https://phaselab.skrafi.dev/?preset=2_saddle): Explore a 2D saddle point phase portrait with opposite-sign eigenvalues, stable and unstable manifolds, vector field arrows, and RK4 trajectories.
+- [Stable Spiral (Focus) Phase Portrait](https://phaselab.skrafi.dev/?preset=2_spiral_sink): Plot a damped spiral sink phase portrait driven by complex conjugate eigenvalues with negative real part, live particle tracers, and exact general solution.
+- [Center & Closed Orbits Phase Portrait](https://phaselab.skrafi.dev/?preset=2_center): Visualize purely imaginary eigenvalues and closed harmonic orbits in a 2D phase portrait with direction fields and live trajectory animation.
+- [Van der Pol Oscillator Phase Portrait](https://phaselab.skrafi.dev/?preset=2_vdp): Simulate the nonlinear Van der Pol oscillator limit cycle with 4th-order Runge-Kutta integration, nullclines, and interactive initial condition seeding.
+- [Lotka-Volterra Predator-Prey Phase Portrait](https://phaselab.skrafi.dev/?preset=2_lotka): Interactive Lotka-Volterra predator-prey phase portrait showing closed population cycles, nullclines, and vector field flow.
+- [Damped Pendulum Phase Portrait](https://phaselab.skrafi.dev/?preset=2_pend): Analyze the nonlinear damped pendulum in phase space with separatrix behavior, saddle points, and spiral equilibria.
+- [Duffing Oscillator Phase Portrait](https://phaselab.skrafi.dev/?preset=2_duffing): Explore double-well potential trajectories of the damped Duffing oscillator using real-time RK4 phase plane integration.
+- [3D Lorenz Attractor Phase Space](https://phaselab.skrafi.dev/?preset=3_lorenz): Orbit the chaotic 3D Lorenz attractor in interactive phase space with smooth inertial rotation, preset views, and high-DPI PNG export.
+- [3D Rössler Attractor Phase Space](https://phaselab.skrafi.dev/?preset=3_rossler): Inspect the 3D Rössler spiral attractor with real-time RK4 trajectories, vector lattice overlay, and camera plane presets.
+- [3D Spiral Saddle (Shilnikov) Phase Space](https://phaselab.skrafi.dev/?preset=3_shilnikov): Visualize a 3D linear spiral saddle with complex conjugate contracting plane and unstable axial eigenvector.
+
+## Sitemap
+- https://phaselab.skrafi.dev/sitemap.xml
