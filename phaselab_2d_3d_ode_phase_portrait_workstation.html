@@ -1,0 +1,3635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhaseLab — 2D & 3D Dynamical Systems Workstation</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & PRECISION SCIENTIFIC THEME SYSTEM
+       Zero external dependencies for instant cold boot & locked 60fps performance
+       ========================================================================== */
+    :root {
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+      /* Daylight Paper Theme (Default) */
+      --bg-canvas: #ffffff;
+      --bg-panel: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-hover: #e2e8f0;
+      --border-hairline: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      /* Scientific Instrument Accents */
+      --accent-cobalt: #0066cc;
+      --accent-cobalt-soft: rgba(0, 102, 204, 0.1);
+      --accent-crimson: #dc2626;
+      --accent-crimson-soft: rgba(220, 38, 38, 0.1);
+      --accent-emerald: #059669;
+      --accent-emerald-soft: rgba(5, 150, 105, 0.1);
+      --accent-amber: #d97706;
+      --accent-amber-soft: rgba(217, 119, 6, 0.12);
+
+      --grid-minor: rgba(203, 213, 225, 0.45);
+      --grid-major: rgba(148, 163, 184, 0.45);
+      --axis-line: #334155;
+      --shadow-dock: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --shadow-drawer: -12px 0 32px -8px rgba(15, 23, 42, 0.12);
+    }
+
+    html[data-theme="dark"] {
+      /* Midnight Slate Theme */
+      --bg-canvas: #0b0f17;
+      --bg-panel: #111827;
+      --bg-surface: #161f30;
+      --bg-subtle: #1e293b;
+      --bg-hover: #293548;
+      --border-hairline: #1e293b;
+      --border-strong: #334155;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --accent-cobalt: #38bdf8;
+      --accent-cobalt-soft: rgba(56, 189, 248, 0.14);
+      --accent-crimson: #f87171;
+      --accent-crimson-soft: rgba(248, 113, 113, 0.14);
+      --accent-emerald: #34d399;
+      --accent-emerald-soft: rgba(52, 211, 153, 0.14);
+      --accent-amber: #fbbf24;
+      --accent-amber-soft: rgba(251, 191, 36, 0.15);
+
+      --grid-minor: rgba(30, 41, 59, 0.55);
+      --grid-major: rgba(51, 65, 85, 0.65);
+      --axis-line: #94a3b8;
+      --shadow-dock: 0 10px 28px -4px rgba(0, 0, 0, 0.55);
+      --shadow-drawer: -12px 0 32px -8px rgba(0, 0, 0, 0.6);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .mono, .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+    /* ==========================================================================
+       APP SHELL & TOP INSTRUMENT HEADER
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    .topbar {
+      height: 48px;
+      min-height: 48px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      gap: 10px;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-cobalt);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Sliding Segmented Controls (Telegram Desktop tactile feel) */
+    .seg-control {
+      position: relative;
+      display: inline-grid;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: 7px;
+      padding: 2px;
+      user-select: none;
+    }
+
+    .seg-control.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .seg-control.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .seg-pill {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      left: 2px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 5px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+      transition: transform 0.28s var(--ease-spring), width 0.28s var(--ease-spring);
+      pointer-events: none;
+    }
+
+    .seg-btn {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s var(--ease-spring);
+    }
+
+    .seg-btn.active {
+      color: var(--text-primary);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s var(--ease-spring), border-color 0.16s var(--ease-spring), transform 0.12s var(--ease-spring);
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent-cobalt);
+      border-color: var(--accent-cobalt);
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .btn-primary {
+      color: #06121e;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      background: var(--accent-cobalt);
+      border-color: var(--accent-cobalt);
+    }
+
+    .btn-icon {
+      width: 30px;
+      padding: 0;
+    }
+
+    .badge-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 99px;
+      background: var(--accent-cobalt-soft);
+      color: var(--accent-cobalt);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       WORKSPACE SPLIT LAYOUT
+       ========================================================================== */
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .inspector-pane {
+      width: 415px;
+      min-width: 415px;
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow-y: auto;
+      z-index: 15;
+    }
+
+    .pane-section {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    /* Select & Inputs */
+    .select-input, .text-input {
+      width: 100%;
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 12px;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .select-input:focus, .text-input:focus {
+      border-color: var(--accent-cobalt);
+      box-shadow: 0 0 0 2px var(--accent-cobalt-soft);
+    }
+
+    /* Matrix Bracket Grid */
+    .matrix-editor {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+
+    .matrix-lhs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .vec-bracket {
+      border-left: 1.5px solid var(--text-primary);
+      border-right: 1.5px solid var(--text-primary);
+      border-radius: 4px;
+      padding: 3px 6px;
+      text-align: center;
+      line-height: 1.35;
+      font-size: 11.5px;
+      color: var(--text-primary);
+    }
+
+    .matrix-bracket-box {
+      position: relative;
+      padding: 6px 8px;
+      border-left: 2px solid var(--text-primary);
+      border-right: 2px solid var(--text-primary);
+      border-radius: 6px;
+      background: var(--bg-panel);
+    }
+
+    .matrix-grid {
+      display: grid;
+      gap: 6px;
+    }
+
+    .matrix-grid.dim-2 { grid-template-columns: repeat(2, 68px); }
+    .matrix-grid.dim-3 { grid-template-columns: repeat(3, 56px); }
+
+    .mat-cell {
+      width: 100%;
+      height: 32px;
+      text-align: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .mat-cell:focus {
+      border-color: var(--accent-cobalt);
+      box-shadow: 0 0 0 2px var(--accent-cobalt-soft);
+    }
+
+    /* Remove number input spinners for clean CAD look */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] { -moz-appearance: textfield; }
+
+    .util-row {
+      display: flex;
+      gap: 5px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .util-btn {
+      flex: 1;
+      height: 26px;
+      font-size: 11px;
+      padding: 0 6px;
+    }
+
+    /* Equation & Solution Rows */
+    .eq-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .eq-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .eq-prefix {
+      width: 52px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* Sliders for c1, c2, c3 in Solution Mode */
+    .slider-panel {
+      margin-top: 9px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+    }
+
+    .slider-row label {
+      width: 24px;
+      font-weight: 700;
+      color: var(--accent-amber);
+    }
+
+    .slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent-amber);
+      cursor: pointer;
+      height: 4px;
+    }
+
+    .slider-val {
+      width: 38px;
+      text-align: right;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Diagnostics & Algebraic Cards */
+    .status-banner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      font-weight: 600;
+      font-size: 12px;
+      margin-bottom: 9px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .status-stable { border-color: var(--accent-emerald); background: var(--accent-emerald-soft); color: var(--accent-emerald); }
+    .status-stable .status-dot { background: var(--accent-emerald); }
+
+    .status-unstable { border-color: var(--accent-crimson); background: var(--accent-crimson-soft); color: var(--accent-crimson); }
+    .status-unstable .status-dot { background: var(--accent-crimson); }
+
+    .status-neutral { border-color: var(--accent-amber); background: var(--accent-amber-soft); color: var(--accent-amber); }
+    .status-neutral .status-dot { background: var(--accent-amber); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 9px;
+    }
+
+    .kpi-box {
+      padding: 6px 4px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      text-align: center;
+    }
+
+    .kpi-title {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .kpi-val {
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 2px;
+      color: var(--text-primary);
+    }
+
+    .algebra-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 7px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 9px;
+    }
+
+    .alg-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .alg-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .alg-key {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .alg-val {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-word;
+      line-height: 1.45;
+    }
+
+    .gensol-box {
+      background: var(--accent-cobalt-soft);
+      border: 1px solid rgba(0, 102, 204, 0.25);
+      border-radius: 7px;
+      padding: 8px 10px;
+      margin-bottom: 9px;
+    }
+
+    .gensol-box .alg-key {
+      color: var(--accent-cobalt);
+      margin-bottom: 3px;
+    }
+
+    /* Poincare Diagram Box */
+    .poincare-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 7px;
+      padding: 8px 10px;
+    }
+
+    /* Seed & Layer Controls */
+    .seed-row {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .seed-input {
+      width: 100%;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-align: center;
+    }
+
+    .toggles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .toggle-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .toggle-chip:hover {
+      border-color: var(--border-strong);
+    }
+
+    .toggle-chip input {
+      accent-color: var(--accent-cobalt);
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       VIEWPORT CANVAS & TELEMETRY OVERLAYS
+       ========================================================================== */
+    .viewport-pane {
+      flex: 1;
+      position: relative;
+      height: 100%;
+      background: var(--bg-canvas);
+      overflow: hidden;
+    }
+
+    canvas#simCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .hud-top-left {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+      max-width: calc(100% - 170px);
+    }
+
+    .hud-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      border-radius: 7px;
+      padding: 6px 10px;
+      box-shadow: var(--shadow-dock);
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hud-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--text-secondary);
+    }
+
+    .hud-line strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .hud-hint {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      border-radius: 5px;
+      padding: 3px 8px;
+      width: fit-content;
+    }
+
+    .hud-top-right {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cam-group {
+      display: flex;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      border-radius: 7px;
+      overflow: hidden;
+      box-shadow: var(--shadow-dock);
+    }
+
+    .cam-btn {
+      height: 28px;
+      padding: 0 8px;
+      border: none;
+      border-right: 1px solid var(--border-hairline);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .cam-btn:last-child { border-right: none; }
+    .cam-btn:hover { background: var(--bg-subtle); color: var(--text-primary); }
+
+    /* Floating Bottom Playback Dock */
+    .playback-dock {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-dock);
+      max-width: calc(100% - 24px);
+      z-index: 20;
+    }
+
+    .time-scrubber {
+      width: 110px;
+      accent-color: var(--accent-cobalt);
+      cursor: pointer;
+      height: 4px;
+    }
+
+    .speed-btn {
+      height: 24px;
+      padding: 0 6px;
+      font-size: 10.5px;
+      font-family: var(--font-mono);
+    }
+
+    .dock-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--border-hairline);
+    }
+
+    /* ==========================================================================
+       SLIDE-OVER LOCAL HISTORY DRAWER
+       ========================================================================== */
+    .history-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s var(--ease-spring);
+      z-index: 40;
+    }
+
+    .history-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .history-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 360px;
+      max-width: 92vw;
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-drawer);
+      transform: translateX(102%);
+      transition: transform 0.32s var(--ease-spring);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .history-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      height: 48px;
+      padding: 0 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hist-item {
+      padding: 9px 10px;
+      border-radius: 7px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      cursor: pointer;
+      transition: border-color 0.16s ease, transform 0.14s var(--ease-spring);
+    }
+
+    .hist-item:hover {
+      border-color: var(--accent-cobalt);
+    }
+
+    .hist-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .hist-formula {
+      font-size: 11px;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hist-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .hist-actions {
+      display: flex;
+      gap: 4px;
+    }
+
+    .mini-icon-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
+
+    .mini-icon-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .mini-icon-btn.pinned {
+      color: var(--accent-amber);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 62px;
+      right: 16px;
+      padding: 7px 12px;
+      border-radius: 6px;
+      background: var(--text-primary);
+      color: var(--bg-canvas);
+      font-size: 11.5px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s var(--ease-spring);
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden { display: none !important; }
+
+    /* ==========================================================================
+       RESPONSIVE MOBILE & TABLET ADAPTATIONS
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .app-shell {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+      }
+      .workspace {
+        flex-direction: column;
+        overflow: visible;
+      }
+      .inspector-pane {
+        width: 100%;
+        min-width: 100%;
+        height: auto;
+        max-height: none;
+        border-right: none;
+        border-bottom: 1px solid var(--border-hairline);
+        order: 2;
+      }
+      .viewport-pane {
+        width: 100%;
+        height: 62vh;
+        min-height: 380px;
+        order: 1;
+      }
+      .brand-sub { display: none; }
+      .time-scrubber { width: 72px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Instrument Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M3 12h18M12 3v18M4.5 19.5C8 14 10 12 12 12s4-2 7.5-7.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">PhaseLab</div>
+          <div class="brand-sub">ODE &amp; Dynamical Systems Workstation</div>
+        </div>
+      </div>
+
+      <!-- 2x2 vs 3x3 Dimension Segmented Switch -->
+      <div class="seg-control cols-2" id="dimControl" role="tablist" aria-label="System Dimension">
+        <div class="seg-pill" id="dimPill"></div>
+        <button class="seg-btn active" data-dim="2" role="tab">2×2 System (2D)</button>
+        <button class="seg-btn" data-dim="3" role="tab">3×3 System (3D)</button>
+      </div>
+
+      <!-- Right Action Bar -->
+      <div class="top-actions">
+        <button class="btn" id="copyReportBtn" title="Copy full algebraic analysis report">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+          </svg>
+          <span>Report</span>
+        </button>
+
+        <button class="btn" id="exportPngBtn" title="Export high-resolution PNG snapshot">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>PNG</span>
+        </button>
+
+        <button class="btn" id="historyBtn" title="Open local evaluation history">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round"/>
+          </svg>
+          <span>History</span>
+          <span class="badge-count num" id="historyBadge">0</span>
+        </button>
+
+        <button class="btn btn-icon" id="themeBtn" title="Switch Daylight Paper / Midnight Slate theme" aria-label="Toggle Theme">
+          <svg id="iconMoon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+          <svg id="iconSun" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace -->
+    <div class="workspace">
+      <!-- Left Inspector & Analytical Workbench -->
+      <aside class="inspector-pane">
+
+        <!-- Section 1: Curated Presets -->
+        <div class="pane-section">
+          <div class="section-header">
+            <span class="section-label">Curated System Presets</span>
+            <span class="mono" style="font-size:10.5px; color:var(--text-muted);" id="presetHint">2D Library</span>
+          </div>
+          <select id="presetSelect" class="select-input"></select>
+        </div>
+
+        <!-- Section 2: Input Mode Selector & Editors -->
+        <div class="pane-section">
+          <div class="seg-control cols-3" id="modeControl" style="width:100%;">
+            <div class="seg-pill" id="modePill"></div>
+            <button class="seg-btn active" data-mode="matrix">Matrix Ẋ=AX</button>
+            <button class="seg-btn" data-mode="equations">Equations</button>
+            <button class="seg-btn" data-mode="solution">Solution X(t)</button>
+          </div>
+
+          <!-- Mode A: Matrix System Editor -->
+          <div id="panelMatrix">
+            <div class="matrix-editor">
+              <div class="matrix-lhs mono">
+                <span>d/dt</span>
+                <div class="vec-bracket" id="lhsVec">
+                  <div>x</div>
+                  <div>y</div>
+                </div>
+                <span>=</span>
+              </div>
+
+              <div class="matrix-bracket-box">
+                <div class="matrix-grid dim-2" id="matrixGrid"></div>
+              </div>
+
+              <div class="vec-bracket mono" id="rhsVec">
+                <div>x</div>
+                <div>y</div>
+              </div>
+            </div>
+
+            <div class="util-row">
+              <button class="btn util-btn mono" id="btnNegateA" title="Negate matrix (-A)">-A</button>
+              <button class="btn util-btn mono" id="btnTransposeA" title="Transpose matrix (Aᵀ)">Aᵀ</button>
+              <button class="btn util-btn" id="btnRandomA" title="Generate random integer matrix">Random</button>
+              <button class="btn util-btn" id="btnResetA" title="Reset to default canonical matrix">Reset</button>
+            </div>
+          </div>
+
+          <!-- Mode B: Custom ODE Equations Editor -->
+          <div id="panelEquations" class="hidden">
+            <div class="eq-group">
+              <div class="eq-row">
+                <span class="eq-prefix mono">dx/dt =</span>
+                <input type="text" id="inDx" class="text-input mono" value="-x" />
+              </div>
+              <div class="eq-row">
+                <span class="eq-prefix mono">dy/dt =</span>
+                <input type="text" id="inDy" class="text-input mono" value="-2*y" />
+              </div>
+              <div class="eq-row hidden" id="rowDz">
+                <span class="eq-prefix mono">dz/dt =</span>
+                <input type="text" id="inDz" class="text-input mono" value="-3*z" />
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; gap:8px;">
+              <span id="eqError" style="font-size:11px; color:var(--accent-emerald); font-weight:600;">Ready</span>
+              <button class="btn btn-primary" id="btnPlotEq">Apply &amp; Plot</button>
+            </div>
+          </div>
+
+          <!-- Mode C: Direct Parametric Solution X(t) Editor -->
+          <div id="panelSolution" class="hidden">
+            <div class="eq-group">
+              <div class="eq-row">
+                <span class="eq-prefix mono">x(t) =</span>
+                <input type="text" id="inSolX" class="text-input mono" value="c1*exp(-t)" />
+              </div>
+              <div class="eq-row">
+                <span class="eq-prefix mono">y(t) =</span>
+                <input type="text" id="inSolY" class="text-input mono" value="c2*exp(-2*t)" />
+              </div>
+              <div class="eq-row hidden" id="rowSolZ">
+                <span class="eq-prefix mono">z(t) =</span>
+                <input type="text" id="inSolZ" class="text-input mono" value="c3*exp(-3*t)" />
+              </div>
+            </div>
+
+            <div class="slider-panel">
+              <div class="slider-row">
+                <label class="mono" for="sliderC1">c₁</label>
+                <input type="range" id="sliderC1" min="-4" max="4" step="0.1" value="2.0" />
+                <span class="slider-val num" id="valC1">2.0</span>
+              </div>
+              <div class="slider-row">
+                <label class="mono" for="sliderC2">c₂</label>
+                <input type="range" id="sliderC2" min="-4" max="4" step="0.1" value="2.5" />
+                <span class="slider-val num" id="valC2">2.5</span>
+              </div>
+              <div class="slider-row hidden" id="rowSliderC3">
+                <label class="mono" for="sliderC3">c₃</label>
+                <input type="range" id="sliderC3" min="-4" max="4" step="0.1" value="1.5" />
+                <span class="slider-val num" id="valC3">1.5</span>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; gap:8px;">
+              <span id="solError" style="font-size:11px; color:var(--accent-emerald); font-weight:600;">Parametric family active</span>
+              <button class="btn btn-primary" id="btnPlotSol">Update Curves</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Matrix A Algebraic Diagnostics & Stability -->
+        <div class="pane-section" id="diagnosticsSection">
+          <div class="section-header">
+            <span class="section-label">Matrix A Diagnostics &amp; Stability</span>
+            <span class="mono" style="font-size:10.5px; color:var(--text-muted);" id="diagDimTag">2×2</span>
+          </div>
+
+          <div class="status-banner status-stable" id="stabilityBanner">
+            <span class="status-dot"></span>
+            <span id="stabilityLabel">Stable Node (Sink) — Asymptotically Stable</span>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-title">Trace Tr(A)</div>
+              <div class="kpi-val num" id="kpiTrace">-3</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-title">Det det(A)</div>
+              <div class="kpi-val num" id="kpiDet">2</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-title" id="kpiThirdTitle">Disc Δ</div>
+              <div class="kpi-val num" id="kpiThirdVal">1</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-title">Rank / Null</div>
+              <div class="kpi-val num" id="kpiRankNull">2 / 0</div>
+            </div>
+          </div>
+
+          <div class="algebra-card">
+            <div class="alg-row">
+              <span class="alg-key">Characteristic Polynomial</span>
+              <span class="alg-val mono" id="algCharPoly">λ² + 3λ + 2 = 0</span>
+            </div>
+            <div class="alg-row">
+              <span class="alg-key">Eigenvalues (λ)</span>
+              <span class="alg-val mono" id="algEigenvals">λ₁ = -1, λ₂ = -2</span>
+            </div>
+            <div class="alg-row">
+              <span class="alg-key">Eigenvectors / Generalized Basis</span>
+              <span class="alg-val mono" id="algEigenvecs">v₁ = (1, 0)ᵀ, v₂ = (0, 1)ᵀ</span>
+            </div>
+            <div class="alg-row">
+              <span class="alg-key">Wronskian W(t) &amp; Independence</span>
+              <span class="alg-val mono" id="algWronskian">W(t) = 1·e^(-3t) ≠ 0 (Linearly Independent)</span>
+            </div>
+            <div class="alg-row">
+              <span class="alg-key">Equilibrium Set (AX = 0)</span>
+              <span class="alg-val mono" id="algEquilibrium">Isolated Origin: (0, 0)ᵀ</span>
+            </div>
+          </div>
+
+          <div class="gensol-box">
+            <div class="alg-key">Symbolic General Solution X(t)</div>
+            <div class="alg-val mono" id="algGenSol">X(t) = c₁(1, 0)ᵀe^(-t) + c₂(0, 1)ᵀe^(-2t)</div>
+          </div>
+
+          <!-- 2D Poincare Trace-Determinant Plane Diagram -->
+          <div class="poincare-card" id="poincareCard">
+            <div class="section-header" style="margin-bottom:4px;">
+              <span class="section-label">Poincaré (Tr, Det) Stability Plane</span>
+              <span class="mono" style="font-size:10px; color:var(--text-muted);" id="poincareCoords">(-3, 2)</span>
+            </div>
+            <svg id="poincareSvg" viewBox="0 0 260 120" width="100%" height="112" style="display:block;">
+              <!-- Region labels -->
+              <text x="195" y="106" font-size="8.5" fill="var(--text-muted)" font-family="monospace">Saddle (Δ₀&lt;0)</text>
+              <text x="14" y="22" font-size="8" fill="var(--accent-emerald)" font-family="monospace">Spiral Sink</text>
+              <text x="184" y="22" font-size="8" fill="var(--accent-crimson)" font-family="monospace">Spiral Source</text>
+              <text x="10" y="72" font-size="8" fill="var(--accent-emerald)" font-family="monospace">Sink</text>
+              <text x="208" y="72" font-size="8" fill="var(--accent-crimson)" font-family="monospace">Source</text>
+              <!-- Axes: origin at (130, 82) -->
+              <line x1="8" y1="82" x2="252" y2="82" stroke="var(--border-strong)" stroke-width="1"/>
+              <line x1="130" y1="6" x2="130" y2="115" stroke="var(--border-strong)" stroke-width="1"/>
+              <!-- Parabola det = Tr^2 / 4 -->
+              <path d="M 30 12 Q 130 152 230 12" fill="none" stroke="var(--accent-cobalt)" stroke-width="1.3" stroke-dasharray="3 2"/>
+              <text x="236" y="78" font-size="8.5" fill="var(--text-muted)" font-family="monospace">Tr</text>
+              <text x="134" y="14" font-size="8.5" fill="var(--text-muted)" font-family="monospace">Det</text>
+              <!-- Live Operating Point Marker -->
+              <circle id="poincareDot" cx="95" cy="58" r="4.5" fill="var(--accent-amber)" stroke="var(--bg-surface)" stroke-width="1.5"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Custom / Solution Mode Info Card -->
+        <div class="pane-section hidden" id="nonMatrixNote">
+          <div class="section-header">
+            <span class="section-label" id="nonMatrixTitle">Numerical RK4 Integration</span>
+          </div>
+          <p style="font-size:11.5px; color:var(--text-secondary); line-height:1.5;" id="nonMatrixDesc">
+            Click anywhere on the viewport to seed custom initial conditions, or toggle Nullclines to inspect horizontal and vertical tangent loci.
+          </p>
+        </div>
+
+        <!-- Section 4: Initial Condition Seeder & Display Layers -->
+        <div class="pane-section">
+          <div class="section-header">
+            <span class="section-label">Seed Trajectory &amp; Visual Layers</span>
+          </div>
+
+          <div class="seed-row" id="seedRow">
+            <input type="number" step="any" id="seedX" class="seed-input" value="1.5" placeholder="x₀" title="Initial x₀" />
+            <input type="number" step="any" id="seedY" class="seed-input" value="2.0" placeholder="y₀" title="Initial y₀" />
+            <input type="number" step="any" id="seedZ" class="seed-input hidden" value="1.5" placeholder="z₀" title="Initial z₀" />
+            <button class="btn btn-primary" id="btnAddSeed" style="height:28px; padding:0 10px;">+ Seed</button>
+          </div>
+
+          <div class="toggles-grid">
+            <label class="toggle-chip">
+              <input type="checkbox" id="chkAuto" checked />
+              <span>Auto-Fill Family</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="chkField" checked />
+              <span>Vector Field</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="chkEigen" checked />
+              <span>Eigenvectors</span>
+            </label>
+            <label class="toggle-chip" id="wrapNullclines">
+              <input type="checkbox" id="chkNull" />
+              <span>Nullclines</span>
+            </label>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Interactive Viewport -->
+      <main class="viewport-pane">
+        <canvas id="simCanvas"></canvas>
+
+        <!-- Top-Left Live Telemetry HUD -->
+        <div class="hud-top-left">
+          <div class="hud-card mono num">
+            <div class="hud-line" id="hudPrimaryLine">
+              <span>Cursor: <strong id="hudCursor">(0.00, 0.00)</strong></span>
+              <span>Ẋ: <strong id="hudVel" style="color:var(--accent-cobalt);">(0.00, 0.00)</strong></span>
+            </div>
+            <div class="hud-line">
+              <span>Tracer: <strong id="hudTracer" style="color:var(--accent-emerald);">t = 0.00 → (0.00, 0.00)</strong></span>
+            </div>
+          </div>
+          <div class="hud-hint" id="hudHint">
+            Click canvas to seed • Drag to pan • Scroll to zoom • Space: Play/Pause
+          </div>
+        </div>
+
+        <!-- Top-Right Camera / View Controls -->
+        <div class="hud-top-right">
+          <div class="cam-group hidden" id="cam3dPresets">
+            <button class="cam-btn" data-cam="iso">Iso</button>
+            <button class="cam-btn" data-cam="xy">XY</button>
+            <button class="cam-btn" data-cam="xz">XZ</button>
+            <button class="cam-btn" data-cam="yz">YZ</button>
+          </div>
+          <div class="cam-group">
+            <button class="cam-btn" id="btnZoomIn" title="Zoom In">+</button>
+            <button class="cam-btn" id="btnZoomOut" title="Zoom Out">−</button>
+            <button class="cam-btn" id="btnResetView" title="Reset Camera (R)">Reset</button>
+          </div>
+        </div>
+
+        <!-- Floating Bottom Playback & Time Scrubber Dock -->
+        <div class="playback-dock">
+          <button class="btn btn-primary" id="btnPlayPause" style="height:26px; padding:0 9px;" title="Play / Pause Time Flow (Space)">
+            <span id="playPauseIcon">❚❚</span>
+            <span id="playPauseLabel">Pause</span>
+          </button>
+
+          <span class="mono num" style="font-size:11px; color:var(--text-secondary);" id="scrubberTimeLabel">t=0.0s</span>
+          <input type="range" id="timeScrubber" class="time-scrubber" min="0" max="10" step="0.02" value="0" title="Scrub Time t" />
+
+          <button class="btn speed-btn" id="btnSpeed" title="Cycle Playback Speed">1×</button>
+
+          <div class="dock-sep"></div>
+
+          <button class="btn" id="btnAutoSeedNow" style="height:26px; padding:0 8px; font-size:11px;" title="Regenerate symmetric seed family">Auto-Seed</button>
+          <button class="btn" id="btnClearCustom" style="height:26px; padding:0 8px; font-size:11px; color:var(--accent-crimson);" title="Clear user trajectories (C)">Clear</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Local Storage History Slide-Over Drawer -->
+  <div class="history-backdrop" id="historyBackdrop"></div>
+  <aside class="history-drawer" id="historyDrawer" aria-label="Evaluation History">
+    <div class="drawer-head">
+      <div style="display:flex; align-items:center; gap:7px;">
+        <strong style="font-size:13px;">Local History</strong>
+        <span class="tag" id="drawerCountTag">0 saved</span>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="btn" id="btnClearHistory" style="height:26px; padding:0 8px; font-size:11px; color:var(--accent-crimson);">Clear Unpinned</button>
+        <button class="btn btn-icon" id="btnCloseHistory" style="height:26px; width:26px;" aria-label="Close History">✕</button>
+      </div>
+    </div>
+    <div class="drawer-body" id="historyList"></div>
+  </aside>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /**
+     * PhaseLab — 2D & 3D Dynamical Systems Workstation
+     * Custom zero-dependency analytical solver, RK4 integrator, 2D/3D rendering engine, and local history store.
+     */
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. STATE & CONSTANTS
+      // =========================================================================
+      const STORAGE_KEY = 'phaselab_workstation_history_v1';
+      const THEME_KEY = 'phaselab_workstation_theme_v1';
+
+      const state = {
+        dim: 2,             // 2 or 3
+        mode: 'matrix',     // 'matrix' | 'equations' | 'solution'
+        theme: 'light',     // 'light' | 'dark'
+
+        // 2x2 and 3x3 matrices (row-major flat arrays)
+        mat2: [-1, 0, 0, -2],
+        mat3: [-1, 0, 0, 0, -2, 0, 0, 0, -3],
+
+        // Custom ODE equation strings
+        eq2: { dx: '-x', dy: '-2*y' },
+        eq3: { dx: '10*(y - x)', dy: 'x*(28 - z) - y', dz: 'x*y - (8/3)*z' },
+        compiledEq: null,
+
+        // Direct Parametric Solution X(t) strings & integration constants
+        sol2: { x: 'c1*exp(-t)', y: 'c2*exp(-2*t)' },
+        sol3: { x: 'c1*exp(-0.4*t)*cos(2*t)', y: 'c1*exp(-0.4*t)*sin(2*t)', z: 'c3*exp(-0.8*t)' },
+        constants: { c1: 2.0, c2: 2.5, c3: 1.5 },
+        compiledSol: null,
+
+        // Algebraic diagnostics result
+        analysis: null,
+
+        // Trajectories: { pts: [{x,y,z,t}], seedIdx, isUser, isActiveSol, phase }
+        autoTrajs: [],
+        userTrajs: [],
+
+        // Display layers
+        layers: {
+          auto: true,
+          field: true,
+          eigen: true,
+          nullclines: false,
+        },
+
+        // Playback & Animation
+        playing: true,
+        simTime: 0,
+        speed: 1,
+        lastFrameTs: 0,
+
+        // 2D Camera with inertial velocity
+        cam2: { cx: 0, cy: 0, scale: 75, vx: 0, vy: 0, init: false },
+
+        // 3D Orbit Camera with inertial velocity
+        cam3: { yaw: -0.68, pitch: 0.42, scale: 58, vYaw: 0, vPitch: 0, init: false },
+
+        // Pointer interaction
+        pointer: {
+          down: false,
+          moved: false,
+          startX: 0,
+          startY: 0,
+          lastX: 0,
+          lastY: 0,
+          mathX: 0,
+          mathY: 0,
+        },
+
+        // Local History
+        history: [],
+        lastSavedHash: '',
+      };
+
+      // =========================================================================
+      // 2. CURATED PRESET CATALOG
+      // =========================================================================
+      const PRESETS = {
+        2: [
+          { id: '2_sink', name: 'Stable Node (Sink): [-1, 0; 0, -2]', mode: 'matrix', mat: [-1, 0, 0, -2] },
+          { id: '2_tilted_sink', name: 'Tilted Stable Node: [-2, 1; 1, -2]', mode: 'matrix', mat: [-2, 1, 1, -2] },
+          { id: '2_source', name: 'Unstable Node (Source): [2, 0; 0, 1]', mode: 'matrix', mat: [2, 0, 0, 1] },
+          { id: '2_saddle', name: 'Saddle Point (Unstable): [1, 2; 2, 1]', mode: 'matrix', mat: [1, 2, 2, 1] },
+          { id: '2_spiral_sink', name: 'Stable Spiral (Sink): [-0.4, -2; 2, -0.4]', mode: 'matrix', mat: [-0.4, -2, 2, -0.4] },
+          { id: '2_spiral_src', name: 'Unstable Spiral (Source): [0.3, -2; 2, 0.3]', mode: 'matrix', mat: [0.3, -2, 2, 0.3] },
+          { id: '2_center', name: 'Center (Closed Orbits): [0, -2; 2, 0]', mode: 'matrix', mat: [0, -2, 2, 0] },
+          { id: '2_star', name: 'Star / Proper Node: [-1.5, 0; 0, -1.5]', mode: 'matrix', mat: [-1.5, 0, 0, -1.5] },
+          { id: '2_degen', name: 'Degenerate Node: [-1, 1; 0, -1]', mode: 'matrix', mat: [-1, 1, 0, -1] },
+          { id: '2_line', name: 'Line of Equilibria: [-1, 2; 0, 0]', mode: 'matrix', mat: [-1, 2, 0, 0] },
+          { id: '2_vdp', name: 'Nonlinear: Van der Pol Oscillator', mode: 'equations', eq: { dx: 'y', dy: '1.2*(1 - x^2)*y - x' } },
+          { id: '2_pend', name: 'Nonlinear: Damped Pendulum', mode: 'equations', eq: { dx: 'y', dy: '-sin(x) - 0.35*y' } },
+          { id: '2_sol_sink', name: 'Solution X(t): Exponential Sink (c₁e⁻ᵗ, c₂e⁻²ᵗ)', mode: 'solution', sol: { x: 'c1*exp(-t)', y: 'c2*exp(-2*t)' }, c: { c1: 2.2, c2: 2.8 } },
+          { id: '2_sol_spiral', name: 'Solution X(t): Damped Spiral', mode: 'solution', sol: { x: 'exp(-0.25*t)*(c1*cos(2*t) - c2*sin(2*t))', y: 'exp(-0.25*t)*(c1*sin(2*t) + c2*cos(2*t))' }, c: { c1: 2.5, c2: 0.5 } },
+          { id: '2_sol_ellipse', name: 'Solution X(t): Elliptic Orbit', mode: 'solution', sol: { x: 'c1*cos(1.5*t)', y: 'c2*sin(1.5*t)' }, c: { c1: 2.8, c2: 1.6 } },
+        ],
+        3: [
+          { id: '3_sink', name: '3D Stable Sink: diag(-1, -2, -3)', mode: 'matrix', mat: [-1, 0, 0, 0, -2, 0, 0, 0, -3] },
+          { id: '3_saddle1', name: '3D Saddle (Index 1): diag(1.4, -1.5, -2.5)', mode: 'matrix', mat: [1.4, 0, 0, 0, -1.5, 0, 0, 0, -2.5] },
+          { id: '3_spiral_sink', name: 'Spiral Sink + Axial Decay', mode: 'matrix', mat: [-0.35, -2.2, 0, 2.2, -0.35, 0, 0, 0, -1.2] },
+          { id: '3_shilnikov', name: 'Spiral Saddle (Shilnikov Type)', mode: 'matrix', mat: [-0.3, -2.4, 0, 2.4, -0.3, 0, 0, 0, 0.9] },
+          { id: '3_source', name: '3D Unstable Source: diag(0.8, 1.3, 1.9)', mode: 'matrix', mat: [0.8, 0, 0, 0, 1.3, 0, 0, 0, 1.9] },
+          { id: '3_lorenz', name: 'Nonlinear: Lorenz Attractor (Scaled)', mode: 'equations', eq: { dx: '2.5*(y - x)', dy: 'x*(7 - 2.5*z) - y', dz: '2.5*x*y - 0.8*z' } },
+          { id: '3_sol_helix', name: 'Solution X(t): 3D Helix Decay', mode: 'solution', sol: { x: 'c1*exp(-0.25*t)*cos(2.5*t)', y: 'c1*exp(-0.25*t)*sin(2.5*t)', z: 'c3*exp(-0.6*t)' }, c: { c1: 2.6, c2: 1.0, c3: 2.8 } },
+        ],
+      };
+
+      // =========================================================================
+      // 3. DOM REFERENCES
+      // =========================================================================
+      const $ = (id) => document.getElementById(id);
+      const canvas = $('simCanvas');
+      const ctx = canvas.getContext('2d');
+
+      // =========================================================================
+      // 4. SAFE EXPRESSION COMPILER (supports equations & parametric solutions)
+      // =========================================================================
+      function compileSafeExpr(raw, allowedVars) {
+        if (!raw || !raw.trim()) throw new Error('Empty expression');
+        let s = raw.trim().toLowerCase();
+        if (/[^0-9a-z+\-*/^().,\s]/.test(s)) {
+          throw new Error('Unsupported symbol');
+        }
+        s = s.replace(/\^/g, '**');
+        // Implicit multiplication: 2x -> 2*x, 2c1 -> 2*c1, )x -> )*x, c1( -> c1*(
+        s = s.replace(/(\d)([a-z(])/g, '$1*$2');
+        s = s.replace(/(\))([0-9a-z(])/g, '$1*$2');
+        s = s.replace(/\b(c[123]|[xyzt])(\()/g, '$1*$2');
+        s = s.replace(/\b([xyzt])\s+([xyzt])\b/g, '$1*$2');
+
+        const allowedFuncs = new Set([
+          'sin', 'cos', 'tan', 'asin', 'acos', 'atan',
+          'sinh', 'cosh', 'tanh', 'exp', 'log', 'ln', 'sqrt', 'abs', 'pi', 'e'
+        ]);
+        const varSet = new Set(allowedVars);
+        const tokens = s.match(/[a-z][a-z0-9]*/g) || [];
+        for (const tok of tokens) {
+          if (!allowedFuncs.has(tok) && !varSet.has(tok)) {
+            throw new Error(`Unknown identifier "${tok}"`);
+          }
+        }
+
+        s = s
+          .replace(/\bpi\b/g, 'Math.PI')
+          .replace(/\be\b/g, 'Math.E')
+          .replace(/\bln\(/g, 'Math.log(')
+          .replace(/\b(sin|cos|tan|asin|acos|atan|sinh|cosh|tanh|exp|log|sqrt|abs)\(/g, 'Math.$1(');
+
+        const fn = new Function(...allowedVars, `"use strict"; return (${s});`);
+        const testArgs = allowedVars.map((_, i) => 0.5 + 0.2 * i);
+        const res = fn(...testArgs);
+        if (typeof res !== 'number') throw new Error('Invalid math output');
+        return fn;
+      }
+
+      // =========================================================================
+      // 5. LINEAR ALGEBRA & EXACT 2x2 / 3x3 EIGEN SOLVER
+      // =========================================================================
+      function fmt(n, d = 3) {
+        if (!Number.isFinite(n) || Math.abs(n) < 1e-8) return '0';
+        const r = Number(n.toFixed(d));
+        return Object.is(r, -0) ? '0' : String(r);
+      }
+
+      function fmtSigned(n, d = 3) {
+        const v = Number(n.toFixed(d));
+        if (Math.abs(v) < 1e-8) return '+ 0';
+        return v >= 0 ? `+ ${fmt(v, d)}` : `- ${fmt(Math.abs(v), d)}`;
+      }
+
+      function fmtComplex(re, im, d = 3) {
+        if (Math.abs(im) < 1e-7) return fmt(re, d);
+        if (Math.abs(re) < 1e-7) return `${fmt(im, d)}i`;
+        return `${fmt(re, d)} ${im >= 0 ? '+' : '-'} ${fmt(Math.abs(im), d)}i`;
+      }
+
+      function normalizeNicely(vec) {
+        const maxAbs = Math.max(...vec.map((v) => Math.abs(v)));
+        if (maxAbs < 1e-9) return vec.map(() => 0);
+        const scaled = vec.map((v) => v / maxAbs);
+        // Flip sign if first nonzero entry is negative
+        const firstNonZero = scaled.find((v) => Math.abs(v) > 1e-6);
+        const sign = firstNonZero < 0 ? -1 : 1;
+        const clean = scaled.map((v) => (Math.abs(v) < 1e-7 ? 0 : v * sign));
+
+        // Attempt clean small-integer scaling
+        for (let k = 1; k <= 6; k++) {
+          const cand = clean.map((v) => v * k);
+          if (cand.every((v) => Math.abs(v - Math.round(v)) < 1e-4)) {
+            return cand.map((v) => Math.round(v));
+          }
+        }
+        return clean.map((v) => Number(v.toFixed(3)));
+      }
+
+      function vecStr(v) {
+        return `(${v.map((x) => fmt(x, 3)).join(', ')})ᵀ`;
+      }
+
+      // Rank of 2x2 or 3x3 real matrix via Gaussian elimination
+      function computeRank(mat, n) {
+        const M = [];
+        for (let r = 0; r < n; r++) {
+          M.push(mat.slice(r * n, (r + 1) * n));
+        }
+        let rank = 0;
+        for (let col = 0; col < n && rank < n; col++) {
+          let pivot = rank;
+          for (let r = rank + 1; r < n; r++) {
+            if (Math.abs(M[r][col]) > Math.abs(M[pivot][col])) pivot = r;
+          }
+          if (Math.abs(M[pivot][col]) < 1e-7) continue;
+          [M[rank], M[pivot]] = [M[pivot], M[rank]];
+          const div = M[rank][col];
+          for (let c = col; c < n; c++) M[rank][c] /= div;
+          for (let r = 0; r < n; r++) {
+            if (r !== rank && Math.abs(M[r][col]) > 1e-9) {
+              const factor = M[r][col];
+              for (let c = col; c < n; c++) M[r][c] -= factor * M[rank][c];
+            }
+          }
+          rank++;
+        }
+        return rank;
+      }
+
+      // Nullspace basis of (A - lambda*I) for real lambda (2x2 or 3x3)
+      function realNullspace(mat, n, lambda) {
+        const M = [];
+        for (let r = 0; r < n; r++) {
+          const row = [];
+          for (let c = 0; c < n; c++) {
+            row.push(mat[r * n + c] - (r === c ? lambda : 0));
+          }
+          M.push(row);
+        }
+
+        const pivotCols = [];
+        let rowIdx = 0;
+        for (let col = 0; col < n && rowIdx < n; col++) {
+          let best = rowIdx;
+          for (let r = rowIdx + 1; r < n; r++) {
+            if (Math.abs(M[r][col]) > Math.abs(M[best][col])) best = r;
+          }
+          if (Math.abs(M[best][col]) < 1e-6) continue;
+          [M[rowIdx], M[best]] = [M[best], M[rowIdx]];
+          const piv = M[rowIdx][col];
+          for (let c = col; c < n; c++) M[rowIdx][c] /= piv;
+          for (let r = 0; r < n; r++) {
+            if (r !== rowIdx && Math.abs(M[r][col]) > 1e-9) {
+              const f = M[r][col];
+              for (let c = col; c < n; c++) M[r][c] -= f * M[rowIdx][c];
+            }
+          }
+          pivotCols.push(col);
+          rowIdx++;
+        }
+
+        const freeCols = [];
+        for (let c = 0; c < n; c++) {
+          if (!pivotCols.includes(c)) freeCols.push(c);
+        }
+
+        if (freeCols.length === 0) {
+          // Fallback smallest singular direction if numeric precision slightly perturbed repeated root
+          freeCols.push(n - 1);
+        }
+
+        const basis = [];
+        for (const fCol of freeCols) {
+          const vec = new Array(n).fill(0);
+          vec[fCol] = 1;
+          for (let r = 0; r < pivotCols.length; r++) {
+            vec[pivotCols[r]] = -M[r][fCol];
+          }
+          basis.push(normalizeNicely(vec));
+        }
+        return basis;
+      }
+
+      // Complex eigenvector for 3x3 (or 2x2) matrix: solves (A - (alpha + i*beta)I)(u + i*w) = 0
+      function complexEigenvector(mat, n, alpha, beta) {
+        // Real 2n x 2n system:
+        // (A - alpha I) u + beta w = 0
+        // -beta u + (A - alpha I) w = 0
+        const dim2 = 2 * n;
+        const B = Array.from({ length: dim2 }, () => new Array(dim2).fill(0));
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            const val = mat[r * n + c] - (r === c ? alpha : 0);
+            B[r][c] = val;
+            B[r + n][c + n] = val;
+          }
+          B[r][r + n] = beta;
+          B[r + n][r] = -beta;
+        }
+        // RREF on B
+        const pivCols = [];
+        let row = 0;
+        for (let col = 0; col < dim2 && row < dim2; col++) {
+          let best = row;
+          for (let r = row + 1; r < dim2; r++) {
+            if (Math.abs(B[r][col]) > Math.abs(B[best][col])) best = r;
+          }
+          if (Math.abs(B[best][col]) < 1e-6) continue;
+          [B[row], B[best]] = [B[best], B[row]];
+          const p = B[row][col];
+          for (let c = col; c < dim2; c++) B[row][c] /= p;
+          for (let r = 0; r < dim2; r++) {
+            if (r !== row && Math.abs(B[r][col]) > 1e-9) {
+              const f = B[r][col];
+              for (let c = col; c < dim2; c++) B[r][c] -= f * B[row][c];
+            }
+          }
+          pivCols.push(col);
+          row++;
+        }
+        let freeCol = 0;
+        for (let c = 0; c < dim2; c++) {
+          if (!pivCols.includes(c)) { freeCol = c; break; }
+        }
+        const sol = new Array(dim2).fill(0);
+        sol[freeCol] = 1;
+        for (let r = 0; r < pivCols.length; r++) {
+          sol[pivCols[r]] = -B[r][freeCol];
+        }
+        const u = sol.slice(0, n);
+        const w = sol.slice(n, 2 * n);
+        const scale = Math.max(...u.map(Math.abs), ...w.map(Math.abs)) || 1;
+        return {
+          u: u.map((v) => Number((v / scale).toFixed(3))),
+          w: w.map((v) => Number((v / scale).toFixed(3))),
+        };
+      }
+
+      // Solve (A - lambda*I) w = v for generalized eigenvector
+      function solveGeneralized(mat, n, lambda, v) {
+        const M = [];
+        for (let r = 0; r < n; r++) {
+          const row = [];
+          for (let c = 0; c < n; c++) {
+            row.push(mat[r * n + c] - (r === c ? lambda : 0));
+          }
+          row.push(v[r]);
+          M.push(row);
+        }
+        let rIdx = 0;
+        const pivCols = [];
+        for (let col = 0; col < n && rIdx < n; col++) {
+          let best = rIdx;
+          for (let r = rIdx + 1; r < n; r++) {
+            if (Math.abs(M[r][col]) > Math.abs(M[best][col])) best = r;
+          }
+          if (Math.abs(M[best][col]) < 1e-6) continue;
+          [M[rIdx], M[best]] = [M[best], M[rIdx]];
+          const p = M[rIdx][col];
+          for (let c = col; c <= n; c++) M[rIdx][c] /= p;
+          for (let r = 0; r < n; r++) {
+            if (r !== rIdx && Math.abs(M[r][col]) > 1e-9) {
+              const f = M[r][col];
+              for (let c = col; c <= n; c++) M[r][c] -= f * M[rIdx][c];
+            }
+          }
+          pivCols.push(col);
+          rIdx++;
+        }
+        const w = new Array(n).fill(0);
+        for (let r = 0; r < pivCols.length; r++) {
+          w[pivCols[r]] = Number(M[r][n].toFixed(3));
+        }
+        return w;
+      }
+
+      // 2x2 Analytical Diagnostics
+      function analyze2x2(m) {
+        const [a, b, c, d] = m;
+        const tr = a + d;
+        const det = a * d - b * c;
+        const disc = tr * tr - 4 * det;
+        const rank = computeRank(m, 2);
+        const nullity = 2 - rank;
+        const eps = 1e-7;
+
+        const charPoly = `λ² ${fmtSigned(-tr)}λ ${fmtSigned(det)} = 0`;
+        let eigenvalsText = '';
+        let eigenvecsText = '';
+        let genSolText = '';
+        let stabilityClass = 'stable';
+        let stabilityText = '';
+        let eqText = Math.abs(det) > eps ? 'Isolated Origin: (0, 0)ᵀ' : '';
+        const eigenLines = []; // for canvas rendering: { vx, vy, lambda }
+
+        if (Math.abs(det) <= eps) {
+          const l1 = 0, l2 = tr;
+          const b0 = realNullspace(m, 2, 0);
+          eqText = rank === 0 ? 'Entire Plane ℝ²' : `Line: span{ ${vecStr(b0[0])} }`;
+
+          if (rank === 0) {
+            stabilityClass = 'neutral';
+            stabilityText = 'Zero System — Every Point is Equilibrium';
+            eigenvalsText = 'λ₁ = 0, λ₂ = 0';
+            eigenvecsText = 'All nonzero vectors in ℝ²';
+            genSolText = 'X(t) = c₁(1, 0)ᵀ + c₂(0, 1)ᵀ';
+          } else if (Math.abs(tr) <= eps) {
+            stabilityClass = 'unstable';
+            stabilityText = 'Degenerate Zero Eigenvalue — Unstable Shear';
+            eigenvalsText = 'λ₁ = 0, λ₂ = 0';
+            const w = solveGeneralized(m, 2, 0, b0[0]);
+            eigenvecsText = `v₁ = ${vecStr(b0[0])}, w = ${vecStr(w)}`;
+            genSolText = `X(t) = c₁${vecStr(b0[0])} + c₂(t${vecStr(b0[0])} + ${vecStr(w)})`;
+            eigenLines.push({ vx: b0[0][0], vy: b0[0][1], lambda: 0 });
+          } else {
+            const b2 = realNullspace(m, 2, l2);
+            stabilityClass = tr < 0 ? 'neutral' : 'unstable';
+            stabilityText = tr < 0
+              ? 'Line of Equilibria — Neutrally Stable (Lyapunov)'
+              : 'Line of Equilibria — Unstable';
+            eigenvalsText = `λ₁ = 0, λ₂ = ${fmt(l2)}`;
+            eigenvecsText = `v₁ = ${vecStr(b0[0])}, v₂ = ${vecStr(b2[0])}`;
+            genSolText = `X(t) = c₁${vecStr(b0[0])} + c₂${vecStr(b2[0])}e^(${fmt(l2)}t)`;
+            eigenLines.push({ vx: b0[0][0], vy: b0[0][1], lambda: 0 });
+            eigenLines.push({ vx: b2[0][0], vy: b2[0][1], lambda: l2 });
+          }
+        } else if (disc > eps) {
+          const sq = Math.sqrt(disc);
+          const l1 = (tr + sq) / 2;
+          const l2 = (tr - sq) / 2;
+          const v1 = realNullspace(m, 2, l1)[0];
+          const v2 = realNullspace(m, 2, l2)[0];
+
+          eigenvalsText = `λ₁ = ${fmt(l1)}, λ₂ = ${fmt(l2)}`;
+          eigenvecsText = `v₁ = ${vecStr(v1)}, v₂ = ${vecStr(v2)}`;
+          genSolText = `X(t) = c₁${vecStr(v1)}e^(${fmt(l1)}t) + c₂${vecStr(v2)}e^(${fmt(l2)}t)`;
+          eigenLines.push({ vx: v1[0], vy: v1[1], lambda: l1 });
+          eigenLines.push({ vx: v2[0], vy: v2[1], lambda: l2 });
+
+          if (det < 0) {
+            stabilityClass = 'unstable';
+            stabilityText = 'Saddle Point — Unstable';
+          } else if (tr < 0) {
+            stabilityClass = 'stable';
+            stabilityText = 'Stable Node (Sink) — Asymptotically Stable';
+          } else {
+            stabilityClass = 'unstable';
+            stabilityText = 'Unstable Node (Source) — Unstable';
+          }
+        } else if (Math.abs(disc) <= eps) {
+          const l = tr / 2;
+          eigenvalsText = `λ₁ = λ₂ = ${fmt(l)} (Repeated)`;
+          const basis = realNullspace(m, 2, l);
+          if (basis.length >= 2) {
+            eigenvecsText = `v₁ = (1, 0)ᵀ, v₂ = (0, 1)ᵀ (Proper / Star)`;
+            genSolText = `X(t) = c₁(1, 0)ᵀe^(${fmt(l)}t) + c₂(0, 1)ᵀe^(${fmt(l)}t)`;
+            eigenLines.push({ vx: 1, vy: 0, lambda: l }, { vx: 0, vy: 1, lambda: l });
+            stabilityClass = l < 0 ? 'stable' : 'unstable';
+            stabilityText = l < 0 ? 'Star / Proper Node — Asymptotically Stable' : 'Star / Proper Node — Unstable';
+          } else {
+            const v1 = basis[0];
+            const w = solveGeneralized(m, 2, l, v1);
+            eigenvecsText = `v₁ = ${vecStr(v1)}, gen. w = ${vecStr(w)}`;
+            genSolText = `X(t) = [c₁${vecStr(v1)} + c₂(t${vecStr(v1)} + ${vecStr(w)})]e^(${fmt(l)}t)`;
+            eigenLines.push({ vx: v1[0], vy: v1[1], lambda: l });
+            stabilityClass = l < 0 ? 'stable' : 'unstable';
+            stabilityText = l < 0 ? 'Degenerate Node (Sink) — Asymptotically Stable' : 'Degenerate Node (Source) — Unstable';
+          }
+        } else {
+          const alpha = tr / 2;
+          const beta = Math.sqrt(-disc) / 2;
+          const { u, w } = complexEigenvector(m, 2, alpha, beta);
+          eigenvalsText = `λ = ${fmtComplex(alpha, beta)} (Conj. Pair)`;
+          eigenvecsText = `v = ${vecStr(u)} ± i${vecStr(w)}`;
+          const expPart = Math.abs(alpha) < eps ? '' : `e^(${fmt(alpha)}t)`;
+          genSolText = `X(t) = ${expPart}[c₁(${vecStr(u)}cos(${fmt(beta)}t) - ${vecStr(w)}sin(${fmt(beta)}t)) + c₂(${vecStr(u)}sin(${fmt(beta)}t) + ${vecStr(w)}cos(${fmt(beta)}t))]`;
+
+          if (Math.abs(alpha) < eps) {
+            stabilityClass = 'neutral';
+            stabilityText = 'Center — Neutrally Stable (Closed Orbits)';
+          } else if (alpha < 0) {
+            stabilityClass = 'stable';
+            stabilityText = 'Stable Spiral (Sink) — Asymptotically Stable';
+          } else {
+            stabilityClass = 'unstable';
+            stabilityText = 'Unstable Spiral (Source) — Unstable';
+          }
+        }
+
+        // Wronskian via Abel's Formula
+        const w0 = eigenLines.length >= 2
+          ? Math.abs(eigenLines[0].vx * eigenLines[1].vy - eigenLines[0].vy * eigenLines[1].vx)
+          : 1;
+        const wronskianText = `W(t) = ${fmt(w0)}·e^(${fmt(tr)}t) ≠ 0 (Linearly Independent)`;
+
+        return {
+          dim: 2,
+          tr,
+          det,
+          thirdTitle: 'Disc Δ',
+          thirdVal: disc,
+          rank,
+          nullity,
+          charPoly,
+          eigenvalsText,
+          eigenvecsText,
+          wronskianText,
+          eqText,
+          genSolText,
+          stabilityClass,
+          stabilityText,
+          eigenLines,
+        };
+      }
+
+      // 3x3 Exact Cubic Solver (Cardano + Newton-Raphson Polishing) & Diagnostics
+      function solveCubic(a2, a1, a0) {
+        // Solves λ^3 + a2*λ^2 + a1*λ + a0 = 0
+        const p = a1 - (a2 * a2) / 3;
+        const q = (2 * a2 * a2 * a2) / 27 - (a2 * a1) / 3 + a0;
+        const disc = (q * q) / 4 + (p * p * p) / 27;
+        const shift = -a2 / 3;
+        const eps = 1e-9;
+
+        const polishReal = (r0) => {
+          let r = r0;
+          for (let i = 0; i < 8; i++) {
+            const f = ((r + a2) * r + a1) * r + a0;
+            const df = (3 * r + 2 * a2) * r + a1;
+            if (Math.abs(df) < 1e-12) break;
+            r -= f / df;
+          }
+          return r;
+        };
+
+        if (disc > eps) {
+          // 1 real root, 1 complex conjugate pair
+          const sqrtD = Math.sqrt(disc);
+          const u = Math.cbrt(-q / 2 + sqrtD);
+          const v = Math.cbrt(-q / 2 - sqrtD);
+          const r1 = polishReal(u + v + shift);
+          // Deflate cubic by (λ - r1) -> λ^2 + b1*λ + b0 = 0
+          const b1 = a2 + r1;
+          const b0 = a1 + r1 * b1;
+          const alpha = -b1 / 2;
+          const beta = Math.sqrt(Math.max(0, b0 - alpha * alpha));
+          return {
+            type: 'complex',
+            roots: [
+              { re: r1, im: 0 },
+              { re: alpha, im: beta },
+              { re: alpha, im: -beta },
+            ],
+          };
+        } else {
+          // 3 real roots via trigonometric method
+          const r = Math.sqrt(Math.max(0, -(p * p * p) / 27));
+          const cosPhi = r === 0 ? 0 : Math.min(1, Math.max(-1, -q / (2 * r)));
+          const phi = Math.acos(cosPhi);
+          const mag = 2 * Math.cbrt(r);
+          const roots = [
+            polishReal(mag * Math.cos(phi / 3) + shift),
+            polishReal(mag * Math.cos((phi + 2 * Math.PI) / 3) + shift),
+            polishReal(mag * Math.cos((phi + 4 * Math.PI) / 3) + shift),
+          ].sort((x, y) => y - x);
+          return {
+            type: 'real',
+            roots: roots.map((val) => ({ re: val, im: 0 })),
+          };
+        }
+      }
+
+      function analyze3x3(m) {
+        const [a, b, c, d, e, f, g, h, i] = m;
+        const tr = a + e + i;
+        // Sum of 2x2 principal minors M2
+        const m2 = (a * e - b * d) + (a * i - c * g) + (e * i - f * h);
+        const det = a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g);
+        const rank = computeRank(m, 3);
+        const nullity = 3 - rank;
+        const eps = 1e-6;
+
+        const charPoly = `λ³ ${fmtSigned(-tr)}λ² ${fmtSigned(m2)}λ ${fmtSigned(-det)} = 0`;
+        const cubic = solveCubic(-tr, m2, -det);
+        const roots = cubic.roots;
+
+        let eigenvalsText = '';
+        let eigenvecsText = '';
+        let genSolText = '';
+        const eigenLines = []; // { vx, vy, vz, lambda }
+
+        if (cubic.type === 'complex') {
+          const r1 = roots[0].re;
+          const alpha = roots[1].re;
+          const beta = roots[1].im;
+          const v1 = realNullspace(m, 3, r1)[0];
+          const { u, w } = complexEigenvector(m, 3, alpha, beta);
+
+          eigenvalsText = `λ₁ = ${fmt(r1)}, λ₂,₃ = ${fmtComplex(alpha, beta)}`;
+          eigenvecsText = `v₁=${vecStr(v1)}, v₂,₃=${vecStr(u)}±i${vecStr(w)}`;
+          const expC = Math.abs(alpha) < eps ? '' : `e^(${fmt(alpha)}t)`;
+          genSolText = `X(t) = c₁${vecStr(v1)}e^(${fmt(r1)}t) + ${expC}[c₂(${vecStr(u)}cos(${fmt(beta)}t) - ${vecStr(w)}sin(${fmt(beta)}t)) + c₃(${vecStr(u)}sin(${fmt(beta)}t) + ${vecStr(w)}cos(${fmt(beta)}t))]`;
+          eigenLines.push({ vx: v1[0], vy: v1[1], vz: v1[2], lambda: r1 });
+        } else {
+          // 3 real roots: cluster duplicates within tolerance
+          const clusters = [];
+          for (const rt of roots) {
+            const existing = clusters.find((cl) => Math.abs(cl.val - rt.re) < 1e-4);
+            if (existing) existing.mult++;
+            else clusters.push({ val: rt.re, mult: 1 });
+          }
+
+          eigenvalsText = roots.map((r, idx) => `λ${idx + 1}=${fmt(r.re)}`).join(', ');
+          const vecParts = [];
+          const solParts = [];
+          let cIdx = 1;
+
+          for (const cl of clusters) {
+            const basis = realNullspace(m, 3, cl.val);
+            const expStr = Math.abs(cl.val) < eps ? '' : `e^(${fmt(cl.val)}t)`;
+            if (cl.mult === 1 || basis.length >= cl.mult) {
+              const take = Math.min(cl.mult, basis.length);
+              for (let k = 0; k < take; k++) {
+                vecParts.push(`v${cIdx}=${vecStr(basis[k])}`);
+                solParts.push(`c${cIdx}${vecStr(basis[k])}${expStr}`);
+                eigenLines.push({ vx: basis[k][0], vy: basis[k][1], vz: basis[k][2], lambda: cl.val });
+                cIdx++;
+              }
+              if (take < cl.mult) {
+                const w = solveGeneralized(m, 3, cl.val, basis[0]);
+                vecParts.push(`w${cIdx}=${vecStr(w)}`);
+                solParts.push(`c${cIdx}(t${vecStr(basis[0])}+${vecStr(w)})${expStr}`);
+                cIdx++;
+              }
+            } else {
+              // Defective repeated root
+              const v1 = basis[0];
+              vecParts.push(`v${cIdx}=${vecStr(v1)}`);
+              solParts.push(`c${cIdx}${vecStr(v1)}${expStr}`);
+              eigenLines.push({ vx: v1[0], vy: v1[1], vz: v1[2], lambda: cl.val });
+              cIdx++;
+              let prev = v1;
+              for (let k = 1; k < cl.mult; k++) {
+                const wk = solveGeneralized(m, 3, cl.val, prev);
+                vecParts.push(`w${cIdx}=${vecStr(wk)}`);
+                solParts.push(`c${cIdx}(t${vecStr(prev)}+${vecStr(wk)})${expStr}`);
+                prev = wk;
+                cIdx++;
+              }
+            }
+          }
+          eigenvecsText = vecParts.join(', ');
+          genSolText = `X(t) = ${solParts.join(' + ')}`;
+        }
+
+        // Equilibrium set
+        let eqText = 'Isolated Origin: (0, 0, 0)ᵀ';
+        if (nullity > 0) {
+          const nullBasis = realNullspace(m, 3, 0);
+          if (nullity === 3) eqText = 'Entire Space ℝ³';
+          else if (nullity === 1) eqText = `Equilibrium Line: span{ ${vecStr(nullBasis[0])} }`;
+          else eqText = `Equilibrium Plane: span{ ${nullBasis.slice(0, 2).map(vecStr).join(', ')} }`;
+        }
+
+        // Stability Classification in 3D
+        const maxRe = Math.max(...roots.map((r) => r.re));
+        const minRe = Math.min(...roots.map((r) => r.re));
+        const posCount = roots.filter((r) => r.re > eps).length;
+        const negCount = roots.filter((r) => r.re < -eps).length;
+        const zeroCount = roots.filter((r) => Math.abs(r.re) <= eps).length;
+
+        let stabilityClass = 'stable';
+        let stabilityText = '';
+
+        if (maxRe < -eps) {
+          stabilityClass = 'stable';
+          stabilityText = cubic.type === 'complex'
+            ? '3D Spiral Sink — Asymptotically Stable'
+            : '3D Stable Node (Sink) — Asymptotically Stable';
+        } else if (minRe > eps) {
+          stabilityClass = 'unstable';
+          stabilityText = cubic.type === 'complex'
+            ? '3D Spiral Source — Unstable'
+            : '3D Unstable Node (Source) — Unstable';
+        } else if (posCount > 0 && negCount > 0) {
+          stabilityClass = 'unstable';
+          stabilityText = cubic.type === 'complex'
+            ? `3D Spiral Saddle (Index ${posCount}) — Unstable`
+            : `3D Saddle Point (Index ${posCount}) — Unstable`;
+        } else if (zeroCount > 0 && posCount === 0) {
+          stabilityClass = 'neutral';
+          stabilityText = cubic.type === 'complex'
+            ? 'Center-Sink Manifold — Neutrally Stable'
+            : `Nullspace Dim ${nullity} — Neutrally Stable (Lyapunov)`;
+        } else {
+          stabilityClass = 'unstable';
+          stabilityText = 'Degenerate Non-Hyperbolic — Unstable';
+        }
+
+        const wronskianText = `W(t) = W(0)·e^(${fmt(tr)}t) ≠ 0 (Fundamental Set)`;
+
+        return {
+          dim: 3,
+          tr,
+          det,
+          thirdTitle: 'Minors M₂',
+          thirdVal: m2,
+          rank,
+          nullity,
+          charPoly,
+          eigenvalsText,
+          eigenvecsText,
+          wronskianText,
+          eqText,
+          genSolText,
+          stabilityClass,
+          stabilityText,
+          eigenLines,
+        };
+      }
+
+      // =========================================================================
+      // 6. VECTOR FIELD & RK4 TRAJECTORY ENGINE (2D & 3D)
+      // =========================================================================
+      function evalDerivative(x, y, z = 0) {
+        if (state.mode === 'matrix') {
+          if (state.dim === 2) {
+            const [a, b, c, d] = state.mat2;
+            return { dx: a * x + b * y, dy: c * x + d * y, dz: 0 };
+          } else {
+            const [a, b, c, d, e, f, g, h, i] = state.mat3;
+            return {
+              dx: a * x + b * y + c * z,
+              dy: d * x + e * y + f * z,
+              dz: g * x + h * y + i * z,
+            };
+          }
+        } else if (state.mode === 'equations' && state.compiledEq) {
+          try {
+            const dx = state.compiledEq.fx(x, y, z);
+            const dy = state.compiledEq.fy(x, y, z);
+            const dz = state.dim === 3 ? state.compiledEq.fz(x, y, z) : 0;
+            if (!Number.isFinite(dx) || !Number.isFinite(dy) || !Number.isFinite(dz)) {
+              return { dx: 0, dy: 0, dz: 0 };
+            }
+            return { dx, dy, dz };
+          } catch {
+            return { dx: 0, dy: 0, dz: 0 };
+          }
+        }
+        return { dx: 0, dy: 0, dz: 0 };
+      }
+
+      function rk4Step(x, y, z, h) {
+        const k1 = evalDerivative(x, y, z);
+        const k2 = evalDerivative(x + 0.5 * h * k1.dx, y + 0.5 * h * k1.dy, z + 0.5 * h * k1.dz);
+        const k3 = evalDerivative(x + 0.5 * h * k2.dx, y + 0.5 * h * k2.dy, z + 0.5 * h * k2.dz);
+        const k4 = evalDerivative(x + h * k3.dx, y + h * k3.dy, z + h * k3.dz);
+        return {
+          x: x + (h / 6) * (k1.dx + 2 * k2.dx + 2 * k3.dx + k4.dx),
+          y: y + (h / 6) * (k1.dy + 2 * k2.dy + 2 * k3.dy + k4.dy),
+          z: z + (h / 6) * (k1.dz + 2 * k2.dz + 2 * k3.dz + k4.dz),
+        };
+      }
+
+      function integrateRK4(x0, y0, z0 = 0, isUser = false) {
+        const baseDt = state.dim === 2 ? 0.016 : 0.018;
+        const maxSteps = state.dim === 2 ? 680 : 540;
+        const escapeR = 40;
+
+        const fwd = [{ x: x0, y: y0, z: z0, t: 0 }];
+        let fx = x0, fy = y0, fz = z0, ft = 0;
+        for (let s = 0; s < maxSteps; s++) {
+          const v = evalDerivative(fx, fy, fz);
+          const spd = Math.hypot(v.dx, v.dy, v.dz);
+          if (spd < 1e-5) break;
+          const h = spd > 14 ? baseDt * (14 / spd) : baseDt;
+          const nxt = rk4Step(fx, fy, fz, h);
+          if (!Number.isFinite(nxt.x) || !Number.isFinite(nxt.y) || !Number.isFinite(nxt.z)) break;
+          if (Math.hypot(nxt.x, nxt.y, nxt.z) > escapeR) {
+            fwd.push({ x: nxt.x, y: nxt.y, z: nxt.z, t: ft + h });
+            break;
+          }
+          fx = nxt.x; fy = nxt.y; fz = nxt.z; ft += h;
+          fwd.push({ x: fx, y: fy, z: fz, t: ft });
+        }
+
+        const bwd = [];
+        let bx = x0, by = y0, bz = z0, bt = 0;
+        for (let s = 0; s < maxSteps; s++) {
+          const v = evalDerivative(bx, by, bz);
+          const spd = Math.hypot(v.dx, v.dy, v.dz);
+          if (spd < 1e-5) break;
+          const h = spd > 14 ? baseDt * (14 / spd) : baseDt;
+          const prv = rk4Step(bx, by, bz, -h);
+          if (!Number.isFinite(prv.x) || !Number.isFinite(prv.y) || !Number.isFinite(prv.z)) break;
+          if (Math.hypot(prv.x, prv.y, prv.z) > escapeR) {
+            bwd.push({ x: prv.x, y: prv.y, z: prv.z, t: bt - h });
+            break;
+          }
+          bx = prv.x; by = prv.y; bz = prv.z; bt -= h;
+          bwd.push({ x: bx, y: by, z: bz, t: bt });
+        }
+
+        bwd.reverse();
+        const pts = bwd.concat(fwd);
+        return {
+          x0, y0, z0,
+          pts,
+          seedIdx: bwd.length,
+          isUser,
+          isActiveSol: false,
+          phase: Math.random() * 8,
+        };
+      }
+
+      // Parametric Solution Sampler X(t) for Mode C
+      function sampleParametricCurve(c1, c2, c3, isActiveSol = false) {
+        const tMin = -3.5;
+        const tMax = 5.5;
+        const steps = 420;
+        const dt = (tMax - tMin) / steps;
+        const pts = [];
+        let seedIdx = 0;
+
+        for (let k = 0; k <= steps; k++) {
+          const t = tMin + k * dt;
+          if (t <= 0) seedIdx = k;
+          try {
+            const x = state.compiledSol.fx(t, c1, c2, c3);
+            const y = state.compiledSol.fy(t, c1, c2, c3);
+            const z = state.dim === 3 ? state.compiledSol.fz(t, c1, c2, c3) : 0;
+            if (Number.isFinite(x) && Number.isFinite(y) && Number.isFinite(z) && Math.hypot(x, y, z) < 60) {
+              pts.push({ x, y, z, t });
+            }
+          } catch {
+            // skip singular points
+          }
+        }
+
+        return {
+          x0: pts[seedIdx] ? pts[seedIdx].x : 0,
+          y0: pts[seedIdx] ? pts[seedIdx].y : 0,
+          z0: pts[seedIdx] ? pts[seedIdx].z : 0,
+          pts,
+          seedIdx,
+          isUser: false,
+          isActiveSol,
+          phase: isActiveSol ? 0 : Math.random() * 6,
+        };
+      }
+
+      function rebuildTrajectories() {
+        if (state.mode === 'solution') {
+          if (!state.compiledSol) return;
+          const fam = [];
+          if (state.layers.auto) {
+            const vals = [-2.4, -1.2, 1.2, 2.4];
+            if (state.dim === 2) {
+              for (const v1 of vals) {
+                for (const v2 of vals) {
+                  fam.push(sampleParametricCurve(v1, v2, 0, false));
+                }
+              }
+            } else {
+              const vals3 = [-2.0, 2.0];
+              for (const v1 of vals3) {
+                for (const v2 of vals3) {
+                  for (const v3 of vals3) {
+                    fam.push(sampleParametricCurve(v1, v2, v3, false));
+                  }
+                }
+              }
+            }
+          }
+          // Always plot the active slider solution in bold amber
+          fam.push(sampleParametricCurve(state.constants.c1, state.constants.c2, state.constants.c3, true));
+          state.autoTrajs = fam;
+          return;
+        }
+
+        // Matrix or Equations mode
+        if (!state.layers.auto) {
+          state.autoTrajs = [];
+        } else if (state.dim === 2) {
+          const seeds = [];
+          const rings = [1.4, 2.8];
+          const angles = [0.35, 1.15, 1.95, 2.75, -0.35, -1.15, -1.95, -2.75];
+          for (const r of rings) {
+            for (const ang of angles) {
+              seeds.push([r * Math.cos(ang), r * Math.sin(ang), 0]);
+            }
+          }
+          seeds.push([2.4, 0.3, 0], [-2.4, -0.3, 0], [0.3, 2.4, 0], [-0.3, -2.4, 0]);
+          state.autoTrajs = seeds.map((s) => integrateRK4(s[0], s[1], 0, false));
+        } else {
+          // 3D spherical shell seeds
+          const seeds3 = [];
+          const r = 2.4;
+          const lats = [-0.65, 0, 0.65];
+          const lons = [0.4, 1.97, 3.54, 5.11];
+          for (const phi of lats) {
+            for (const theta of lons) {
+              seeds3.push([
+                r * Math.cos(phi) * Math.cos(theta),
+                r * Math.cos(phi) * Math.sin(theta),
+                r * Math.sin(phi),
+              ]);
+            }
+          }
+          state.autoTrajs = seeds3.map((s) => integrateRK4(s[0], s[1], s[2], false));
+        }
+
+        state.userTrajs = state.userTrajs.map((tr) => integrateRK4(tr.x0, tr.y0, tr.z0, true));
+      }
+
+      // =========================================================================
+      // 7. 2D & 3D PROJECTION & HIGH-DPI RENDERING ENGINE
+      // =========================================================================
+      function getThemeColors() {
+        const dark = state.theme === 'dark';
+        return {
+          bg: dark ? '#0b0f17' : '#ffffff',
+          gridMinor: dark ? 'rgba(30, 41, 59, 0.55)' : 'rgba(226, 232, 240, 0.75)',
+          gridMajor: dark ? 'rgba(51, 65, 85, 0.7)' : 'rgba(203, 213, 225, 0.85)',
+          axis: dark ? '#94a3b8' : '#334155',
+          text: dark ? '#94a3b8' : '#64748b',
+          cobalt: dark ? '#38bdf8' : '#0066cc',
+          crimson: dark ? '#f87171' : '#dc2626',
+          emerald: dark ? '#34d399' : '#059669',
+          amber: dark ? '#fbbf24' : '#d97706',
+          field: dark ? 'rgba(148, 163, 184, 0.36)' : 'rgba(100, 116, 139, 0.36)',
+          cubeWire: dark ? 'rgba(71, 85, 105, 0.45)' : 'rgba(148, 163, 184, 0.55)',
+        };
+      }
+
+      function mathTo2D(x, y) {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        return {
+          px: w / 2 + (x - state.cam2.cx) * state.cam2.scale,
+          py: h / 2 - (y - state.cam2.cy) * state.cam2.scale,
+        };
+      }
+
+      function screenTo2D(px, py) {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        return {
+          x: state.cam2.cx + (px - w / 2) / state.cam2.scale,
+          y: state.cam2.cy - (py - h / 2) / state.cam2.scale,
+        };
+      }
+
+      // 3D Camera Projection: right-handed Z-up mathematical space
+      function project3D(x, y, z) {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        const { yaw, pitch, scale } = state.cam3;
+        const cy = Math.cos(yaw), sy = Math.sin(yaw);
+        const cp = Math.cos(pitch), sp = Math.sin(pitch);
+
+        // Rotate around Z by yaw
+        const x1 = x * cy - y * sy;
+        const y1 = x * sy + y * cy;
+        const z1 = z;
+
+        // Tilt by pitch
+        const x2 = x1;
+        const y2 = y1 * sp + z1 * cp;
+        const depth = y1 * cp - z1 * sp; // positive = closer to viewer
+
+        const fov = 18;
+        const persp = fov / Math.max(4, fov - depth);
+
+        return {
+          px: w / 2 + x2 * scale * persp,
+          py: h / 2 - y2 * scale * persp,
+          depth,
+          persp,
+        };
+      }
+
+      function drawArrowHead(px, py, angle, size, color) {
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(angle);
+        ctx.beginPath();
+        ctx.moveTo(size, 0);
+        ctx.lineTo(-size * 0.65, size * 0.48);
+        ctx.lineTo(-size * 0.35, 0);
+        ctx.lineTo(-size * 0.65, -size * 0.48);
+        ctx.closePath();
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function niceStep(scale) {
+        const raw = 68 / scale;
+        const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+        const n = raw / mag;
+        if (n < 1.5) return mag;
+        if (n < 3.5) return 2 * mag;
+        if (n < 7.5) return 5 * mag;
+        return 10 * mag;
+      }
+
+      // Render 2D Plane
+      function render2D(w, h, C) {
+        const tl = screenTo2D(0, 0);
+        const br = screenTo2D(w, h);
+        const step = niceStep(state.cam2.scale);
+
+        const sx = Math.floor(tl.x / step) * step;
+        const ex = Math.ceil(br.x / step) * step;
+        const sy = Math.floor(br.y / step) * step;
+        const ey = Math.ceil(tl.y / step) * step;
+
+        // Grid lines
+        ctx.strokeStyle = C.gridMinor;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let gx = sx; gx <= ex; gx += step) {
+          const { px } = mathTo2D(gx, 0);
+          ctx.moveTo(px, 0); ctx.lineTo(px, h);
+        }
+        for (let gy = sy; gy <= ey; gy += step) {
+          const { py } = mathTo2D(0, gy);
+          ctx.moveTo(0, py); ctx.lineTo(w, py);
+        }
+        ctx.stroke();
+
+        // Axes
+        const orig = mathTo2D(0, 0);
+        ctx.strokeStyle = C.axis;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        if (orig.py >= 0 && orig.py <= h) { ctx.moveTo(0, orig.py); ctx.lineTo(w, orig.py); }
+        if (orig.px >= 0 && orig.px <= w) { ctx.moveTo(orig.px, 0); ctx.lineTo(orig.px, h); }
+        ctx.stroke();
+
+        // Tick labels
+        ctx.fillStyle = C.text;
+        ctx.font = '500 10.5px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        const yLab = Math.min(Math.max(orig.py + 5, 6), h - 18);
+        for (let gx = sx; gx <= ex; gx += step) {
+          if (Math.abs(gx) < step * 0.25) continue;
+          const { px } = mathTo2D(gx, 0);
+          ctx.fillText(fmt(gx, 3), px, yLab);
+        }
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        const xLab = Math.min(Math.max(orig.px - 6, 28), w - 6);
+        for (let gy = sy; gy <= ey; gy += step) {
+          if (Math.abs(gy) < step * 0.25) continue;
+          const { py } = mathTo2D(0, gy);
+          ctx.fillText(fmt(gy, 3), xLab, py);
+        }
+
+        // Direction Vector Field (Matrix or Equations mode)
+        if (state.layers.field && state.mode !== 'solution') {
+          const sp = 34;
+          const len = 14;
+          for (let px = sp / 2; px < w; px += sp) {
+            for (let py = sp / 2; py < h; py += sp) {
+              const m = screenTo2D(px, py);
+              const { dx, dy } = evalDerivative(m.x, m.y, 0);
+              const mag = Math.hypot(dx, dy);
+              if (mag < 1e-6) continue;
+              const ang = Math.atan2(-dy, dx);
+              const x1 = px - (len / 2) * Math.cos(ang);
+              const y1 = py - (len / 2) * Math.sin(ang);
+              const x2 = px + (len / 2) * Math.cos(ang);
+              const y2 = py + (len / 2) * Math.sin(ang);
+              ctx.strokeStyle = C.field;
+              ctx.lineWidth = 1.2;
+              ctx.beginPath();
+              ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+              ctx.stroke();
+              drawArrowHead(x2, y2, ang, 4.2, C.field);
+            }
+          }
+        }
+
+        // Nullclines (dx/dt = 0 in Emerald, dy/dt = 0 in Amber) via Marching Squares
+        if (state.layers.nullclines && state.mode !== 'solution') {
+          const cell = 12;
+          const cols = Math.ceil(w / cell) + 1;
+          const rows = Math.ceil(h / cell) + 1;
+          const gX = Array.from({ length: rows }, () => new Float64Array(cols));
+          const gY = Array.from({ length: rows }, () => new Float64Array(cols));
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const m = screenTo2D(c * cell, r * cell);
+              const v = evalDerivative(m.x, m.y, 0);
+              gX[r][c] = v.dx;
+              gY[r][c] = v.dy;
+            }
+          }
+          const drawContour = (grid, color) => {
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1.8;
+            ctx.setLineDash([5, 4]);
+            ctx.beginPath();
+            for (let r = 0; r < rows - 1; r++) {
+              for (let c = 0; c < cols - 1; c++) {
+                const v00 = grid[r][c], v10 = grid[r][c + 1], v11 = grid[r + 1][c + 1], v01 = grid[r + 1][c];
+                const pts = [];
+                const x0 = c * cell, y0 = r * cell;
+                if ((v00 <= 0 && v10 > 0) || (v00 >= 0 && v10 < 0)) pts.push({ x: x0 + (v00 / (v00 - v10)) * cell, y: y0 });
+                if ((v10 <= 0 && v11 > 0) || (v10 >= 0 && v11 < 0)) pts.push({ x: x0 + cell, y: y0 + (v10 / (v10 - v11)) * cell });
+                if ((v01 <= 0 && v11 > 0) || (v01 >= 0 && v11 < 0)) pts.push({ x: x0 + (v01 / (v01 - v11)) * cell, y: y0 + cell });
+                if ((v00 <= 0 && v01 > 0) || (v00 >= 0 && v01 < 0)) pts.push({ x: x0, y: y0 + (v00 / (v00 - v01)) * cell });
+                if (pts.length === 2) {
+                  ctx.moveTo(pts[0].x, pts[0].y);
+                  ctx.lineTo(pts[1].x, pts[1].y);
+                }
+              }
+            }
+            ctx.stroke();
+            ctx.restore();
+          };
+          drawContour(gX, C.emerald);
+          drawContour(gY, C.amber);
+        }
+
+        // Eigenvector Lines (Matrix Mode)
+        if (state.layers.eigen && state.mode === 'matrix' && state.analysis) {
+          const maxR = Math.hypot(w, h) / state.cam2.scale + 4;
+          state.analysis.eigenLines.forEach((ev, idx) => {
+            const norm = Math.hypot(ev.vx, ev.vy);
+            if (norm < 1e-8) return;
+            const ux = ev.vx / norm, uy = ev.vy / norm;
+            const color = idx === 0 ? C.crimson : C.emerald;
+            const p1 = mathTo2D(-ux * maxR, -uy * maxR);
+            const p2 = mathTo2D(ux * maxR, uy * maxR);
+
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1.8;
+            ctx.setLineDash([6, 4]);
+            ctx.beginPath();
+            ctx.moveTo(p1.px, p1.py); ctx.lineTo(p2.px, p2.py);
+            ctx.stroke();
+            ctx.restore();
+
+            if (Math.abs(ev.lambda) > 1e-7) {
+              for (const d of [1.4, 2.7]) {
+                for (const sgn of [1, -1]) {
+                  const scr = mathTo2D(sgn * ux * d, sgn * uy * d);
+                  if (scr.px < 0 || scr.px > w || scr.py < 0 || scr.py > h) continue;
+                  const dir = ev.lambda > 0 ? sgn : -sgn;
+                  drawArrowHead(scr.px, scr.py, Math.atan2(-(dir * uy), dir * ux), 6.5, color);
+                }
+              }
+            }
+          });
+        }
+
+        // Trajectories & Animated Tracer Particles
+        const all = [...state.autoTrajs, ...state.userTrajs];
+        let activeTracer = null;
+
+        all.forEach((tr, idx) => {
+          const pts = tr.pts;
+          if (pts.length < 2) return;
+          const color = tr.isActiveSol ? C.amber : (tr.isUser ? C.crimson : C.cobalt);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = (tr.isActiveSol || tr.isUser) ? 2.4 : 1.65;
+
+          ctx.beginPath();
+          for (let i = 0; i < pts.length; i++) {
+            const s = mathTo2D(pts[i].x, pts[i].y);
+            if (i === 0) ctx.moveTo(s.px, s.py);
+            else ctx.lineTo(s.px, s.py);
+          }
+          ctx.stroke();
+
+          // Directional arrowheads along trajectory
+          let dist = 0;
+          for (let i = 1; i < pts.length; i++) {
+            const s1 = mathTo2D(pts[i - 1].x, pts[i - 1].y);
+            const s2 = mathTo2D(pts[i].x, pts[i].y);
+            const seg = Math.hypot(s2.px - s1.px, s2.py - s1.py);
+            dist += seg;
+            if (dist >= 110 && seg > 0.4) {
+              dist = 0;
+              if (s2.px >= 8 && s2.px <= w - 8 && s2.py >= 8 && s2.py <= h - 8) {
+                drawArrowHead(s2.px, s2.py, Math.atan2(s2.py - s1.py, s2.px - s1.px), 5.8, color);
+              }
+            }
+          }
+
+          // Seed point dot
+          if (tr.isUser || tr.isActiveSol) {
+            const sp = mathTo2D(tr.x0, tr.y0);
+            ctx.beginPath();
+            ctx.arc(sp.px, sp.py, 4, 0, Math.PI * 2);
+            ctx.fillStyle = color;
+            ctx.fill();
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = C.bg;
+            ctx.stroke();
+          }
+
+          // Moving particle synchronized with simTime
+          const t0 = pts[0].t, t1 = pts[pts.length - 1].t, span = t1 - t0;
+          if (span > 0.05) {
+            const localT = t0 + ((state.simTime + (tr.isActiveSol ? 0 : tr.phase)) % span);
+            let lo = 0, hi = pts.length - 1;
+            while (lo < hi - 1) {
+              const mid = (lo + hi) >> 1;
+              if (pts[mid].t <= localT) lo = mid;
+              else hi = mid;
+            }
+            const pA = pts[lo], pB = pts[hi];
+            const f = pB.t > pA.t ? (localT - pA.t) / (pB.t - pA.t) : 0;
+            const mx = pA.x + f * (pB.x - pA.x);
+            const my = pA.y + f * (pB.y - pA.y);
+            const ps = mathTo2D(mx, my);
+
+            if (ps.px >= -10 && ps.px <= w + 10 && ps.py >= -10 && ps.py <= h + 10) {
+              ctx.beginPath();
+              ctx.arc(ps.px, ps.py, tr.isActiveSol ? 4.8 : 3.8, 0, Math.PI * 2);
+              ctx.fillStyle = tr.isActiveSol ? C.amber : C.emerald;
+              ctx.fill();
+              ctx.lineWidth = 1.4;
+              ctx.strokeStyle = C.bg;
+              ctx.stroke();
+            }
+
+            if (tr.isActiveSol || tr.isUser || (idx === 0 && !activeTracer)) {
+              activeTracer = { t: localT, x: mx, y: my };
+            }
+          }
+        });
+
+        if (activeTracer) {
+          $('hudTracer').textContent = `t = ${activeTracer.t >= 0 ? '+' : ''}${activeTracer.t.toFixed(2)} → (${activeTracer.x.toFixed(2)}, ${activeTracer.y.toFixed(2)})`;
+        }
+
+        // Equilibrium Origin Dot
+        if (state.mode === 'matrix') {
+          ctx.beginPath();
+          ctx.arc(orig.px, orig.py, 4.8, 0, Math.PI * 2);
+          ctx.fillStyle = C.axis;
+          ctx.fill();
+          ctx.lineWidth = 1.8;
+          ctx.strokeStyle = C.bg;
+          ctx.stroke();
+        }
+      }
+
+      // Render 3D Space
+      function render3D(w, h, C) {
+        const box = 3.5;
+
+        // Wireframe bounding cube [-3.5, 3.5]^3
+        const corners = [];
+        for (const sx of [-box, box]) {
+          for (const sy of [-box, box]) {
+            for (const sz of [-box, box]) {
+              corners.push(project3D(sx, sy, sz));
+            }
+          }
+        }
+        const edges = [
+          [0, 1], [2, 3], [4, 5], [6, 7],
+          [0, 2], [1, 3], [4, 6], [5, 7],
+          [0, 4], [1, 5], [2, 6], [3, 7],
+        ];
+        ctx.strokeStyle = C.cubeWire;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (const [i, j] of edges) {
+          ctx.moveTo(corners[i].px, corners[i].py);
+          ctx.lineTo(corners[j].px, corners[j].py);
+        }
+        ctx.stroke();
+
+        // 3D Coordinate Axes (X, Y, Z)
+        const axes = [
+          { from: [-box, 0, 0], to: [box, 0, 0], label: '+X' },
+          { from: [0, -box, 0], to: [0, box, 0], label: '+Y' },
+          { from: [0, 0, -box], to: [0, 0, box], label: '+Z' },
+        ];
+        ctx.strokeStyle = C.axis;
+        ctx.lineWidth = 1.5;
+        ctx.fillStyle = C.text;
+        ctx.font = '700 11px ui-monospace, monospace';
+        for (const ax of axes) {
+          const p1 = project3D(...ax.from);
+          const p2 = project3D(...ax.to);
+          ctx.beginPath();
+          ctx.moveTo(p1.px, p1.py);
+          ctx.lineTo(p2.px, p2.py);
+          ctx.stroke();
+          drawArrowHead(p2.px, p2.py, Math.atan2(p2.py - p1.py, p2.px - p1.px), 5.5, C.axis);
+          ctx.fillText(ax.label, p2.px + 6, p2.py + 4);
+        }
+
+        // 3D Vector Field Lattice
+        if (state.layers.field && state.mode !== 'solution') {
+          const gVals = [-2.2, 0, 2.2];
+          for (const gx of gVals) {
+            for (const gy of gVals) {
+              for (const gz of gVals) {
+                if (gx === 0 && gy === 0 && gz === 0) continue;
+                const { dx, dy, dz } = evalDerivative(gx, gy, gz);
+                const mag = Math.hypot(dx, dy, dz);
+                if (mag < 1e-6) continue;
+                const len = 0.42;
+                const p1 = project3D(gx, gy, gz);
+                const p2 = project3D(gx + (dx / mag) * len, gy + (dy / mag) * len, gz + (dz / mag) * len);
+                ctx.strokeStyle = C.field;
+                ctx.lineWidth = 1.1;
+                ctx.beginPath();
+                ctx.moveTo(p1.px, p1.py);
+                ctx.lineTo(p2.px, p2.py);
+                ctx.stroke();
+                drawArrowHead(p2.px, p2.py, Math.atan2(p2.py - p1.py, p2.px - p1.px), 3.8, C.field);
+              }
+            }
+          }
+        }
+
+        // 3D Eigenvector Invariant Lines
+        if (state.layers.eigen && state.mode === 'matrix' && state.analysis) {
+          state.analysis.eigenLines.forEach((ev, idx) => {
+            const norm = Math.hypot(ev.vx, ev.vy, ev.vz || 0);
+            if (norm < 1e-8) return;
+            const ux = ev.vx / norm, uy = ev.vy / norm, uz = (ev.vz || 0) / norm;
+            const color = idx === 0 ? C.crimson : (idx === 1 ? C.emerald : C.amber);
+            const p1 = project3D(-ux * box, -uy * box, -uz * box);
+            const p2 = project3D(ux * box, uy * box, uz * box);
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1.8;
+            ctx.setLineDash([5, 4]);
+            ctx.beginPath();
+            ctx.moveTo(p1.px, p1.py);
+            ctx.lineTo(p2.px, p2.py);
+            ctx.stroke();
+            ctx.restore();
+          });
+        }
+
+        // 3D Trajectories & Particles
+        const all = [...state.autoTrajs, ...state.userTrajs];
+        let activeTracer = null;
+
+        all.forEach((tr, idx) => {
+          const pts = tr.pts;
+          if (pts.length < 2) return;
+          const color = tr.isActiveSol ? C.amber : (tr.isUser ? C.crimson : C.cobalt);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = (tr.isActiveSol || tr.isUser) ? 2.3 : 1.5;
+
+          ctx.beginPath();
+          let dist = 0;
+          let prevProj = null;
+          for (let i = 0; i < pts.length; i++) {
+            const pr = project3D(pts[i].x, pts[i].y, pts[i].z);
+            if (i === 0) {
+              ctx.moveTo(pr.px, pr.py);
+            } else {
+              ctx.lineTo(pr.px, pr.py);
+              const seg = Math.hypot(pr.px - prevProj.px, pr.py - prevProj.py);
+              dist += seg;
+              if (dist >= 115 && seg > 0.4) {
+                dist = 0;
+                drawArrowHead(pr.px, pr.py, Math.atan2(pr.py - prevProj.py, pr.px - prevProj.px), 5.5, color);
+              }
+            }
+            prevProj = pr;
+          }
+          ctx.stroke();
+
+          // Animated particle
+          const t0 = pts[0].t, t1 = pts[pts.length - 1].t, span = t1 - t0;
+          if (span > 0.05) {
+            const localT = t0 + ((state.simTime + (tr.isActiveSol ? 0 : tr.phase)) % span);
+            let lo = 0, hi = pts.length - 1;
+            while (lo < hi - 1) {
+              const mid = (lo + hi) >> 1;
+              if (pts[mid].t <= localT) lo = mid;
+              else hi = mid;
+            }
+            const pA = pts[lo], pB = pts[hi];
+            const f = pB.t > pA.t ? (localT - pA.t) / (pB.t - pA.t) : 0;
+            const mx = pA.x + f * (pB.x - pA.x);
+            const my = pA.y + f * (pB.y - pA.y);
+            const mz = pA.z + f * (pB.z - pA.z);
+            const ps = project3D(mx, my, mz);
+
+            ctx.beginPath();
+            ctx.arc(ps.px, ps.py, (tr.isActiveSol ? 4.8 : 3.8) * ps.persp, 0, Math.PI * 2);
+            ctx.fillStyle = tr.isActiveSol ? C.amber : C.emerald;
+            ctx.fill();
+            ctx.lineWidth = 1.3;
+            ctx.strokeStyle = C.bg;
+            ctx.stroke();
+
+            if (tr.isActiveSol || tr.isUser || (idx === 0 && !activeTracer)) {
+              activeTracer = { t: localT, x: mx, y: my, z: mz };
+            }
+          }
+        });
+
+        if (activeTracer) {
+          $('hudTracer').textContent = `t = ${activeTracer.t >= 0 ? '+' : ''}${activeTracer.t.toFixed(2)} → (${activeTracer.x.toFixed(2)}, ${activeTracer.y.toFixed(2)}, ${activeTracer.z.toFixed(2)})`;
+        }
+
+        // Origin Dot
+        if (state.mode === 'matrix') {
+          const o = project3D(0, 0, 0);
+          ctx.beginPath();
+          ctx.arc(o.px, o.py, 4.8, 0, Math.PI * 2);
+          ctx.fillStyle = C.axis;
+          ctx.fill();
+        }
+      }
+
+      function render() {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        if (!w || !h) return;
+        const C = getThemeColors();
+        ctx.fillStyle = C.bg;
+        ctx.fillRect(0, 0, w, h);
+
+        if (state.dim === 2) render2D(w, h, C);
+        else render3D(w, h, C);
+      }
+
+      // =========================================================================
+      // 8. UI SYNCHRONIZATION, POINCARE PLOT & LOCAL HISTORY
+      // =========================================================================
+      function positionPill(controlEl, pillEl, index, count) {
+        const w = (controlEl.clientWidth - 4) / count;
+        pillEl.style.width = `${w}px`;
+        pillEl.style.transform = `translateX(${index * w}px)`;
+      }
+
+      function updatePills() {
+        positionPill($('dimControl'), $('dimPill'), state.dim === 2 ? 0 : 1, 2);
+        const mIdx = state.mode === 'matrix' ? 0 : (state.mode === 'equations' ? 1 : 2);
+        positionPill($('modeControl'), $('modePill'), mIdx, 3);
+      }
+
+      function renderMatrixInputs() {
+        const grid = $('matrixGrid');
+        const n = state.dim;
+        grid.className = `matrix-grid dim-${n}`;
+        const arr = n === 2 ? state.mat2 : state.mat3;
+        grid.innerHTML = '';
+
+        arr.forEach((val, idx) => {
+          const inp = document.createElement('input');
+          inp.type = 'number';
+          inp.step = 'any';
+          inp.className = 'mat-cell';
+          inp.value = val;
+          inp.addEventListener('input', () => {
+            const parsed = parseFloat(inp.value);
+            if (!Number.isNaN(parsed)) {
+              arr[idx] = parsed;
+              recomputeAll(true);
+            }
+          });
+          grid.appendChild(inp);
+        });
+
+        const vars = n === 2 ? ['x', 'y'] : ['x', 'y', 'z'];
+        $('lhsVec').innerHTML = vars.map((v) => `<div>${v}</div>`).join('');
+        $('rhsVec').innerHTML = vars.map((v) => `<div>${v}</div>`).join('');
+      }
+
+      function updateDiagnosticsUI() {
+        const isMatrix = state.mode === 'matrix';
+        $('diagnosticsSection').classList.toggle('hidden', !isMatrix);
+        $('nonMatrixNote').classList.toggle('hidden', isMatrix);
+
+        if (!isMatrix) {
+          $('nonMatrixTitle').textContent = state.mode === 'equations'
+            ? 'Numerical RK4 Phase Portrait'
+            : 'Parametric Solution Family X(t)';
+          $('nonMatrixDesc').textContent = state.mode === 'equations'
+            ? 'Trajectories are integrated forward and backward via 4th-Order Runge-Kutta. Click anywhere on the canvas to launch custom paths.'
+            : 'Active amber trajectory tracks your chosen (c₁, c₂) constants; cobalt trajectories show the surrounding solution family across varying constants.';
+          return;
+        }
+
+        const res = state.dim === 2 ? analyze2x2(state.mat2) : analyze3x3(state.mat3);
+        state.analysis = res;
+
+        $('diagDimTag').textContent = `${state.dim}×${state.dim}`;
+        const banner = $('stabilityBanner');
+        banner.className = `status-banner status-${res.stabilityClass}`;
+        $('stabilityLabel').textContent = res.stabilityText;
+
+        $('kpiTrace').textContent = fmt(res.tr, 2);
+        $('kpiDet').textContent = fmt(res.det, 2);
+        $('kpiThirdTitle').textContent = res.thirdTitle;
+        $('kpiThirdVal').textContent = fmt(res.thirdVal, 2);
+        $('kpiRankNull').textContent = `${res.rank} / ${res.nullity}`;
+
+        $('algCharPoly').textContent = res.charPoly;
+        $('algEigenvals').textContent = res.eigenvalsText;
+        $('algEigenvecs').textContent = res.eigenvecsText;
+        $('algWronskian').textContent = res.wronskianText;
+        $('algEquilibrium').textContent = res.eqText;
+        $('algGenSol').textContent = res.genSolText;
+
+        // Poincare SVG only for 2x2
+        $('poincareCard').classList.toggle('hidden', state.dim !== 2);
+        if (state.dim === 2) {
+          $('poincareCoords').textContent = `(${fmt(res.tr, 2)}, ${fmt(res.det, 2)})`;
+          const cx = Math.min(248, Math.max(12, 130 + res.tr * 16));
+          const cy = Math.min(112, Math.max(10, 82 - res.det * 11));
+          $('poincareDot').setAttribute('cx', cx);
+          $('poincareDot').setAttribute('cy', cy);
+        }
+      }
+
+      function populatePresets() {
+        const sel = $('presetSelect');
+        sel.innerHTML = '';
+        PRESETS[state.dim].forEach((p) => {
+          const opt = document.createElement('option');
+          opt.value = p.id;
+          opt.textContent = p.name;
+          sel.appendChild(opt);
+        });
+        $('presetHint').textContent = `${state.dim}D Library`;
+      }
+
+      function syncInputsFromState() {
+        const is3 = state.dim === 3;
+        $('rowDz').classList.toggle('hidden', !is3);
+        $('rowSolZ').classList.toggle('hidden', !is3);
+        $('rowSliderC3').classList.toggle('hidden', !is3);
+        $('seedZ').classList.toggle('hidden', !is3);
+        $('wrapNullclines').classList.toggle('hidden', is3);
+        $('cam3dPresets').classList.toggle('hidden', !is3);
+
+        $('panelMatrix').classList.toggle('hidden', state.mode !== 'matrix');
+        $('panelEquations').classList.toggle('hidden', state.mode !== 'equations');
+        $('panelSolution').classList.toggle('hidden', state.mode !== 'solution');
+
+        if (state.dim === 2) {
+          $('inDx').value = state.eq2.dx;
+          $('inDy').value = state.eq2.dy;
+          $('inSolX').value = state.sol2.x;
+          $('inSolY').value = state.sol2.y;
+          $('hudHint').textContent = 'Click canvas to seed • Drag to pan • Scroll to zoom • Space: Play/Pause';
+        } else {
+          $('inDx').value = state.eq3.dx;
+          $('inDy').value = state.eq3.dy;
+          $('inDz').value = state.eq3.dz;
+          $('inSolX').value = state.sol3.x;
+          $('inSolY').value = state.sol3.y;
+          $('inSolZ').value = state.sol3.z;
+          $('hudHint').textContent = 'Drag to orbit 3D space • Scroll to zoom • Use + Seed for (x₀,y₀,z₀)';
+          $('hudPrimaryLine').innerHTML = `<span>3D Orbit: <strong id="hudOrbit">Yaw ${fmt(state.cam3.yaw, 2)}, Pitch ${fmt(state.cam3.pitch, 2)}</strong></span>`;
+        }
+
+        $('sliderC1').value = state.constants.c1;
+        $('valC1').textContent = state.constants.c1.toFixed(1);
+        $('sliderC2').value = state.constants.c2;
+        $('valC2').textContent = state.constants.c2.toFixed(1);
+        $('sliderC3').value = state.constants.c3;
+        $('valC3').textContent = state.constants.c3.toFixed(1);
+
+        renderMatrixInputs();
+        updatePills();
+      }
+
+      function compileCurrentExpressions() {
+        if (state.mode === 'equations') {
+          if (state.dim === 2) {
+            const fx = compileSafeExpr($('inDx').value, ['x', 'y', 't']);
+            const fy = compileSafeExpr($('inDy').value, ['x', 'y', 't']);
+            state.eq2 = { dx: $('inDx').value, dy: $('inDy').value };
+            state.compiledEq = { fx, fy, fz: () => 0 };
+          } else {
+            const fx = compileSafeExpr($('inDx').value, ['x', 'y', 'z', 't']);
+            const fy = compileSafeExpr($('inDy').value, ['x', 'y', 'z', 't']);
+            const fz = compileSafeExpr($('inDz').value, ['x', 'y', 'z', 't']);
+            state.eq3 = { dx: $('inDx').value, dy: $('inDy').value, dz: $('inDz').value };
+            state.compiledEq = { fx, fy, fz };
+          }
+          $('eqError').textContent = 'Compiled & active';
+          $('eqError').style.color = 'var(--accent-emerald)';
+        } else if (state.mode === 'solution') {
+          if (state.dim === 2) {
+            const fx = compileSafeExpr($('inSolX').value, ['t', 'c1', 'c2']);
+            const fy = compileSafeExpr($('inSolY').value, ['t', 'c1', 'c2']);
+            state.sol2 = { x: $('inSolX').value, y: $('inSolY').value };
+            state.compiledSol = { fx, fy, fz: () => 0 };
+          } else {
+            const fx = compileSafeExpr($('inSolX').value, ['t', 'c1', 'c2', 'c3']);
+            const fy = compileSafeExpr($('inSolY').value, ['t', 'c1', 'c2', 'c3']);
+            const fz = compileSafeExpr($('inSolZ').value, ['t', 'c1', 'c2', 'c3']);
+            state.sol3 = { x: $('inSolX').value, y: $('inSolY').value, z: $('inSolZ').value };
+            state.compiledSol = { fx, fy, fz };
+          }
+          $('solError').textContent = 'Parametric family active';
+          $('solError').style.color = 'var(--accent-emerald)';
+        }
+      }
+
+      function recomputeAll(recordHist = false) {
+        try {
+          if (state.mode !== 'matrix') compileCurrentExpressions();
+        } catch (err) {
+          if (state.mode === 'equations') {
+            $('eqError').textContent = err.message;
+            $('eqError').style.color = 'var(--accent-crimson)';
+          } else {
+            $('solError').textContent = err.message;
+            $('solError').style.color = 'var(--accent-crimson)';
+          }
+          return;
+        }
+
+        updateDiagnosticsUI();
+        rebuildTrajectories();
+        render();
+
+        if (recordHist) saveHistorySnapshot();
+      }
+
+      // =========================================================================
+      // 9. LOCAL STORAGE HISTORY ENGINE
+      // =========================================================================
+      function loadHistory() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          state.history = raw ? JSON.parse(raw) : [];
+        } catch {
+          state.history = [];
+        }
+        renderHistoryList();
+      }
+
+      function persistHistory() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.history.slice(0, 40)));
+        } catch {
+          // ignore quota error
+        }
+        renderHistoryList();
+      }
+
+      function saveHistorySnapshot() {
+        let summary = '';
+        let badge = state.mode === 'matrix' && state.analysis
+          ? state.analysis.stabilityText.split('—')[0].trim()
+          : (state.mode === 'equations' ? 'ODE System' : 'Parametric X(t)');
+
+        if (state.mode === 'matrix') {
+          const m = state.dim === 2 ? state.mat2 : state.mat3;
+          summary = state.dim === 2
+            ? `A = [${m[0]}, ${m[1]}; ${m[2]}, ${m[3]}]`
+            : `A = [${m[0]},${m[1]},${m[2]}; ${m[3]},${m[4]},${m[5]}; ${m[6]},${m[7]},${m[8]}]`;
+        } else if (state.mode === 'equations') {
+          summary = state.dim === 2
+            ? `dx=${state.eq2.dx}, dy=${state.eq2.dy}`
+            : `dx=${state.eq3.dx}, dy=${state.eq3.dy}, dz=${state.eq3.dz}`;
+        } else {
+          summary = state.dim === 2
+            ? `x(t)=${state.sol2.x}, y(t)=${state.sol2.y}`
+            : `x(t)=${state.sol3.x}, y(t)=${state.sol3.y}, z(t)=${state.sol3.z}`;
+        }
+
+        const hash = `${state.dim}|${state.mode}|${summary}`;
+        if (hash === state.lastSavedHash) return;
+        state.lastSavedHash = hash;
+
+        const item = {
+          id: Date.now() + Math.random(),
+          ts: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          dim: state.dim,
+          mode: state.mode,
+          summary,
+          badge,
+          pinned: false,
+          payload: {
+            mat2: [...state.mat2],
+            mat3: [...state.mat3],
+            eq2: { ...state.eq2 },
+            eq3: { ...state.eq3 },
+            sol2: { ...state.sol2 },
+            sol3: { ...state.sol3 },
+            constants: { ...state.constants },
+          },
+        };
+
+        // Keep pinned items at top, prepend new unpinned item
+        const pinned = state.history.filter((h) => h.pinned);
+        const unpinned = state.history.filter((h) => !h.pinned);
+        state.history = [...pinned, item, ...unpinned].slice(0, 40);
+        persistHistory();
+      }
+
+      function renderHistoryList() {
+        $('historyBadge').textContent = state.history.length;
+        $('drawerCountTag').textContent = `${state.history.length} saved`;
+        const list = $('historyList');
+        list.innerHTML = '';
+
+        if (state.history.length === 0) {
+          list.innerHTML = '<div style="text-align:center; padding:28px 12px; color:var(--text-muted); font-size:12px;">No evaluated systems yet. Edit a matrix or equation to auto-save.</div>';
+          return;
+        }
+
+        state.history.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'hist-item';
+          card.innerHTML = `
+            <div class="hist-top">
+              <div style="display:flex; gap:4px; align-items:center;">
+                <span class="tag">${item.dim}×${item.dim}</span>
+                <span class="tag">${item.mode.toUpperCase()}</span>
+                <span style="font-size:10.5px; font-weight:600; color:var(--accent-cobalt);">${item.badge}</span>
+              </div>
+              <div class="hist-actions">
+                <button class="mini-icon-btn ${item.pinned ? 'pinned' : ''}" data-act="pin" title="Pin / Unpin">★</button>
+                <button class="mini-icon-btn" data-act="del" title="Delete">✕</button>
+              </div>
+            </div>
+            <div class="hist-formula mono">${item.summary}</div>
+            <div class="hist-meta">
+              <span>Saved ${item.ts}</span>
+              <span style="color:var(--accent-cobalt); font-weight:600;">Click to restore →</span>
+            </div>
+          `;
+
+          card.addEventListener('click', (e) => {
+            const act = e.target.getAttribute('data-act');
+            if (act === 'pin') {
+              e.stopPropagation();
+              item.pinned = !item.pinned;
+              const pinned = state.history.filter((h) => h.pinned);
+              const unpinned = state.history.filter((h) => !h.pinned);
+              state.history = [...pinned, ...unpinned];
+              persistHistory();
+              return;
+            }
+            if (act === 'del') {
+              e.stopPropagation();
+              state.history = state.history.filter((h) => h.id !== item.id);
+              persistHistory();
+              return;
+            }
+
+            // Restore snapshot
+            state.dim = item.dim;
+            state.mode = item.mode;
+            state.mat2 = [...item.payload.mat2];
+            state.mat3 = [...item.payload.mat3];
+            state.eq2 = { ...item.payload.eq2 };
+            state.eq3 = { ...item.payload.eq3 };
+            state.sol2 = { ...item.payload.sol2 };
+            state.sol3 = { ...item.payload.sol3 };
+            state.constants = { ...item.payload.constants };
+            state.userTrajs = [];
+
+            document.querySelectorAll('#dimControl .seg-btn').forEach((b) => {
+              b.classList.toggle('active', Number(b.dataset.dim) === state.dim);
+            });
+            document.querySelectorAll('#modeControl .seg-btn').forEach((b) => {
+              b.classList.toggle('active', b.dataset.mode === state.mode);
+            });
+
+            populatePresets();
+            syncInputsFromState();
+            recomputeAll(false);
+            toggleDrawer(false);
+            showToast('Restored from history');
+          });
+
+          list.appendChild(card);
+        });
+      }
+
+      // =========================================================================
+      // 10. EVENT HANDLERS, INERTIAL CAMERA & 60FPS ANIMATION LOOP
+      // =========================================================================
+      function showToast(msg) {
+        const t = $('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.remove('show'), 2100);
+      }
+
+      function toggleDrawer(open) {
+        $('historyDrawer').classList.toggle('open', open);
+        $('historyBackdrop').classList.toggle('open', open);
+      }
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const minSide = Math.min(rect.width, rect.height);
+        if (!state.cam2.init && minSide > 0) {
+          state.cam2.scale = minSide / 8.2;
+          state.cam2.init = true;
+        }
+        if (!state.cam3.init && minSide > 0) {
+          state.cam3.scale = minSide / 10.5;
+          state.cam3.init = true;
+        }
+        updatePills();
+        render();
+      }
+
+      // Dimension Switch (2x2 vs 3x3)
+      document.querySelectorAll('#dimControl .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const newDim = Number(btn.dataset.dim);
+          if (newDim === state.dim) return;
+          state.dim = newDim;
+          state.userTrajs = [];
+          document.querySelectorAll('#dimControl .seg-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          populatePresets();
+          syncInputsFromState();
+          recomputeAll(true);
+        });
+      });
+
+      // Mode Switch (Matrix / Equations / Solution)
+      document.querySelectorAll('#modeControl .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const newMode = btn.dataset.mode;
+          if (newMode === state.mode) return;
+          state.mode = newMode;
+          document.querySelectorAll('#modeControl .seg-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          syncInputsFromState();
+          recomputeAll(true);
+        });
+      });
+
+      // Preset Loader
+      $('presetSelect').addEventListener('change', () => {
+        const p = PRESETS[state.dim].find((x) => x.id === $('presetSelect').value);
+        if (!p) return;
+        state.mode = p.mode;
+        state.userTrajs = [];
+        if (p.mode === 'matrix') {
+          if (state.dim === 2) state.mat2 = [...p.mat];
+          else state.mat3 = [...p.mat];
+        } else if (p.mode === 'equations') {
+          if (state.dim === 2) state.eq2 = { ...p.eq };
+          else state.eq3 = { ...p.eq };
+        } else if (p.mode === 'solution') {
+          if (state.dim === 2) state.sol2 = { ...p.sol };
+          else state.sol3 = { ...p.sol };
+          if (p.c) Object.assign(state.constants, p.c);
+        }
+
+        document.querySelectorAll('#modeControl .seg-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.mode === state.mode);
+        });
+        syncInputsFromState();
+        recomputeAll(true);
+      });
+
+      // Matrix Utilities (-A, A^T, Random, Reset)
+      $('btnNegateA').addEventListener('click', () => {
+        if (state.dim === 2) state.mat2 = state.mat2.map((v) => -v);
+        else state.mat3 = state.mat3.map((v) => -v);
+        renderMatrixInputs();
+        recomputeAll(true);
+      });
+
+      $('btnTransposeA').addEventListener('click', () => {
+        if (state.dim === 2) {
+          const [a, b, c, d] = state.mat2;
+          state.mat2 = [a, c, b, d];
+        } else {
+          const [a, b, c, d, e, f, g, h, i] = state.mat3;
+          state.mat3 = [a, d, g, b, e, h, c, f, i];
+        }
+        renderMatrixInputs();
+        recomputeAll(true);
+      });
+
+      $('btnRandomA').addEventListener('click', () => {
+        const randInt = () => Math.floor(Math.random() * 7) - 3;
+        if (state.dim === 2) state.mat2 = [randInt(), randInt(), randInt(), randInt()];
+        else state.mat3 = Array.from({ length: 9 }, randInt);
+        renderMatrixInputs();
+        recomputeAll(true);
+      });
+
+      $('btnResetA').addEventListener('click', () => {
+        if (state.dim === 2) state.mat2 = [-1, 0, 0, -2];
+        else state.mat3 = [-1, 0, 0, 0, -2, 0, 0, 0, -3];
+        renderMatrixInputs();
+        recomputeAll(true);
+      });
+
+      // Equations & Solution Apply Buttons + Enter key
+      $('btnPlotEq').addEventListener('click', () => recomputeAll(true));
+      $('btnPlotSol').addEventListener('click', () => recomputeAll(true));
+      ['inDx', 'inDy', 'inDz'].forEach((id) => {
+        $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter') recomputeAll(true); });
+      });
+      ['inSolX', 'inSolY', 'inSolZ'].forEach((id) => {
+        $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter') recomputeAll(true); });
+      });
+
+      // Integration Constant Sliders (c1, c2, c3)
+      ['c1', 'c2', 'c3'].forEach((key, i) => {
+        const sId = `sliderC${i + 1}`;
+        const vId = `valC${i + 1}`;
+        $(sId).addEventListener('input', () => {
+          const val = parseFloat($(sId).value);
+          state.constants[key] = val;
+          $(vId).textContent = val.toFixed(1);
+          if (state.mode === 'solution') {
+            rebuildTrajectories();
+            render();
+          }
+        });
+      });
+
+      // Seed Custom Coordinate Button
+      $('btnAddSeed').addEventListener('click', () => {
+        if (state.mode === 'solution') {
+          showToast('Use c₁, c₂ sliders in Solution mode');
+          return;
+        }
+        const x0 = parseFloat($('seedX').value) || 0;
+        const y0 = parseFloat($('seedY').value) || 0;
+        const z0 = state.dim === 3 ? (parseFloat($('seedZ').value) || 0) : 0;
+        state.userTrajs.push(integrateRK4(x0, y0, z0, true));
+        render();
+      });
+
+      // Layer Checkboxes
+      $('chkAuto').addEventListener('change', () => {
+        state.layers.auto = $('chkAuto').checked;
+        rebuildTrajectories();
+        render();
+      });
+      $('chkField').addEventListener('change', () => {
+        state.layers.field = $('chkField').checked;
+        render();
+      });
+      $('chkEigen').addEventListener('change', () => {
+        state.layers.eigen = $('chkEigen').checked;
+        render();
+      });
+      $('chkNull').addEventListener('change', () => {
+        state.layers.nullclines = $('chkNull').checked;
+        render();
+      });
+
+      // Playback Dock Controls
+      function setPlaying(val) {
+        state.playing = val;
+        $('playPauseIcon').textContent = val ? '❚❚' : '▶';
+        $('playPauseLabel').textContent = val ? 'Pause' : 'Play';
+      }
+
+      $('btnPlayPause').addEventListener('click', () => setPlaying(!state.playing));
+
+      $('timeScrubber').addEventListener('input', () => {
+        setPlaying(false);
+        state.simTime = parseFloat($('timeScrubber').value);
+        $('scrubberTimeLabel').textContent = `t=${state.simTime.toFixed(1)}s`;
+        render();
+      });
+
+      $('btnSpeed').addEventListener('click', () => {
+        const speeds = [0.5, 1, 2];
+        const next = speeds[(speeds.indexOf(state.speed) + 1) % speeds.length];
+        state.speed = next;
+        $('btnSpeed').textContent = `${next}×`;
+      });
+
+      $('btnAutoSeedNow').addEventListener('click', () => {
+        state.layers.auto = true;
+        $('chkAuto').checked = true;
+        rebuildTrajectories();
+        render();
+      });
+
+      $('btnClearCustom').addEventListener('click', () => {
+        state.userTrajs = [];
+        render();
+        showToast('Cleared custom trajectories');
+      });
+
+      // Camera Controls & Inertial Pointer Drag
+      function resetCamera() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const minSide = Math.min(rect.width, rect.height);
+        if (state.dim === 2) {
+          state.cam2 = { cx: 0, cy: 0, scale: minSide / 8.2, vx: 0, vy: 0, init: true };
+        } else {
+          state.cam3 = { yaw: -0.68, pitch: 0.42, scale: minSide / 10.5, vYaw: 0, vPitch: 0, init: true };
+          if ($('hudOrbit')) $('hudOrbit').textContent = `Yaw ${fmt(state.cam3.yaw, 2)}, Pitch ${fmt(state.cam3.pitch, 2)}`;
+        }
+        render();
+      }
+
+      $('btnResetView').addEventListener('click', resetCamera);
+      $('btnZoomIn').addEventListener('click', () => {
+        if (state.dim === 2) state.cam2.scale = Math.min(1000, state.cam2.scale * 1.25);
+        else state.cam3.scale = Math.min(600, state.cam3.scale * 1.25);
+        render();
+      });
+      $('btnZoomOut').addEventListener('click', () => {
+        if (state.dim === 2) state.cam2.scale = Math.max(12, state.cam2.scale / 1.25);
+        else state.cam3.scale = Math.max(12, state.cam3.scale / 1.25);
+        render();
+      });
+
+      document.querySelectorAll('#cam3dPresets .cam-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const c = btn.dataset.cam;
+          state.cam3.vYaw = 0;
+          state.cam3.vPitch = 0;
+          if (c === 'iso') { state.cam3.yaw = -0.68; state.cam3.pitch = 0.42; }
+          else if (c === 'xy') { state.cam3.yaw = 0; state.cam3.pitch = Math.PI / 2 - 0.01; }
+          else if (c === 'xz') { state.cam3.yaw = 0; state.cam3.pitch = 0; }
+          else if (c === 'yz') { state.cam3.yaw = -Math.PI / 2; state.cam3.pitch = 0; }
+          if ($('hudOrbit')) $('hudOrbit').textContent = `Yaw ${fmt(state.cam3.yaw, 2)}, Pitch ${fmt(state.cam3.pitch, 2)}`;
+          render();
+        });
+      });
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        const r = canvas.getBoundingClientRect();
+        const px = e.clientX - r.left, py = e.clientY - r.top;
+        state.pointer.down = true;
+        state.pointer.moved = false;
+        state.pointer.startX = px;
+        state.pointer.startY = py;
+        state.pointer.lastX = px;
+        state.pointer.lastY = py;
+        state.cam2.vx = 0; state.cam2.vy = 0;
+        state.cam3.vYaw = 0; state.cam3.vPitch = 0;
+        canvas.setPointerCapture(e.pointerId);
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        const r = canvas.getBoundingClientRect();
+        const px = e.clientX - r.left, py = e.clientY - r.top;
+
+        if (state.dim === 2) {
+          const m = screenTo2D(px, py);
+          state.pointer.mathX = m.x;
+          state.pointer.mathY = m.y;
+          const v = state.mode === 'solution' ? { dx: 0, dy: 0 } : evalDerivative(m.x, m.y, 0);
+          if ($('hudCursor')) $('hudCursor').textContent = `(${m.x.toFixed(2)}, ${m.y.toFixed(2)})`;
+          if ($('hudVel')) $('hudVel').textContent = state.mode === 'solution' ? 'Parametric' : `(${v.dx.toFixed(2)}, ${v.dy.toFixed(2)})`;
+        }
+
+        if (state.pointer.down) {
+          const dx = px - state.pointer.lastX;
+          const dy = py - state.pointer.lastY;
+          if (Math.hypot(px - state.pointer.startX, py - state.pointer.startY) > 4) {
+            state.pointer.moved = true;
+            canvas.style.cursor = 'grabbing';
+          }
+          if (state.pointer.moved) {
+            if (state.dim === 2) {
+              state.cam2.cx -= dx / state.cam2.scale;
+              state.cam2.cy += dy / state.cam2.scale;
+              state.cam2.vx = -dx / state.cam2.scale;
+              state.cam2.vy = dy / state.cam2.scale;
+            } else {
+              state.cam3.yaw -= dx * 0.008;
+              state.cam3.pitch = Math.max(-1.55, Math.min(1.55, state.cam3.pitch + dy * 0.008));
+              state.cam3.vYaw = -dx * 0.008;
+              state.cam3.vPitch = dy * 0.008;
+              if ($('hudOrbit')) $('hudOrbit').textContent = `Yaw ${fmt(state.cam3.yaw, 2)}, Pitch ${fmt(state.cam3.pitch, 2)}`;
+            }
+            render();
+          }
+        }
+        state.pointer.lastX = px;
+        state.pointer.lastY = py;
+      });
+
+      canvas.addEventListener('pointerup', (e) => {
+        if (!state.pointer.down) return;
+        const r = canvas.getBoundingClientRect();
+        const px = e.clientX - r.left, py = e.clientY - r.top;
+
+        if (!state.pointer.moved && state.dim === 2 && state.mode !== 'solution') {
+          const m = screenTo2D(px, py);
+          state.userTrajs.push(integrateRK4(m.x, m.y, 0, true));
+          render();
+        }
+        state.pointer.down = false;
+        canvas.style.cursor = 'crosshair';
+        if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
+      });
+
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const r = canvas.getBoundingClientRect();
+        const px = e.clientX - r.left, py = e.clientY - r.top;
+        const factor = e.deltaY < 0 ? 1.14 : 1 / 1.14;
+
+        if (state.dim === 2) {
+          const before = screenTo2D(px, py);
+          state.cam2.scale = Math.min(1000, Math.max(12, state.cam2.scale * factor));
+          const after = screenTo2D(px, py);
+          state.cam2.cx += before.x - after.x;
+          state.cam2.cy += before.y - after.y;
+        } else {
+          state.cam3.scale = Math.min(600, Math.max(12, state.cam3.scale * factor));
+        }
+        render();
+      }, { passive: false });
+
+      // Theme, Export PNG, Copy Report, History Drawer, Shortcuts
+      function applyTheme(theme) {
+        state.theme = theme;
+        document.documentElement.setAttribute('data-theme', theme);
+        $('iconMoon').classList.toggle('hidden', theme === 'dark');
+        $('iconSun').classList.toggle('hidden', theme !== 'dark');
+        try { localStorage.setItem(THEME_KEY, theme); } catch {}
+        render();
+      }
+
+      $('themeBtn').addEventListener('click', () => {
+        applyTheme(state.theme === 'light' ? 'dark' : 'light');
+      });
+
+      $('exportPngBtn').addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.download = `phaselab-${state.dim}d-${Date.now()}.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+        showToast('Exported high-DPI PNG');
+      });
+
+      $('copyReportBtn').addEventListener('click', () => {
+        let report = `PhaseLab (${state.dim}x${state.dim} ${state.mode.toUpperCase()}) Report\n`;
+        if (state.mode === 'matrix' && state.analysis) {
+          const res = state.analysis;
+          const m = state.dim === 2 ? state.mat2 : state.mat3;
+          report += `Matrix A: [${m.join(', ')}]\n`;
+          report += `Trace: ${fmt(res.tr)}, Det: ${fmt(res.det)}, Rank: ${res.rank}, Nullity: ${res.nullity}\n`;
+          report += `Characteristic Polynomial: ${res.charPoly}\n`;
+          report += `Eigenvalues: ${res.eigenvalsText}\n`;
+          report += `Eigenvectors: ${res.eigenvecsText}\n`;
+          report += `Wronskian: ${res.wronskianText}\n`;
+          report += `Equilibrium: ${res.eqText}\n`;
+          report += `Stability: ${res.stabilityText}\n`;
+          report += `General Solution: ${res.genSolText}\n`;
+        } else if (state.mode === 'equations') {
+          report += state.dim === 2
+            ? `dx/dt = ${state.eq2.dx}\ndy/dt = ${state.eq2.dy}\n`
+            : `dx/dt = ${state.eq3.dx}\ndy/dt = ${state.eq3.dy}\ndz/dt = ${state.eq3.dz}\n`;
+        } else {
+          report += state.dim === 2
+            ? `x(t) = ${state.sol2.x}\ny(t) = ${state.sol2.y}\n`
+            : `x(t) = ${state.sol3.x}\ny(t) = ${state.sol3.y}\nz(t) = ${state.sol3.z}\n`;
+        }
+
+        const ta = document.createElement('textarea');
+        ta.value = report;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Algebraic report copied');
+      });
+
+      $('historyBtn').addEventListener('click', () => toggleDrawer(true));
+      $('btnCloseHistory').addEventListener('click', () => toggleDrawer(false));
+      $('historyBackdrop').addEventListener('click', () => toggleDrawer(false));
+      $('btnClearHistory').addEventListener('click', () => {
+        state.history = state.history.filter((h) => h.pinned);
+        persistHistory();
+        showToast('Cleared unpinned history');
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          setPlaying(!state.playing);
+        } else if (e.key === 'r' || e.key === 'R') {
+          resetCamera();
+        } else if (e.key === 'c' || e.key === 'C') {
+          state.userTrajs = [];
+          render();
+          showToast('Cleared custom trajectories');
+        }
+      });
+
+      // Locked 60fps Master Loop (handles time particles & inertial damping)
+      function tick(ts) {
+        if (!state.lastFrameTs) state.lastFrameTs = ts;
+        const dt = Math.min(0.05, (ts - state.lastFrameTs) / 1000);
+        state.lastFrameTs = ts;
+
+        let needsRender = false;
+
+        if (state.playing) {
+          state.simTime += dt * 1.3 * state.speed;
+          const scrubVal = state.simTime % 10;
+          $('timeScrubber').value = scrubVal.toFixed(2);
+          $('scrubberTimeLabel').textContent = `t=${scrubVal.toFixed(1)}s`;
+          needsRender = true;
+        }
+
+        // Inertial coasting when pointer released
+        if (!state.pointer.down) {
+          if (state.dim === 2 && (Math.abs(state.cam2.vx) > 1e-4 || Math.abs(state.cam2.vy) > 1e-4)) {
+            state.cam2.cx += state.cam2.vx;
+            state.cam2.cy += state.cam2.vy;
+            state.cam2.vx *= 0.86;
+            state.cam2.vy *= 0.86;
+            needsRender = true;
+          } else if (state.dim === 3 && (Math.abs(state.cam3.vYaw) > 1e-4 || Math.abs(state.cam3.vPitch) > 1e-4)) {
+            state.cam3.yaw += state.cam3.vYaw;
+            state.cam3.pitch = Math.max(-1.55, Math.min(1.55, state.cam3.pitch + state.cam3.vPitch));
+            state.cam3.vYaw *= 0.86;
+            state.cam3.vPitch *= 0.86;
+            if ($('hudOrbit')) $('hudOrbit').textContent = `Yaw ${fmt(state.cam3.yaw, 2)}, Pitch ${fmt(state.cam3.pitch, 2)}`;
+            needsRender = true;
+          }
+        }
+
+        if (needsRender) render();
+        requestAnimationFrame(tick);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+
+      // =========================================================================
+      // 11. BOOTSTRAP
+      // =========================================================================
+      const savedTheme = (() => { try { return localStorage.getItem(THEME_KEY); } catch { return null; } })();
+      applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+      loadHistory();
+      populatePresets();
+      syncInputsFromState();
+      recomputeAll(true);
+      resizeCanvas();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
