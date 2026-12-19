@@ -1,0 +1,5 @@
+{
+  "name": "PhaseLab",
+  "description": "Plot 2D and 3D phase portraits, vector fields, nullclines, eigenvalues, and ODE trajectories in real time with RK4 integration.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- SEO_META_START -->
+  <title>PhaseLab — Interactive 2D &amp; 3D Phase Portrait Plotter</title>
+  <meta name="description" content="Plot 2D and 3D phase portraits, vector fields, nullclines, eigenvalues, and ODE trajectories in real time. Free interactive dynamical systems tool with RK4." />
+  <meta name="keywords" content="phase portrait plot, phase portrait plotter, 2D phase portrait, 3D phase space, vector field plotter, ODE solver, slope field, eigenvalue stability, nullclines, Runge-Kutta RK4, Lorenz attractor, Van der Pol oscillator, Lotka-Volterra, Poincaré diagram, dynamical systems" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PhaseLab" />
+  <meta property="og:title" content="PhaseLab — Interactive 2D &amp; 3D Phase Portrait Plotter" />
+  <meta property="og:description" content="Plot 2D and 3D phase portraits, vector fields, nullclines, eigenvalues, and ODE trajectories in real time. Free interactive dynamical systems tool with RK4." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PhaseLab — Interactive 2D &amp; 3D Phase Portrait Plotter" />
+  <meta name="twitter:description" content="Plot 2D and 3D phase portraits, vector fields, nullclines, eigenvalues, and ODE trajectories in real time. Free interactive dynamical systems tool with RK4." />
+  <!-- SEO_META_END -->
+
+  <meta name="theme-color" content="#f8f8f8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/theme-init.js"></script>
+</head>
+<body>
+  <!-- Single-Row Graphing Tool Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="btn btn-icon btn-ghost mobile-menu-btn" id="mobileMenuBtn" aria-label="Open controls menu" aria-expanded="false" aria-controls="inspectorPane">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+      <a href="/" class="brand-link" aria-label="PhaseLab home">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5.25" fill="var(--bg-canvas)" stroke="var(--border-strong)" stroke-width="1.2" />
+          <path d="M4 12h16M12 4v16" stroke="var(--text-muted)" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M5 18.2C8.8 13.8 10.6 12 12 12s3.2-1.8 7-6.2" stroke="var(--accent-green)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="1.8" fill="var(--plot-red)" />
+        </svg>
+        <span>PhaseLab</span>
+      </a>
+    </div>
+
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#workstation">Plotter</a>
+      <a href="#examples">Examples</a>
+      <a href="#stability">Stability</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="top-actions">
+      <button type="button" class="btn btn-ghost" id="historyBtn" aria-label="Open saved systems">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="action-label-desktop">Saved</span>
+        <span class="btn-count" id="historyBadge">0</span>
+      </button>
+
+      <button type="button" class="btn btn-icon btn-ghost" id="themeBtn" title="Switch light and dark theme" aria-label="Switch color theme">
+        <svg id="iconMoon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+        </svg>
+        <svg id="iconSun" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <button type="button" class="btn btn-primary" id="exportPngBtn" aria-label="Export PNG image">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="action-label-export">Export PNG</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Compact Quick Navigation Strip for Mobile & Tablet (Examples & Stability always one tap away) -->
+  <nav class="mobile-quick-nav" aria-label="Quick sections">
+    <a href="#workstation">Plotter</a>
+    <a href="#examples">Examples</a>
+    <a href="#stability">Stability</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+
+  <!-- Main Interactive Graph Workspace -->
+  <section class="workstation" id="workstation" aria-label="Interactive phase portrait plotter">
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Desmos-Style Left Expression & Analysis Panel (Drawer on Mobile/Tablet) -->
+    <aside class="inspector-pane" id="inspectorPane" aria-label="System controls and stability analysis">
+      <!-- Mobile/Tablet Drawer Header -->
+      <div class="drawer-mobile-head">
+        <div class="drawer-mobile-brand">PhaseLab Menu</div>
+        <button type="button" class="btn btn-icon btn-sm" id="closeSidebarBtn" aria-label="Close controls menu">✕</button>
+      </div>
+      <nav class="drawer-mobile-nav" aria-label="Mobile navigation">
+        <a href="#workstation" data-close-drawer>Plotter</a>
+        <a href="#examples" data-close-drawer>Examples</a>
+        <a href="#stability" data-close-drawer>Stability</a>
+        <a href="#faq" data-close-drawer>FAQ</a>
+      </nav>
+
+      <!-- Clear Top Tabs so Nothing Is Ever Hidden Below the Fold -->
+      <div class="panel-tab-bar">
+        <div class="seg-control cols-2 panel-tabs" id="panelTabControl" role="tablist" aria-label="Sidebar view">
+          <div class="seg-pill" aria-hidden="true"></div>
+          <button type="button" class="seg-btn active" data-panel="controls" role="tab" aria-selected="true">Controls</button>
+          <button type="button" class="seg-btn" data-panel="analysis" role="tab" aria-selected="false">Analysis</button>
+        </div>
+        <button type="button" class="btn btn-icon btn-sm desktop-collapse-btn" id="desktopCollapseBtn" title="Hide panel" aria-label="Hide controls panel">«</button>
+      </div>
+
+      <!-- TAB 1: Controls (Presets, Input, Layers, Initial Point — All Visible Together) -->
+      <div class="panel-body" id="panelTabControls" role="tabpanel">
+        <div class="pane-section">
+          <div class="section-header">
+            <label class="section-title" for="presetSelect">Example system</label>
+            <div class="seg-control cols-2 dim-compact" id="dimControl" role="tablist" aria-label="System dimension">
+              <div class="seg-pill" aria-hidden="true"></div>
+              <button type="button" class="seg-btn active" data-dim="2" role="tab" aria-selected="true">2D</button>
+              <button type="button" class="seg-btn" data-dim="3" role="tab" aria-selected="false">3D</button>
+            </div>
+          </div>
+          <select id="presetSelect" class="select-input" aria-label="Choose a dynamical system preset"></select>
+        </div>
+
+        <div class="pane-section">
+          <div class="seg-control cols-3" id="modeControl" role="tablist" aria-label="Input mode">
+            <div class="seg-pill" aria-hidden="true"></div>
+            <button type="button" class="seg-btn active" data-mode="matrix" role="tab" aria-selected="true">Matrix</button>
+            <button type="button" class="seg-btn" data-mode="equations" role="tab" aria-selected="false">Equations</button>
+            <button type="button" class="seg-btn" data-mode="solution" role="tab" aria-selected="false">Solution</button>
+          </div>
+
+          <!-- Mode A: Matrix Editor -->
+          <div id="panelMatrix" class="editor-body">
+            <div class="matrix-editor">
+              <div class="matrix-lhs math-serif">
+                <span>d/dt</span>
+                <div class="vec-bracket" id="lhsVec">
+                  <div>x</div>
+                  <div>y</div>
+                </div>
+                <span>=</span>
+              </div>
+              <div class="matrix-bracket-box">
+                <div class="matrix-grid dim-2" id="matrixGrid"></div>
+              </div>
+              <div class="vec-bracket math-serif" id="rhsVec">
+                <div>x</div>
+                <div>y</div>
+              </div>
+            </div>
+
+            <div class="util-row">
+              <button type="button" class="btn btn-sm mono" id="btnNegateA" title="Negate matrix">-A</button>
+              <button type="button" class="btn btn-sm mono" id="btnTransposeA" title="Transpose matrix">Aᵀ</button>
+              <button type="button" class="btn btn-sm" id="btnRandomA" title="Random integer matrix">Random</button>
+              <button type="button" class="btn btn-sm" id="btnResetA" title="Reset default matrix">Reset</button>
+            </div>
+          </div>
+
+          <!-- Mode B: Custom ODE Equations (Desmos-style numbered rows) -->
+          <div id="panelEquations" class="editor-body hidden">
+            <div class="expr-list">
+              <label class="expr-row">
+                <span class="expr-gutter expr-red">1</span>
+                <span class="expr-lhs math-serif">x′ =</span>
+                <input type="text" id="inDx" class="expr-input mono" value="y" spellcheck="false" autocomplete="off" aria-label="dx/dt equation" />
+              </label>
+              <label class="expr-row">
+                <span class="expr-gutter expr-blue">2</span>
+                <span class="expr-lhs math-serif">y′ =</span>
+                <input type="text" id="inDy" class="expr-input mono" value="1.2*(1 - x^2)*y - x" spellcheck="false" autocomplete="off" aria-label="dy/dt equation" />
+              </label>
+              <label class="expr-row hidden" id="rowDz">
+                <span class="expr-gutter expr-green">3</span>
+                <span class="expr-lhs math-serif">z′ =</span>
+                <input type="text" id="inDz" class="expr-input mono" value="2.5*x*y - 0.8*z" spellcheck="false" autocomplete="off" aria-label="dz/dt equation" />
+              </label>
+            </div>
+            <div class="editor-footer">
+              <span id="eqError" class="inline-status">Equations ready</span>
+              <button type="button" class="btn btn-primary btn-sm" id="btnPlotEq">Plot system</button>
+            </div>
+          </div>
+
+          <!-- Mode C: Parametric Solution X(t) -->
+          <div id="panelSolution" class="editor-body hidden">
+            <div class="expr-list">
+              <label class="expr-row">
+                <span class="expr-gutter expr-red">1</span>
+                <span class="expr-lhs math-serif">x(t) =</span>
+                <input type="text" id="inSolX" class="expr-input mono" value="c1*exp(-t)" spellcheck="false" autocomplete="off" aria-label="x(t) solution" />
+              </label>
+              <label class="expr-row">
+                <span class="expr-gutter expr-blue">2</span>
+                <span class="expr-lhs math-serif">y(t) =</span>
+                <input type="text" id="inSolY" class="expr-input mono" value="c2*exp(-2*t)" spellcheck="false" autocomplete="off" aria-label="y(t) solution" />
+              </label>
+              <label class="expr-row hidden" id="rowSolZ">
+                <span class="expr-gutter expr-green">3</span>
+                <span class="expr-lhs math-serif">z(t) =</span>
+                <input type="text" id="inSolZ" class="expr-input mono" value="c3*exp(-0.6*t)" spellcheck="false" autocomplete="off" aria-label="z(t) solution" />
+              </label>
+            </div>
+
+            <div class="slider-panel">
+              <div class="slider-row">
+                <label class="math-serif" for="sliderC1">c₁</label>
+                <input type="range" id="sliderC1" min="-4" max="4" step="0.1" value="2.2" />
+                <span class="slider-val num" id="valC1">2.2</span>
+              </div>
+              <div class="slider-row">
+                <label class="math-serif" for="sliderC2">c₂</label>
+                <input type="range" id="sliderC2" min="-4" max="4" step="0.1" value="2.6" />
+                <span class="slider-val num" id="valC2">2.6</span>
+              </div>
+              <div class="slider-row hidden" id="rowSliderC3">
+                <label class="math-serif" for="sliderC3">c₃</label>
+                <input type="range" id="sliderC3" min="-4" max="4" step="0.1" value="2.4" />
+                <span class="slider-val num" id="valC3">2.4</span>
+              </div>
+            </div>
+
+            <div class="editor-footer">
+              <span id="solError" class="inline-status">Showing family</span>
+              <button type="button" class="btn btn-primary btn-sm" id="btnPlotSol">Update curves</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane-section">
+          <div class="section-header">
+            <span class="section-title">Display &amp; add curve</span>
+            <span class="section-meta">Or click the graph</span>
+          </div>
+
+          <div class="layer-buttons" role="group" aria-label="Plot layers">
+            <button type="button" class="layer-toggle" id="layerAuto" aria-pressed="true">
+              <span>Flow family</span>
+              <span class="layer-state">On</span>
+            </button>
+            <button type="button" class="layer-toggle" id="layerField" aria-pressed="true">
+              <span>Vector field</span>
+              <span class="layer-state">On</span>
+            </button>
+            <button type="button" class="layer-toggle" id="layerEigen" aria-pressed="true">
+              <span>Eigenvectors</span>
+              <span class="layer-state">On</span>
+            </button>
+            <button type="button" class="layer-toggle" id="layerNull" aria-pressed="false">
+              <span>Nullclines</span>
+              <span class="layer-state">Off</span>
+            </button>
+          </div>
+
+          <div class="seed-bar" aria-label="Add trajectory at initial coordinates">
+            <label class="seed-field">
+              <span class="seed-prefix math-serif">x₀</span>
+              <input type="number" step="any" id="seedX" value="1.5" aria-label="Initial x coordinate" />
+            </label>
+            <label class="seed-field">
+              <span class="seed-prefix math-serif">y₀</span>
+              <input type="number" step="any" id="seedY" value="2.0" aria-label="Initial y coordinate" />
+            </label>
+            <label class="seed-field hidden" id="seedZWrap">
+              <span class="seed-prefix math-serif">z₀</span>
+              <input type="number" step="any" id="seedZ" value="1.5" aria-label="Initial z coordinate" />
+            </label>
+            <button type="button" class="btn btn-primary seed-submit" id="btnAddSeed">Add curve</button>
+          </div>
+
+          <div class="inspector-actions-row">
+            <button type="button" class="btn btn-sm" id="copyReportBtn">Copy report</button>
+            <button type="button" class="btn btn-sm" id="shareLinkBtn">Copy link</button>
+          </div>
+        </div>
+
+        <!-- Explicit summary shortcut so users always notice eigenvalues & stability -->
+        <button type="button" class="analysis-preview-btn" id="jumpToAnalysisBtn">
+          <div>
+            <div class="preview-title">Stability &amp; eigenvalues</div>
+            <div class="preview-sub" id="quickStabilityText">Stable node (sink) · Tr -3, Det 2</div>
+          </div>
+          <span class="preview-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <!-- TAB 2: Analysis (Dedicated, Clean Space — Zero Hidden Scrolling) -->
+      <div class="panel-body hidden" id="panelTabAnalysis" role="tabpanel">
+        <div class="pane-section" id="diagnosticsSection">
+          <div class="section-header">
+            <span class="section-title">Stability &amp; eigenanalysis</span>
+            <span class="section-meta mono" id="diagDimTag">2×2</span>
+          </div>
+
+          <div class="stability-readout status-stable" id="stabilityBanner" role="status" aria-live="polite">
+            <span class="stability-glyph" id="stabilityGlyph" aria-hidden="true">●</span>
+            <span id="stabilityLabel">Stable node (sink) — asymptotically stable</span>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">Trace</div>
+              <div class="kpi-val num" id="kpiTrace">-3</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Det</div>
+              <div class="kpi-val num" id="kpiDet">2</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label" id="kpiThirdTitle">Discrim</div>
+              <div class="kpi-val num" id="kpiThirdVal">1</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Rank / Null</div>
+              <div class="kpi-val num" id="kpiRankNull">2 / 0</div>
+            </div>
+          </div>
+
+          <div class="algebra-list">
+            <div class="alg-row">
+              <span class="alg-key">Characteristic polynomial</span>
+              <span class="alg-val mono" id="algCharPoly">λ² + 3λ + 2 = 0</span>
+            </div>
+            <div class="alg-row">
+              <span class="alg-key">Eigenvalues</span>
+              <span class="alg-val mono" id="algEigenvals">λ₁ = -1, λ₂ = -2</span>
+            </div>
+            <div class="alg-row">
+              <span class="alg-key">Eigenvectors</span>
+              <span class="alg-val mono" id="algEigenvecs">v₁ = (1, 0)ᵀ, v₂ = (0, 1)ᵀ</span>
+            </div>
+            <div class="alg-row">
+              <span class="alg-key">Wronskian</span>
+              <span class="alg-val mono" id="algWronskian">W(t) = 1·e^(-3t) ≠ 0</span>
+            </div>
+            <div class="alg-row">
+              <span class="alg-key">Equilibrium set</span>
+              <span class="alg-val mono" id="algEquilibrium">Isolated origin (0, 0)ᵀ</span>
+            </div>
+          </div>
+
+          <div class="gensol-box">
+            <div class="alg-key">General solution X(t)</div>
+            <div class="alg-val mono" id="algGenSol">X(t) = c₁(1, 0)ᵀe^(-t) + c₂(0, 1)ᵀe^(-2t)</div>
+          </div>
+
+          <div class="poincare-card" id="poincareCard">
+            <div class="section-header poincare-head">
+              <span class="section-title poincare-title">Poincaré (Tr, Det) plane</span>
+              <span class="section-meta mono" id="poincareCoords">(-3, 2)</span>
+            </div>
+            <svg id="poincareSvg" viewBox="0 0 260 120" width="100%" height="114" role="img" aria-label="Poincaré trace-determinant stability plane">
+              <text x="190" y="106" font-size="8.5" fill="var(--text-muted)" font-family="IBM Plex Mono, monospace">Saddle</text>
+              <text x="14" y="22" font-size="8" fill="var(--accent-green)" font-family="IBM Plex Mono, monospace">Spiral sink</text>
+              <text x="176" y="22" font-size="8" fill="var(--plot-red)" font-family="IBM Plex Mono, monospace">Spiral source</text>
+              <text x="14" y="68" font-size="8" fill="var(--accent-green)" font-family="IBM Plex Mono, monospace">Sink</text>
+              <text x="246" y="68" text-anchor="end" font-size="8" fill="var(--plot-red)" font-family="IBM Plex Mono, monospace">Source</text>
+              <line x1="8" y1="82" x2="252" y2="82" stroke="var(--border-strong)" stroke-width="1" />
+              <line x1="130" y1="6" x2="130" y2="115" stroke="var(--border-strong)" stroke-width="1" />
+              <path d="M 30 12 Q 130 152 230 12" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" stroke-dasharray="3 2" />
+              <text x="250" y="94" text-anchor="end" font-size="8.5" fill="var(--text-muted)" font-family="IBM Plex Mono, monospace">Tr</text>
+              <text x="135" y="14" font-size="8.5" fill="var(--text-muted)" font-family="IBM Plex Mono, monospace">Det</text>
+              <circle id="poincareDot" cx="82" cy="60" r="4.5" fill="var(--plot-red)" stroke="var(--bg-canvas)" stroke-width="1.8" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="pane-section hidden" id="nonMatrixNote">
+          <div class="section-header">
+            <span class="section-title" id="nonMatrixTitle">Numerical RK4 integration</span>
+          </div>
+          <p class="note-prose" id="nonMatrixDesc">
+            Curves are integrated forward and backward with 4th-order Runge-Kutta. Click anywhere on the plot to add trajectories, or toggle Nullclines to inspect equilibria.
+          </p>
+        </div>
+
+        <div class="pane-section">
+          <button type="button" class="btn btn-sm back-controls-btn" id="backToControlsBtn">← Back to controls</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Interactive Graph Canvas Stage -->
+    <main class="viewport-pane">
+      <!-- Floating Left-Edge Reopen Tab (Desktop when collapsed + Mobile/Tablet quick trigger) -->
+      <button type="button" class="edge-open-btn" id="edgeOpenBtn" aria-label="Show controls panel" title="Show controls panel">
+        <span class="edge-icon" aria-hidden="true">»</span>
+        <span class="edge-label">Controls</span>
+      </button>
+
+      <canvas id="simCanvas" data-testid="phase-canvas" aria-label="Interactive phase portrait canvas"></canvas>
+
+      <div class="hud-top-right">
+        <div class="cam-group hidden" id="cam3dPresets" role="group" aria-label="3D view angle">
+          <button type="button" class="cam-btn" data-cam="iso">Iso</button>
+          <button type="button" class="cam-btn" data-cam="xy">XY</button>
+          <button type="button" class="cam-btn" data-cam="xz">XZ</button>
+          <button type="button" class="cam-btn" data-cam="yz">YZ</button>
+        </div>
+        <div class="cam-group" role="group" aria-label="Zoom and reset view">
+          <button type="button" class="cam-btn" id="btnZoomIn" aria-label="Zoom in" title="Zoom in">+</button>
+          <button type="button" class="cam-btn" id="btnZoomOut" aria-label="Zoom out" title="Zoom out">−</button>
+          <button type="button" class="cam-btn" id="btnResetView" title="Reset view (R)">Reset</button>
+        </div>
+      </div>
+
+      <div class="playback-dock" role="group" aria-label="Simulation playback controls">
+        <button type="button" class="btn btn-primary btn-sm" id="btnPlayPause" aria-label="Pause or play simulation">
+          <span id="playPauseIcon" aria-hidden="true">❚❚</span>
+          <span id="playPauseLabel">Pause</span>
+        </button>
+        <span class="mono num dock-time" id="scrubberTimeLabel">t=0.0s</span>
+        <input type="range" id="timeScrubber" class="time-scrubber" min="0" max="10" step="0.02" value="0" aria-label="Scrub simulation time" />
+        <button type="button" class="btn btn-sm mono" id="btnSpeed" title="Cycle playback speed">1×</button>
+        <div class="dock-sep dock-hide-mobile" aria-hidden="true"></div>
+        <button type="button" class="btn btn-sm dock-hide-mobile" id="btnAutoSeedNow">Refill</button>
+        <button type="button" class="btn btn-sm btn-danger-text" id="btnClearCustom" title="Clear added curves (C)">Clear</button>
+      </div>
+    </main>
+  </section>
+
+  <!-- Below-the-Fold Plain Math Reference (Paper Editorial Style) -->
+  <article class="guide-section" aria-label="Phase portrait reference guide">
+    <div class="guide-inner">
+      <div class="guide-hero">
+        <h1>Phase portrait plotter for 2D &amp; 3D systems</h1>
+        <p class="guide-lead">
+          Graph vector fields, nullclines, eigenvectors, and RK4 solution curves directly in the browser. Enter a 2×2 or 3×3 matrix for eigenvalues and stability checks, or type custom differential equations.
+        </p>
+        <div class="guide-hero-actions">
+          <a href="#workstation" class="btn btn-primary">Back to graph</a>
+          <a href="#examples" class="btn">Example systems</a>
+        </div>
+      </div>
+
+      <!-- Classic Examples List -->
+      <section class="guide-block" id="examples">
+        <h2>Example systems</h2>
+        <p>Click any system below to load it directly into the graph.</p>
+
+        <div class="examples-grid">
+          <div class="example-item">
+            <div>
+              <div class="example-meta">2D nonlinear · Limit cycle</div>
+              <h3>Van der Pol oscillator</h3>
+              <div class="example-eq math-serif">x′ = y, &nbsp; y′ = 1.2(1 − x²)y − x</div>
+              <p class="example-desc">Nearby orbits spiral outward from zero and inward from afar onto the same closed loop.</p>
+            </div>
+            <a href="/?preset=2_vdp" class="example-link" data-open-preset="2_vdp">Load example →</a>
+          </div>
+
+          <div class="example-item">
+            <div>
+              <div class="example-meta">2D nonlinear · Ecology</div>
+              <h3>Lotka–Volterra predator-prey</h3>
+              <div class="example-eq math-serif">x′ = x(1.4 − 0.8y), &nbsp; y′ = y(0.6x − 1)</div>
+              <p class="example-desc">Closed population cycles rotating around the non-zero intersection of the two nullclines.</p>
+            </div>
+            <a href="/?preset=2_lotka" class="example-link" data-open-preset="2_lotka">Load example →</a>
+          </div>
+
+          <div class="example-item">
+            <div>
+              <div class="example-meta">2D linear · Unstable</div>
+              <h3>Saddle point</h3>
+              <div class="example-eq math-serif">A = [1, 2; 2, 1], &nbsp; λ = 3, −1</div>
+              <p class="example-desc">One attracting direction and one repelling direction crossing at the origin.</p>
+            </div>
+            <a href="/?preset=2_saddle" class="example-link" data-open-preset="2_saddle">Load example →</a>
+          </div>
+
+          <div class="example-item">
+            <div>
+              <div class="example-meta">2D nonlinear · Mechanics</div>
+              <h3>Duffing double-well</h3>
+              <div class="example-eq math-serif">x′ = y, &nbsp; y′ = x − 0.45x³ − 0.25y</div>
+              <p class="example-desc">Two stable resting wells separated by a saddle point, showing competing basins of attraction.</p>
+            </div>
+            <a href="/?preset=2_duffing" class="example-link" data-open-preset="2_duffing">Load example →</a>
+          </div>
+
+          <div class="example-item">
+            <div>
+              <div class="example-meta">3D nonlinear · Chaos</div>
+              <h3>Lorenz attractor</h3>
+              <div class="example-eq math-serif">Scaled 3D convection system</div>
+              <p class="example-desc">Two butterfly lobes traced in 3D space. Drag on the canvas to rotate the view.</p>
+            </div>
+            <a href="/?preset=3_lorenz" class="example-link" data-open-preset="3_lorenz">Load example →</a>
+          </div>
+
+          <div class="example-item">
+            <div>
+              <div class="example-meta">3D nonlinear · Chaos</div>
+              <h3>Rössler attractor</h3>
+              <div class="example-eq math-serif">x′ = −(y + z), &nbsp; y′ = x + 0.2y</div>
+              <p class="example-desc">A flat spiral that lifts along the z-axis and folds back into the xy plane.</p>
+            </div>
+            <a href="/?preset=3_rossler" class="example-link" data-open-preset="3_rossler">Load example →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2x2 Stability Reference Table -->
+      <section class="guide-block" id="stability">
+        <h2>2×2 stability table</h2>
+        <p>For a linear system <span class="math-serif">X′ = AX</span>, trace, determinant, and discriminant decide the shape near the origin.</p>
+
+        <div class="table-wrap">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Eigenvalues</th>
+                <th>Trace &amp; determinant</th>
+                <th>Stability</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Stable node (sink)</strong></td>
+                <td class="mono">λ₁, λ₂ &lt; 0 (real, distinct)</td>
+                <td class="mono">Tr &lt; 0, 0 &lt; det &lt; Tr²/4</td>
+                <td>Asymptotically stable</td>
+              </tr>
+              <tr>
+                <td><strong>Unstable node (source)</strong></td>
+                <td class="mono">λ₁, λ₂ &gt; 0 (real, distinct)</td>
+                <td class="mono">Tr &gt; 0, 0 &lt; det &lt; Tr²/4</td>
+                <td>Unstable</td>
+              </tr>
+              <tr>
+                <td><strong>Saddle point</strong></td>
+                <td class="mono">λ₁ &lt; 0 &lt; λ₂ (real)</td>
+                <td class="mono">det &lt; 0</td>
+                <td>Unstable</td>
+              </tr>
+              <tr>
+                <td><strong>Stable spiral (focus)</strong></td>
+                <td class="mono">α ± iβ, α &lt; 0</td>
+                <td class="mono">Tr &lt; 0, det &gt; Tr²/4</td>
+                <td>Asymptotically stable</td>
+              </tr>
+              <tr>
+                <td><strong>Unstable spiral</strong></td>
+                <td class="mono">α ± iβ, α &gt; 0</td>
+                <td class="mono">Tr &gt; 0, det &gt; Tr²/4</td>
+                <td>Unstable</td>
+              </tr>
+              <tr>
+                <td><strong>Center (closed orbits)</strong></td>
+                <td class="mono">±iβ (pure imaginary)</td>
+                <td class="mono">Tr = 0, det &gt; 0</td>
+                <td>Neutrally stable</td>
+              </tr>
+              <tr>
+                <td><strong>Degenerate / star node</strong></td>
+                <td class="mono">λ₁ = λ₂ ≠ 0</td>
+                <td class="mono">det = Tr²/4</td>
+                <td>Matches sign of λ</td>
+              </tr>
+              <tr>
+                <td><strong>Line of equilibria</strong></td>
+                <td class="mono">λ₁ = 0, λ₂ ≠ 0</td>
+                <td class="mono">det = 0, Tr ≠ 0</td>
+                <td>Neutral if Tr &lt; 0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Reading Guide -->
+      <section class="guide-block">
+        <h2>Reading a phase plane</h2>
+        <div class="concepts-grid">
+          <div class="concept">
+            <h3>Vector field arrows</h3>
+            <p>Each arrow at <span class="math-serif">(x, y)</span> points along <span class="math-serif">(dx/dt, dy/dt)</span>. Every solution curve stays tangent to these arrows.</p>
+          </div>
+          <div class="concept">
+            <h3>Nullclines</h3>
+            <p>Green dashed lines mark <span class="math-serif">dx/dt = 0</span> (vertical motion). Amber dashed lines mark <span class="math-serif">dy/dt = 0</span> (horizontal motion). Where they cross, the system is at rest.</p>
+          </div>
+          <div class="concept">
+            <h3>RK4 curves</h3>
+            <p>Clicking the graph integrates forward and backward in time using 4th-order Runge-Kutta so curves stay smooth around tight spirals and limit cycles.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section (matches JSON-LD FAQPage verbatim) -->
+      <section class="guide-block" id="faq">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>What is a phase portrait plot? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p class="faq-answer">A phase portrait plot is a geometric picture of all trajectories of a dynamical system in state space. Each curve shows how variables such as position and velocity, or predator and prey populations, evolve over time without explicitly graphing time on an axis.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do eigenvalues determine stability in a 2×2 linear system? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p class="faq-answer">For X′ = AX, negative real parts produce asymptotically stable sinks (nodes or spirals), positive real parts produce unstable sources, opposite-sign real eigenvalues create an unstable saddle point, and purely imaginary eigenvalues yield a neutrally stable center with closed orbits.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do nullclines help analyze nonlinear ODE systems? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p class="faq-answer">The x-nullcline is where dx/dt = 0 (trajectories cross vertically) and the y-nullcline is where dy/dt = 0 (trajectories cross horizontally). Every point where both nullclines intersect is an equilibrium point of the system.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which numerical method does PhaseLab use for trajectories? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p class="faq-answer">PhaseLab integrates both linear and nonlinear differential equations forward and backward in time using adaptive-capped 4th-order Runge-Kutta (RK4), which provides accurate phase curves for stiff spirals, limit cycles, and 3D chaotic attractors like Lorenz and Rössler.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I plot custom nonlinear equations and 3D systems? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p class="faq-answer">Yes. Switch to the Equations tab to enter custom expressions for dx/dt, dy/dt, and dz/dt using sin, cos, tan, exp, ln, sqrt, abs, pi, and powers (^), or use the Solution tab to graph parametric families X(t) with live c₁, c₂, c₃ sliders.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does the Poincaré trace-determinant diagram work? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p class="faq-answer">For any 2×2 matrix A, the trace Tr(A) and determinant det(A) uniquely classify the equilibrium at the origin. The parabola det = Tr²/4 separates real eigenvalues (nodes) from complex conjugate eigenvalues (spirals), while det &lt; 0 always indicates a saddle point.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+  </article>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-credit">
+        Made with <span class="footer-heart" aria-label="love">❤</span> by
+        <a href="https://github.com/sheikharrafi" target="_blank" rel="noopener noreferrer" class="footer-author">SK.Arrafi</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="#workstation">Plotter</a>
+        <a href="#examples">Examples</a>
+        <a href="#stability">Stability</a>
+        <a href="#faq">FAQ</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Saved Systems Drawer -->
+  <div class="history-backdrop" id="historyBackdrop"></div>
+  <aside class="history-drawer" id="historyDrawer" aria-label="Saved systems history" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="drawer-title-group">
+        <strong>Saved systems</strong>
+        <span class="section-meta" id="drawerCountTag">0 saved</span>
+      </div>
+      <div class="drawer-actions">
+        <button type="button" class="btn btn-sm btn-danger-text" id="btnClearHistory">Clear unpinned</button>
+        <button type="button" class="btn btn-icon btn-sm" id="btnCloseHistory" aria-label="Close saved systems">✕</button>
+      </div>
+    </div>
+    <div class="drawer-body" id="historyList"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
