@@ -1,0 +1,22 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "PhaseLab",
+    "url": "https://phaselab.skrafi.dev/"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:phaselab.skrafi.dev:docs:llms-txt",
+      "displayName": "PhaseLab Documentation & Preset Index",
+      "description": "Plot 2D and 3D phase portraits, vector fields, nullclines, eigenvalues, and ODE trajectories in real time. Free interactive dynamical systems tool with RK4.",
+      "type": "text/markdown",
+      "url": "https://phaselab.skrafi.dev/llms.txt",
+      "representativeQueries": [
+        "plot a 2D phase portrait with vector field and nullclines",
+        "analyze eigenvalues and stability of a 2x2 linear ODE system",
+        "explore the Van der Pol oscillator limit cycle",
+        "visualize the 3D Lorenz attractor in phase space"
+      ]
+    }
+  ]
+}

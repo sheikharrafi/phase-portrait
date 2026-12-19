@@ -9,6 +9,7 @@ import {
   buildSitemapXml,
   buildLlmsTxt,
   buildWebManifest,
+  buildArdManifest,
   injectSeoHead,
   SEO_PRESET_PAGES,
 } from './lib/seo.js';
@@ -103,6 +104,13 @@ app.get('/llms.txt', (req, res) => {
 app.get('/manifest.webmanifest', (_req, res) => {
   res.setHeader('Cache-Control', 'public, max-age=86400');
   res.type('application/manifest+json; charset=utf-8').json(buildWebManifest());
+});
+
+// Agentic Resource Discovery (ARD) manifest
+app.get('/.well-known/ard.json', (req, res) => {
+  const origin = getRequestOrigin(req);
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.type('application/json; charset=utf-8').json(buildArdManifest(origin));
 });
 
 // Optional IndexNow key verification endpoint (only active when INDEXNOW_KEY env var is set)

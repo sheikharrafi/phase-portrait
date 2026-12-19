@@ -1525,6 +1525,14 @@ import {
     el.historyDrawer.classList.toggle('open', open);
     el.historyBackdrop.classList.toggle('open', open);
     el.historyDrawer.setAttribute('aria-hidden', String(!open));
+    el.historyDrawer.inert = !open;
+    if (open) {
+      const closeBtn = byId('btnCloseHistory');
+      if (closeBtn) closeBtn.focus();
+    } else if (el.historyDrawer.contains(document.activeElement)) {
+      const trigger = byId('historyBtn');
+      if (trigger) trigger.focus();
+    }
   }
 
   function resizeCanvas() {
@@ -1699,6 +1707,7 @@ import {
     state.playing = val;
     el.playPauseIcon.textContent = val ? '❚❚' : '▶';
     el.playPauseLabel.textContent = val ? 'Pause' : 'Play';
+    el.btnPlayPause.setAttribute('aria-label', val ? 'Pause simulation' : 'Play simulation');
     if (val) ensureLoop();
   }
 
@@ -1996,9 +2005,17 @@ import {
 
   // Mobile/Tablet slide-out left drawer & Desktop collapse handle (Desmos-style)
   const isCompactViewport = () => window.matchMedia('(max-width: 960px)').matches;
+  function syncInspectorInert() {
+    if (isCompactViewport()) {
+      el.inspectorPane.inert = !el.workstation.classList.contains('drawer-open');
+    } else {
+      el.inspectorPane.inert = el.workstation.classList.contains('panel-collapsed');
+    }
+  }
   function setMobileDrawer(open) {
     el.workstation.classList.toggle('drawer-open', open);
     el.mobileMenuBtn.setAttribute('aria-expanded', String(open));
+    syncInspectorInert();
     if (open) {
       updateSegmentedIndicators();
       el.panelTabControl.style.setProperty('--idx', el.panelTabAnalysis.classList.contains('hidden') ? '0' : '1');
@@ -2006,6 +2023,7 @@ import {
   }
   function setDesktopCollapsed(collapsed) {
     el.workstation.classList.toggle('panel-collapsed', collapsed);
+    syncInspectorInert();
     setTimeout(resizeCanvas, 260);
   }
 
@@ -2105,5 +2123,12 @@ import {
     syncInputsFromState();
     recomputeAll(true);
   }
+  const googleFontsLink = byId('googleFontsLink');
+  if (googleFontsLink && googleFontsLink.media !== 'all') {
+    googleFontsLink.media = 'all';
+  }
+  syncInspectorInert();
+  window.addEventListener('resize', syncInspectorInert, { passive: true });
+  el.historyDrawer.inert = true;
   ensureLoop();
 })();

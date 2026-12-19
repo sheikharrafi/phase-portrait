@@ -6,6 +6,7 @@ import {
   buildSitemapXml,
   buildLlmsTxt,
   buildWebManifest,
+  buildArdManifest,
   injectSeoHead,
   serializeJsonLd,
   SEO_PRESET_PAGES,
@@ -31,10 +32,11 @@ test('resolveOrigin uses forwarded proto/host and rejects invalid hosts', () => 
   );
 });
 
-test('buildRobotsTxt references dynamic sitemap.xml', () => {
+test('buildRobotsTxt references dynamic sitemap.xml and Agentmap', () => {
   const txt = buildRobotsTxt('https://phaselab.example.com');
   assert.match(txt, /User-agent: \*/);
   assert.match(txt, /Sitemap: https:\/\/phaselab\.example\.com\/sitemap\.xml/);
+  assert.match(txt, /Agentmap: https:\/\/phaselab\.example\.com\/\.well-known\/ard\.json/);
   assert.match(txt, /Disallow: \/api\//);
 });
 
@@ -49,13 +51,19 @@ test('buildSitemapXml emits valid XML with lastmod and preset deep links', () =>
   }
 });
 
-test('buildLlmsTxt and buildWebManifest return expected structured info', () => {
+test('buildLlmsTxt, buildWebManifest, and buildArdManifest return expected structured info', () => {
   const llms = buildLlmsTxt('https://phaselab.example.com');
   assert.match(llms, /# PhaseLab/);
   assert.match(llms, /Van der Pol/);
   const manifest = buildWebManifest();
   assert.equal(manifest.short_name, 'PhaseLab');
   assert.equal(manifest.display, 'standalone');
+  const ard = buildArdManifest('https://phaselab.example.com');
+  assert.equal(ard.specVersion, '1.0');
+  assert.ok(Array.isArray(ard.entries) && ard.entries.length >= 1);
+  assert.match(ard.entries[0].identifier, /^urn:air:phaselab\.example\.com:/);
+  assert.equal(ard.entries[0].url, 'https://phaselab.example.com/llms.txt');
+  assert.ok(Array.isArray(ard.entries[0].representativeQueries) && ard.entries[0].representativeQueries.length >= 2);
 });
 
 test('injectSeoHead injects canonical, OG image, JSON-LD, and optional GSC verification safely', () => {

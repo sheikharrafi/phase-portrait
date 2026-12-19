@@ -3,3 +3,4 @@ Allow: /
 Disallow: /api/
 
 Sitemap: https://phaselab.skrafi.dev/sitemap.xml
+Agentmap: https://phaselab.skrafi.dev/.well-known/ard.json
