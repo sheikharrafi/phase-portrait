@@ -8,14 +8,15 @@
     {
       "identifier": "urn:air:phaselab.skrafi.dev:docs:llms-txt",
       "displayName": "PhaseLab Documentation & Preset Index",
-      "description": "Plot 2D and 3D phase portraits, vector fields, nullclines, eigenvalues, and ODE trajectories in real time. Free interactive dynamical systems tool with RK4.",
+      "description": "Free 2D and 3D phase portrait plotter and phase plane calculator. Graph vector fields, slope fields, nullclines, x(t) time series, eigenvalues, Poincaré diagrams, and RK4 ODE curves.",
       "type": "text/markdown",
       "url": "https://phaselab.skrafi.dev/llms.txt",
       "representativeQueries": [
         "plot a 2D phase portrait with vector field and nullclines",
         "analyze eigenvalues and stability of a 2x2 linear ODE system",
-        "explore the Van der Pol oscillator limit cycle",
-        "visualize the 3D Lorenz attractor in phase space"
+        "view x(t) and y(t) time series for a Van der Pol oscillator",
+        "visualize the 3D Lorenz attractor and Rössler attractor in phase space",
+        "calculate Jacobian linearization and Poincaré trace determinant diagram"
       ]
     }
   ]

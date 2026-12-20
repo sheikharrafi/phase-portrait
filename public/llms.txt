@@ -1,13 +1,20 @@
 # PhaseLab
 
-> Plot 2D and 3D phase portraits, vector fields, nullclines, eigenvalues, and ODE trajectories in real time. Free interactive dynamical systems tool with RK4.
+> Free 2D and 3D phase portrait plotter and phase plane calculator. Graph vector fields, slope fields, nullclines, x(t) time series, eigenvalues, Poincaré diagrams, and RK4 ODE curves.
 
 ## Core Capabilities
 - Interactive 2×2 and 3×3 linear ODE phase portrait plotting with exact eigenvalues, eigenvectors, Wronskian, generalized eigenbasis, and Poincaré (Tr, Det) stability diagram.
 - Custom nonlinear ODE system plotter with forward/backward RK4 integration, direction vector field, and marching-squares nullclines.
+- Synchronized Phase / Time view toggle to inspect both phase space trajectories and x(t), y(t), z(t) time-series curves.
 - Parametric solution family plotter X(t) with interactive c₁, c₂, c₃ integration constant sliders.
 - 3D phase space viewer with inertial orbit, plane projections (Iso, XY, XZ, YZ), and Lorenz/Rössler attractors.
 - High-DPI PNG export, shareable deep-link URLs, algebraic report copy, and local saved history.
+
+## Reference Topics Covered
+- 2×2 linear equilibrium classification table (nodes, saddles, spirals, centers, degenerate nodes, lines of equilibria).
+- Characteristic polynomial, discriminant, canonical general solutions X(t), and Abel Wronskian identity.
+- Nonlinear equilibrium analysis, Jacobian matrix linearization, Hartman–Grobman theorem, and limit cycles.
+- 4th-order Runge-Kutta (RK4) stage equations and 3D attractor classification (Shilnikov, Lorenz, Rössler).
 
 ## Direct Example Links
 - [Stable Node (Sink) Phase Portrait](https://phaselab.skrafi.dev/?preset=2_sink): Interactive 2D phase portrait of a stable node (sink) with negative real eigenvalues, eigenvector lines, and Poincaré trace-determinant classification.
@@ -21,6 +28,10 @@
 - [3D Lorenz Attractor Phase Space](https://phaselab.skrafi.dev/?preset=3_lorenz): Orbit the chaotic 3D Lorenz attractor in interactive phase space with smooth inertial rotation, preset views, and high-DPI PNG export.
 - [3D Rössler Attractor Phase Space](https://phaselab.skrafi.dev/?preset=3_rossler): Inspect the 3D Rössler spiral attractor with real-time RK4 trajectories, vector lattice overlay, and camera plane presets.
 - [3D Spiral Saddle (Shilnikov) Phase Space](https://phaselab.skrafi.dev/?preset=3_shilnikov): Visualize a 3D linear spiral saddle with complex conjugate contracting plane and unstable axial eigenvector.
+
+## Author & Links
+- Created by Sheikh Arrafi (SK.Arrafi): https://skrafi.dev
+- GitHub: https://github.com/sheikharrafi
 
 ## Sitemap
 - https://phaselab.skrafi.dev/sitemap.xml

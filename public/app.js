@@ -21,6 +21,7 @@ import {
   const state = {
     dim: 2,
     mode: 'matrix',
+    viewMode: 'phase',
     theme: 'light',
     activePresetId: '2_sink',
 
@@ -164,6 +165,7 @@ import {
     layerField: byId('layerField'),
     layerEigen: byId('layerEigen'),
     layerNull: byId('layerNull'),
+    viewModeGroup: byId('viewModeGroup'),
     cam3dPresets: byId('cam3dPresets'),
     btnPlayPause: byId('btnPlayPause'),
     playPauseIcon: byId('playPauseIcon'),
@@ -385,17 +387,19 @@ import {
   function getColors() {
     const dark = state.theme === 'dark';
     return {
-      bg: dark ? '#141414' : '#ffffff',
-      gridMinor: dark ? 'rgba(64, 64, 64, 0.48)' : 'rgba(218, 218, 218, 0.85)',
-      axis: dark ? '#a3a3a3' : '#333333',
-      text: dark ? '#999999' : '#666666',
-      cobalt: dark ? '#6ba5e7' : '#2d70b3',
-      cobaltSoft: dark ? 'rgba(107, 165, 231, 0.62)' : 'rgba(45, 112, 179, 0.68)',
-      crimson: dark ? '#e06c68' : '#c74440',
-      emerald: dark ? '#58b87d' : '#2d7049',
-      amber: dark ? '#f0a83e' : '#b45309',
-      field: dark ? 'rgba(163, 163, 163, 0.34)' : 'rgba(100, 100, 100, 0.34)',
-      cubeWire: dark ? 'rgba(92, 92, 92, 0.5)' : 'rgba(160, 160, 160, 0.55)',
+      bg: dark ? '#121417' : '#fcfcfa',
+      gridMinor: dark ? 'rgba(148, 163, 184, 0.13)' : 'rgba(182, 190, 182, 0.42)',
+      axis: dark ? '#9aa4b2' : '#475569',
+      text: dark ? '#8f99a8' : '#5f6874',
+      cobalt: dark ? '#7db4e8' : '#2563a8',
+      cobaltSoft: dark ? 'rgba(125, 180, 232, 0.62)' : 'rgba(37, 99, 168, 0.62)',
+      crimson: dark ? '#e2837f' : '#c2413c',
+      emerald: dark ? '#68c08a' : '#2d7049',
+      amber: dark ? '#ebb25b' : '#b45309',
+      field: dark ? 'rgba(154, 164, 178, 0.25)' : 'rgba(85, 98, 112, 0.26)',
+      cubeWire: dark ? 'rgba(120, 130, 145, 0.42)' : 'rgba(140, 150, 160, 0.48)',
+      legendBg: dark ? 'rgba(24, 27, 32, 0.88)' : 'rgba(252, 252, 250, 0.90)',
+      legendBorder: dark ? '#343b46' : '#d6d6ce',
     };
   }
 
@@ -514,6 +518,20 @@ import {
       if (Math.abs(gy) < step * 0.25) continue;
       const py = viewH * 0.5 - (gy - state.cam2.cy) * state.cam2.scale;
       c.fillText(fmt(gy, 3), xLab, py);
+    }
+
+    // Subtle Desmos-style axis variable names (x, y)
+    c.fillStyle = C.axis;
+    c.font = 'italic 600 13px "STIX Two Text", Georgia, serif';
+    if (orig.py >= 16 && orig.py <= viewH - 18) {
+      c.textAlign = 'right';
+      c.textBaseline = 'bottom';
+      c.fillText('x', viewW - 10, orig.py - 6);
+    }
+    if (orig.px >= 18 && orig.px <= viewW - 18) {
+      c.textAlign = 'left';
+      c.textBaseline = 'top';
+      c.fillText('y', orig.px + 8, 10);
     }
 
     // Vector field (batched line path + fast arrowheads)
@@ -674,15 +692,46 @@ import {
       }
     }
 
-    // Origin equilibrium dot
+    // Origin equilibrium dot (filled = asymptotically stable, hollow = unstable/saddle/center)
     if (state.mode === 'matrix') {
+      const isStable = state.analysis && state.analysis.statusClass === 'status-stable';
       c.beginPath();
-      c.arc(orig.px, orig.py, 4.8, 0, Math.PI * 2);
-      c.fillStyle = C.axis;
+      c.arc(orig.px, orig.py, 4.9, 0, Math.PI * 2);
+      c.fillStyle = isStable ? C.emerald : C.bg;
       c.fill();
-      c.lineWidth = 1.8;
-      c.strokeStyle = C.bg;
+      c.lineWidth = 2;
+      c.strokeStyle = isStable ? C.bg : C.crimson;
       c.stroke();
+    }
+
+    // Subtle bottom-left key ONLY when Nullclines layer is turned on
+    if (state.layers.nullclines && state.mode !== 'solution' && viewW > 300) {
+      const lx = 12, ly = viewH - 42, lw = 166, lh = 28;
+      c.save();
+      c.fillStyle = C.legendBg;
+      c.strokeStyle = C.legendBorder;
+      c.lineWidth = 1;
+      c.beginPath();
+      c.roundRect ? c.roundRect(lx, ly, lw, lh, 5) : c.rect(lx, ly, lw, lh);
+      c.fill();
+      c.stroke();
+
+      c.font = '500 10.5px "IBM Plex Mono", ui-monospace, monospace';
+      c.textAlign = 'left';
+      c.textBaseline = 'middle';
+      c.setLineDash([4, 3]);
+      c.lineWidth = 1.8;
+
+      c.strokeStyle = C.emerald;
+      c.beginPath(); c.moveTo(lx + 9, ly + lh / 2); c.lineTo(lx + 27, ly + lh / 2); c.stroke();
+      c.fillStyle = C.text;
+      c.fillText("x′=0", lx + 32, ly + lh / 2);
+
+      c.strokeStyle = C.amber;
+      c.beginPath(); c.moveTo(lx + 84, ly + lh / 2); c.lineTo(lx + 102, ly + lh / 2); c.stroke();
+      c.fillStyle = C.text;
+      c.fillText("y′=0", lx + 107, ly + lh / 2);
+      c.restore();
     }
   }
 
@@ -823,11 +872,170 @@ import {
     }
   }
 
+  function getActiveTimeTrajectory() {
+    if (state.mode === 'solution') {
+      const act = state.autoTrajs.find((tr) => tr.isActiveSol);
+      if (act && act.pts.length >= 2) return act;
+    }
+    if (state.userTrajs.length > 0) {
+      const last = state.userTrajs[state.userTrajs.length - 1];
+      if (last && last.pts.length >= 2) return last;
+    }
+    return state.autoTrajs.find((tr) => tr.pts && tr.pts.length >= 2) || null;
+  }
+
+  let timePlotGeom = null;
+
+  function renderStaticTimeSeries(c, C) {
+    const tr = getActiveTimeTrajectory();
+    const padL = viewW < 520 ? 44 : 58;
+    const padR = 24;
+    const padT = 60;
+    const padB = 76;
+    const pw = Math.max(40, viewW - padL - padR);
+    const ph = Math.max(40, viewH - padT - padB);
+
+    if (!tr) {
+      timePlotGeom = null;
+      c.fillStyle = C.text;
+      c.font = '500 13px "Public Sans", system-ui, sans-serif';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText('Add a curve or enable Flow family to inspect x(t), y(t)', viewW * 0.5, viewH * 0.5);
+      return;
+    }
+
+    const pts = tr.pts;
+    const tMin = pts[0].t;
+    const tMax = pts[pts.length - 1].t;
+    const tSpan = Math.max(1e-3, tMax - tMin);
+
+    let yMin = Infinity, yMax = -Infinity;
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      if (Number.isFinite(p.x)) { if (p.x < yMin) yMin = p.x; if (p.x > yMax) yMax = p.x; }
+      if (Number.isFinite(p.y)) { if (p.y < yMin) yMin = p.y; if (p.y > yMax) yMax = p.y; }
+      if (state.dim === 3 && Number.isFinite(p.z)) { if (p.z < yMin) yMin = p.z; if (p.z > yMax) yMax = p.z; }
+    }
+    if (!Number.isFinite(yMin) || !Number.isFinite(yMax)) { yMin = -2; yMax = 2; }
+    const padY = Math.max(0.4, (yMax - yMin) * 0.14);
+    yMin -= padY;
+    yMax += padY;
+    const ySpan = Math.max(1e-3, yMax - yMin);
+
+    const tx = (t) => padL + ((t - tMin) / tSpan) * pw;
+    const ty = (v) => padT + (1 - (v - yMin) / ySpan) * ph;
+
+    timePlotGeom = { tr, padL, padT, pw, ph, tMin, tMax, tSpan, yMin, yMax, ySpan };
+
+    // Soft grid
+    const tStep = niceStep(pw / tSpan);
+    const yStep = niceStep(ph / ySpan);
+    c.strokeStyle = C.gridMinor;
+    c.lineWidth = 1;
+    c.beginPath();
+    for (let gt = Math.ceil(tMin / tStep) * tStep; gt <= tMax; gt += tStep) {
+      const px = Math.round(tx(gt)) + 0.5;
+      c.moveTo(px, padT); c.lineTo(px, padT + ph);
+    }
+    for (let gv = Math.ceil(yMin / yStep) * yStep; gv <= yMax; gv += yStep) {
+      const py = Math.round(ty(gv)) + 0.5;
+      c.moveTo(padL, py); c.lineTo(padL + pw, py);
+    }
+    c.stroke();
+
+    // Frame border & zero reference line
+    c.strokeStyle = C.legendBorder;
+    c.lineWidth = 1;
+    c.strokeRect(padL + 0.5, padT + 0.5, pw, ph);
+    if (yMin < 0 && yMax > 0) {
+      const zY = Math.round(ty(0)) + 0.5;
+      c.strokeStyle = C.axis;
+      c.lineWidth = 1.1;
+      c.beginPath(); c.moveTo(padL, zY); c.lineTo(padL + pw, zY); c.stroke();
+    }
+
+    // Tick labels
+    c.fillStyle = C.text;
+    c.font = '500 10.5px "IBM Plex Mono", ui-monospace, monospace';
+    c.textAlign = 'center';
+    c.textBaseline = 'top';
+    for (let gt = Math.ceil(tMin / tStep) * tStep; gt <= tMax; gt += tStep) {
+      c.fillText(fmt(gt, 2), tx(gt), padT + ph + 7);
+    }
+    c.textAlign = 'right';
+    c.textBaseline = 'middle';
+    for (let gv = Math.ceil(yMin / yStep) * yStep; gv <= yMax; gv += yStep) {
+      c.fillText(fmt(gv, 2), padL - 8, ty(gv));
+    }
+
+    // Axis title t
+    c.fillStyle = C.axis;
+    c.font = 'italic 600 12.5px "STIX Two Text", Georgia, serif';
+    c.textAlign = 'right';
+    c.textBaseline = 'top';
+    c.fillText('t', padL + pw, padT + ph + 20);
+
+    // Clip & draw x(t), y(t), optional z(t)
+    c.save();
+    c.beginPath();
+    c.rect(padL, padT, pw, ph);
+    c.clip();
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    c.lineWidth = 2.1;
+
+    const series = [
+      { key: 'x', color: C.crimson, label: 'x(t)' },
+      { key: 'y', color: C.cobalt, label: 'y(t)' },
+    ];
+    if (state.dim === 3) series.push({ key: 'z', color: C.emerald, label: 'z(t)' });
+
+    for (const s of series) {
+      c.strokeStyle = s.color;
+      c.beginPath();
+      for (let i = 0; i < pts.length; i++) {
+        const px = tx(pts[i].t);
+        const py = ty(pts[i][s.key]);
+        if (i === 0) c.moveTo(px, py);
+        else c.lineTo(px, py);
+      }
+      c.stroke();
+    }
+    c.restore();
+
+    // Clean top-left legend
+    c.save();
+    const lw = state.dim === 3 ? 196 : 136;
+    const lh = 28;
+    const lx = padL, ly = padT - 38;
+    c.fillStyle = C.legendBg;
+    c.strokeStyle = C.legendBorder;
+    c.lineWidth = 1;
+    c.beginPath();
+    c.roundRect ? c.roundRect(lx, ly, lw, lh, 5) : c.rect(lx, ly, lw, lh);
+    c.fill();
+    c.stroke();
+    c.font = '600 11px "IBM Plex Mono", ui-monospace, monospace';
+    c.textAlign = 'left';
+    c.textBaseline = 'middle';
+    series.forEach((s, idx) => {
+      const ox = lx + 10 + idx * 62;
+      c.strokeStyle = s.color;
+      c.lineWidth = 2.2;
+      c.beginPath(); c.moveTo(ox, ly + lh / 2); c.lineTo(ox + 16, ly + lh / 2); c.stroke();
+      c.fillStyle = C.axis;
+      c.fillText(s.label, ox + 21, ly + lh / 2);
+    });
+    c.restore();
+  }
+
   function rebuildStaticLayer(C) {
     sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     sctx.fillStyle = C.bg;
     sctx.fillRect(0, 0, viewW, viewH);
-    if (state.dim === 2) renderStatic2D(sctx, C);
+    if (state.viewMode === 'time') renderStaticTimeSeries(sctx, C);
+    else if (state.dim === 2) renderStatic2D(sctx, C);
     else renderStatic3D(sctx, C);
     state.staticDirty = false;
   }
@@ -858,34 +1066,64 @@ import {
     ctx.drawImage(staticCanvas, 0, 0);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // 2. Draw smooth moving tracer particles on top
-    const all = [...state.autoTrajs, ...state.userTrajs];
-    let activeTracer = null;
-    for (let idx = 0; idx < all.length; idx++) {
-      const tr = all[idx];
-      const pts = tr.pts;
-      if (pts.length < 2) continue;
-      const t0 = pts[0].t, t1 = pts[pts.length - 1].t, span = t1 - t0;
-      if (span <= 0.05) continue;
-
-      const offset = tr.isActiveSol ? 0 : tr.phase;
-      const localT = t0 + ((state.simTime + offset) % span);
-      const pos = samplePointAtTime(pts, localT);
-      const ps = state.dim === 2 ? mathTo2D(pos.x, pos.y) : project3D(pos.x, pos.y, pos.z);
-      const radius = (tr.isActiveSol ? 4.8 : 3.7) * (state.dim === 3 ? ps.persp : 1);
-
-      if (ps.px >= -12 && ps.px <= viewW + 12 && ps.py >= -12 && ps.py <= viewH + 12) {
+    // 2. Draw smooth moving tracer particles (Phase) or playhead (Time)
+    if (state.viewMode === 'time') {
+      if (timePlotGeom) {
+        const { tr, padL, padT, pw, ph, tMin, tSpan, yMin, ySpan } = timePlotGeom;
+        const localT = tMin + (state.simTime % tSpan);
+        const px = padL + ((localT - tMin) / tSpan) * pw;
+        const pos = samplePointAtTime(tr.pts, localT);
+        ctx.save();
+        ctx.strokeStyle = C.axis;
+        ctx.globalAlpha = 0.5;
+        ctx.setLineDash([4, 3]);
+        ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.arc(ps.px, ps.py, radius, 0, Math.PI * 2);
-        ctx.fillStyle = tr.isActiveSol ? C.amber : C.emerald;
-        ctx.fill();
-        ctx.lineWidth = 1.4;
-        ctx.strokeStyle = C.bg;
+        ctx.moveTo(px, padT);
+        ctx.lineTo(px, padT + ph);
         ctx.stroke();
-      }
+        ctx.restore();
 
-      if (tr.isActiveSol || tr.isUser || (idx === 0 && !activeTracer)) {
-        activeTracer = { t: localT, x: pos.x, y: pos.y, z: pos.z };
+        const markers = [
+          { v: pos.x, color: C.crimson },
+          { v: pos.y, color: C.cobalt },
+        ];
+        if (state.dim === 3) markers.push({ v: pos.z, color: C.emerald });
+        for (const m of markers) {
+          const py = padT + (1 - (m.v - yMin) / ySpan) * ph;
+          ctx.beginPath();
+          ctx.arc(px, py, 4.2, 0, Math.PI * 2);
+          ctx.fillStyle = m.color;
+          ctx.fill();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = C.bg;
+          ctx.stroke();
+        }
+      }
+    } else {
+      const all = [...state.autoTrajs, ...state.userTrajs];
+      for (let idx = 0; idx < all.length; idx++) {
+        const tr = all[idx];
+        const pts = tr.pts;
+        if (pts.length < 2) continue;
+        const t0 = pts[0].t, t1 = pts[pts.length - 1].t, span = t1 - t0;
+        if (span <= 0.05) continue;
+
+        const offset = tr.isActiveSol ? 0 : tr.phase;
+        const localT = t0 + ((state.simTime + offset) % span);
+        const pos = samplePointAtTime(pts, localT);
+        const ps = state.dim === 2 ? mathTo2D(pos.x, pos.y) : project3D(pos.x, pos.y, pos.z);
+        const radius = (tr.isActiveSol ? 4.8 : 3.7) * (state.dim === 3 ? ps.persp : 1);
+
+        if (ps.px >= -12 && ps.px <= viewW + 12 && ps.py >= -12 && ps.py <= viewH + 12) {
+          ctx.beginPath();
+          ctx.arc(ps.px, ps.py, radius, 0, Math.PI * 2);
+          ctx.fillStyle = tr.isActiveSol ? C.amber : C.emerald;
+          ctx.fill();
+          ctx.lineWidth = 1.4;
+          ctx.strokeStyle = C.bg;
+          ctx.stroke();
+        }
       }
     }
 
@@ -1777,6 +2015,25 @@ import {
     ensureLoop();
   });
 
+  if (el.viewModeGroup) {
+    el.viewModeGroup.querySelectorAll('.cam-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextView = btn.dataset.view === 'time' ? 'time' : 'phase';
+        state.viewMode = nextView;
+        el.viewModeGroup.querySelectorAll('.cam-btn').forEach((b) => {
+          const active = b.dataset.view === nextView;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        el.cam3dPresets.classList.toggle('hidden', state.dim !== 3 || nextView === 'time');
+        el.canvas.style.cursor = nextView === 'time' ? 'default' : 'crosshair';
+        state.staticDirty = true;
+        renderFrame();
+        ensureLoop();
+      });
+    });
+  }
+
   el.cam3dPresets.querySelectorAll('.cam-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const c = btn.dataset.cam;
@@ -1880,7 +2137,7 @@ import {
     state.pointers.delete(e.pointerId);
     if (el.canvas.hasPointerCapture(e.pointerId)) el.canvas.releasePointerCapture(e.pointerId);
 
-    if (wasSingleTap && state.dim === 2 && state.mode !== 'solution') {
+    if (wasSingleTap && state.viewMode === 'phase' && state.dim === 2 && state.mode !== 'solution') {
       const r = el.canvas.getBoundingClientRect();
       const m = screenTo2D(e.clientX - r.left, e.clientY - r.top);
       state.userTrajs.push(integrateRK4(m.x, m.y, 0, true));
@@ -1888,7 +2145,7 @@ import {
       renderFrame();
     }
     if (state.pointers.size === 0) {
-      el.canvas.style.cursor = 'crosshair';
+      el.canvas.style.cursor = state.viewMode === 'time' ? 'default' : 'crosshair';
       ensureLoop();
     }
   }
@@ -1933,7 +2190,7 @@ import {
 
   byId('exportPngBtn').addEventListener('click', () => {
     const a = document.createElement('a');
-    a.download = `phaselab-${state.dim}d-${state.activePresetId || 'custom'}.png`;
+    a.download = `phaselab-${state.dim}d-${state.viewMode}-${state.activePresetId || 'custom'}.png`;
     a.href = el.canvas.toDataURL('image/png');
     a.click();
     showToast('PNG snapshot downloaded');

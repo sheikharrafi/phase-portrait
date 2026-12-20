@@ -10,15 +10,15 @@
   --font-math: "STIX Two Text", "Cambria Math", Georgia, "Times New Roman", serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Neutral Graphing Paper Palette (Daylight Default) */
-  --bg-canvas: #ffffff;
-  --bg-panel: #f7f7f7;
+  /* Neutral Graphing Paper Palette (Comfortable Daylight Default) */
+  --bg-canvas: #fcfcfa;
+  --bg-panel: #f5f5f2;
   --bg-surface: #ffffff;
-  --bg-subtle: #ededed;
-  --bg-hover: #e3e3e3;
-  --bg-elevated: rgba(255, 255, 255, 0.96);
-  --border-hairline: #dedede;
-  --border-strong: #c4c4c4;
+  --bg-subtle: #ebebe6;
+  --bg-hover: #e0e0da;
+  --bg-elevated: rgba(252, 252, 250, 0.94);
+  --border-hairline: #dfdfd8;
+  --border-strong: #c5c5bc;
 
   --text-primary: #1a1a1a;
   --text-secondary: #4d4d4d;
@@ -52,14 +52,14 @@
 }
 
 html[data-theme="dark"] {
-  --bg-canvas: #141414;
-  --bg-panel: #1b1b1b;
-  --bg-surface: #222222;
-  --bg-subtle: #2a2a2a;
-  --bg-hover: #333333;
-  --bg-elevated: rgba(27, 27, 27, 0.96);
-  --border-hairline: #2f2f2f;
-  --border-strong: #454545;
+  --bg-canvas: #121417;
+  --bg-panel: #181b20;
+  --bg-surface: #1f2329;
+  --bg-subtle: #272c34;
+  --bg-hover: #313741;
+  --bg-elevated: rgba(24, 27, 32, 0.94);
+  --border-hairline: #2a2f37;
+  --border-strong: #3f4652;
 
   --text-primary: #efefef;
   --text-secondary: #b8b8b8;
@@ -1140,6 +1140,14 @@ canvas#simCanvas.is-panning {
 
 .cam-btn:last-child { border-right: none; }
 .cam-btn:hover { background: var(--bg-subtle); }
+.cam-btn.active {
+  background: var(--accent-green-soft);
+  color: var(--accent-green-text);
+}
+
+.view-group {
+  margin-right: 0;
+}
 
 /* Floating Bottom Playback Bar */
 .playback-dock {
@@ -1380,6 +1388,88 @@ canvas#simCanvas.is-panning {
   font-size: 14px;
   line-height: 1.6;
   color: var(--text-secondary);
+}
+
+/* Textbook Formula Cards & Reference Grids */
+.formula-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.formula-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.formula-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-hairline);
+  border-radius: 6px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.formula-card h3 {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.formula-eq {
+  font-family: var(--font-math);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  padding: 8px 11px;
+  overflow-x: auto;
+}
+
+.formula-card p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.ref-note {
+  margin-top: 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 78ch;
+  padding-left: 12px;
+  border-left: 2px solid var(--border-strong);
+}
+
+.ref-subhead {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 26px 0 10px;
+}
+
+@media (max-width: 960px) {
+  .formula-grid,
+  .formula-grid.cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .formula-grid,
+  .formula-grid.cols-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .hud-top-right {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: calc(100% - 122px);
+  }
 }
 
 /* FAQ Accordion */

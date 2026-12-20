@@ -80,7 +80,9 @@ test('injectSeoHead injects canonical, OG image, JSON-LD, and optional GSC verif
   assert.match(out, /name="google-site-verification" content="abc123_XYZ-verification"/);
   assert.match(out, /"@type":"WebApplication"/);
   assert.match(out, /"@type":"FAQPage"/);
+  assert.match(out, /"url":"https:\/\/skrafi\.dev"/);
   assert.match(out, /"dateModified":"2026-12-18T12:00:00\.000Z"/);
+  assert.match(out, /Jacobian matrix/);
 });
 
 test('injectSeoHead ignores invalid verification tokens and escapes script tags in JSON-LD', () => {

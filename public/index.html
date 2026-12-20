@@ -4,26 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <!-- SEO_META_START -->
-  <title>PhaseLab — Interactive 2D &amp; 3D Phase Portrait Plotter</title>
-  <meta name="description" content="Plot 2D and 3D phase portraits, vector fields, nullclines, eigenvalues, and ODE trajectories in real time. Free interactive dynamical systems tool with RK4." />
-  <meta name="keywords" content="phase portrait plot, phase portrait plotter, 2D phase portrait, 3D phase space, vector field plotter, ODE solver, slope field, eigenvalue stability, nullclines, Runge-Kutta RK4, Lorenz attractor, Van der Pol oscillator, Lotka-Volterra, Poincaré diagram, dynamical systems" />
+  <title>PhaseLab — Interactive 2D &amp; 3D Phase Portrait Plotter &amp; ODE Analyzer</title>
+  <meta name="description" content="Free 2D and 3D phase portrait plotter and phase plane calculator. Graph vector fields, slope fields, nullclines, x(t) time series, eigenvalues, Poincaré diagrams, and RK4 ODE curves." />
+  <meta name="author" content="Sheikh Arrafi (SK.Arrafi)" />
+  <meta name="keywords" content="phase portrait plot, phase portrait plotter, phase plane calculator, 2D phase portrait, 3D phase space viewer, vector field plotter, direction field generator, slope field calculator, ODE solver online, autonomous differential equations, eigenvalue stability calculator, eigenvector plot, Wronskian calculator, nullclines calculator, Jacobian linearization, Runge-Kutta RK4, time series ODE plot, limit cycle, Hopf bifurcation, Lorenz attractor 3D, Rössler attractor, Van der Pol oscillator, Lotka-Volterra predator prey, damped pendulum separatrix, Duffing oscillator, Poincaré trace determinant diagram, dynamical systems" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://phaselab.skrafi.dev/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="PhaseLab" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:title" content="PhaseLab — Interactive 2D &amp; 3D Phase Portrait Plotter" />
-  <meta property="og:description" content="Plot 2D and 3D phase portraits, vector fields, nullclines, eigenvalues, and ODE trajectories in real time. Free interactive dynamical systems tool with RK4." />
+  <meta property="og:title" content="PhaseLab — Interactive 2D &amp; 3D Phase Portrait Plotter &amp; ODE Analyzer" />
+  <meta property="og:description" content="Free 2D and 3D phase portrait plotter and phase plane calculator. Graph vector fields, slope fields, nullclines, x(t) time series, eigenvalues, Poincaré diagrams, and RK4 ODE curves." />
   <meta property="og:url" content="https://phaselab.skrafi.dev/" />
   <meta property="og:image" content="https://phaselab.skrafi.dev/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="PhaseLab interactive 2D phase portrait with trajectories, vector field, and nullclines" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="PhaseLab — Interactive 2D &amp; 3D Phase Portrait Plotter" />
-  <meta name="twitter:description" content="Plot 2D and 3D phase portraits, vector fields, nullclines, eigenvalues, and ODE trajectories in real time. Free interactive dynamical systems tool with RK4." />
+  <meta name="twitter:title" content="PhaseLab — Interactive 2D &amp; 3D Phase Portrait Plotter &amp; ODE Analyzer" />
+  <meta name="twitter:description" content="Free 2D and 3D phase portrait plotter and phase plane calculator. Graph vector fields, slope fields, nullclines, x(t) time series, eigenvalues, Poincaré diagrams, and RK4 ODE curves." />
   <meta name="twitter:image" content="https://phaselab.skrafi.dev/og-image.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://phaselab.skrafi.dev/#app","name":"PhaseLab","alternateName":"PhaseLab Phase Portrait Plotter","url":"https://phaselab.skrafi.dev/","description":"Plot 2D and 3D phase portraits, vector fields, nullclines, eigenvalues, and ODE trajectories in real time. Free interactive dynamical systems tool with RK4.","applicationCategory":"EducationalApplication","applicationSubCategory":"Mathematics & Dynamical Systems","operatingSystem":"All","browserRequirements":"Requires HTML5 Canvas and JavaScript","isAccessibleForFree":true,"dateModified":"2026-12-19T17:08:24.609Z","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["2D and 3D phase portrait plotter","Direction vector field visualization","Exact 2x2 and 3x3 eigenvalues and eigenvectors","Marching-squares nullclines (dx/dt = 0, dy/dt = 0)","4th-order Runge-Kutta (RK4) trajectory integrator","Poincaré trace-determinant stability plane","Parametric solution family plotter with sliders","Nonlinear presets: Van der Pol, Lotka-Volterra, Duffing, Lorenz, Rössler","High-DPI PNG export and shareable URLs"],"screenshot":"https://phaselab.skrafi.dev/og-image.png"},{"@type":"FAQPage","@id":"https://phaselab.skrafi.dev/#faq","mainEntity":[{"@type":"Question","name":"What is a phase portrait plot?","acceptedAnswer":{"@type":"Answer","text":"A phase portrait plot is a geometric picture of all trajectories of a dynamical system in state space. Each curve shows how variables such as position and velocity, or predator and prey populations, evolve over time without explicitly graphing time on an axis."}},{"@type":"Question","name":"How do eigenvalues determine stability in a 2×2 linear system?","acceptedAnswer":{"@type":"Answer","text":"For X′ = AX, negative real parts produce asymptotically stable sinks (nodes or spirals), positive real parts produce unstable sources, opposite-sign real eigenvalues create an unstable saddle point, and purely imaginary eigenvalues yield a neutrally stable center with closed orbits."}},{"@type":"Question","name":"How do nullclines help analyze nonlinear ODE systems?","acceptedAnswer":{"@type":"Answer","text":"The x-nullcline is where dx/dt = 0 (trajectories cross vertically) and the y-nullcline is where dy/dt = 0 (trajectories cross horizontally). Every point where both nullclines intersect is an equilibrium point of the system."}},{"@type":"Question","name":"Which numerical method does PhaseLab use for trajectories?","acceptedAnswer":{"@type":"Answer","text":"PhaseLab integrates both linear and nonlinear differential equations forward and backward in time using adaptive-capped 4th-order Runge-Kutta (RK4), which provides accurate phase curves for stiff spirals, limit cycles, and 3D chaotic attractors like Lorenz and Rössler."}},{"@type":"Question","name":"Can I plot custom nonlinear equations and 3D systems?","acceptedAnswer":{"@type":"Answer","text":"Yes. Switch to the Equations tab to enter custom expressions for dx/dt, dy/dt, and dz/dt using sin, cos, tan, exp, ln, sqrt, abs, pi, and powers (^), or use the Solution tab to graph parametric families X(t) with live c₁, c₂, c₃ sliders."}},{"@type":"Question","name":"How does the Poincaré trace-determinant diagram work?","acceptedAnswer":{"@type":"Answer","text":"For any 2×2 matrix A, the trace Tr(A) and determinant det(A) uniquely classify the equilibrium at the origin. The parabola det = Tr²/4 separates real eigenvalues (nodes) from complex conjugate eigenvalues (spirals), while det \u003c 0 always indicates a saddle point."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PhaseLab","item":"https://phaselab.skrafi.dev/"},{"@type":"ListItem","position":2,"name":"Phase Portrait Plotter","item":"https://phaselab.skrafi.dev/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://phaselab.skrafi.dev/#app","name":"PhaseLab","alternateName":"PhaseLab Phase Portrait Plotter","url":"https://phaselab.skrafi.dev/","description":"Free 2D and 3D phase portrait plotter and phase plane calculator. Graph vector fields, slope fields, nullclines, x(t) time series, eigenvalues, Poincaré diagrams, and RK4 ODE curves.","applicationCategory":"EducationalApplication","applicationSubCategory":"Mathematics & Dynamical Systems","educationalLevel":"Undergraduate, Graduate, Engineering","operatingSystem":"All","browserRequirements":"Requires HTML5 Canvas and JavaScript","isAccessibleForFree":true,"dateModified":"2026-12-20T14:02:50.584Z","author":{"@type":"Person","name":"Sheikh Arrafi","alternateName":"SK.Arrafi","url":"https://skrafi.dev","affiliation":{"@type":"CollegeOrUniversity","name":"University of Dhaka"},"sameAs":["https://skrafi.dev","https://github.com/sheikharrafi"]},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"teaches":["Phase portraits and phase plane analysis","Eigenvalues, eigenvectors, and linear stability","Poincaré trace-determinant classification","Nullclines, equilibria, and Jacobian linearization","Runge-Kutta (RK4) numerical ODE integration","Limit cycles, bifurcations, and 3D chaotic attractors"],"featureList":["2D and 3D phase portrait plotter","Phase space and x(t), y(t), z(t) time-series view toggle","Direction vector field and slope field visualization","Exact 2x2 and 3x3 eigenvalues, eigenvectors, and Wronskian","Marching-squares nullclines (dx/dt = 0, dy/dt = 0)","4th-order Runge-Kutta (RK4) trajectory integrator","Poincaré trace-determinant stability plane","Parametric solution family plotter with c1, c2, c3 sliders","Nonlinear presets: Van der Pol, Lotka-Volterra, Damped Pendulum, Duffing, Hopf, Lorenz, Rössler","High-DPI PNG export and shareable preset URLs"],"screenshot":"https://phaselab.skrafi.dev/og-image.png"},{"@type":"FAQPage","@id":"https://phaselab.skrafi.dev/#faq","mainEntity":[{"@type":"Question","name":"What is a phase portrait plot?","acceptedAnswer":{"@type":"Answer","text":"A phase portrait plot is a geometric picture of all trajectories of a dynamical system in state space. Each curve shows how variables such as position and velocity, or predator and prey populations, evolve over time without explicitly graphing time on an axis."}},{"@type":"Question","name":"How do eigenvalues determine stability in a 2×2 linear system?","acceptedAnswer":{"@type":"Answer","text":"For X′ = AX, negative real parts produce asymptotically stable sinks (nodes or spirals), positive real parts produce unstable sources, opposite-sign real eigenvalues create an unstable saddle point, and purely imaginary eigenvalues yield a neutrally stable center with closed orbits."}},{"@type":"Question","name":"How do nullclines help analyze nonlinear ODE systems?","acceptedAnswer":{"@type":"Answer","text":"The x-nullcline is where dx/dt = 0 (trajectories cross vertically) and the y-nullcline is where dy/dt = 0 (trajectories cross horizontally). Every point where both nullclines intersect is an equilibrium point of the system."}},{"@type":"Question","name":"Which numerical method does PhaseLab use for trajectories?","acceptedAnswer":{"@type":"Answer","text":"PhaseLab integrates both linear and nonlinear differential equations forward and backward in time using adaptive-capped 4th-order Runge-Kutta (RK4), which provides accurate phase curves for stiff spirals, limit cycles, and 3D chaotic attractors like Lorenz and Rössler."}},{"@type":"Question","name":"Can I plot custom nonlinear equations and 3D systems?","acceptedAnswer":{"@type":"Answer","text":"Yes. Switch to the Equations tab to enter custom expressions for dx/dt, dy/dt, and dz/dt using sin, cos, tan, exp, ln, sqrt, abs, pi, and powers (^), or use the Solution tab to graph parametric families X(t) with live c₁, c₂, c₃ sliders."}},{"@type":"Question","name":"How does the Poincaré trace-determinant diagram work?","acceptedAnswer":{"@type":"Answer","text":"For any 2×2 matrix A, the trace Tr(A) and determinant det(A) uniquely classify the equilibrium at the origin. The parabola det = Tr²/4 separates real eigenvalues (nodes) from complex conjugate eigenvalues (spirals), while det \u003c 0 always indicates a saddle point."}},{"@type":"Question","name":"What is the difference between a phase portrait and a slope field?","acceptedAnswer":{"@type":"Answer","text":"A slope field plots dy/dx = f(x, y) for a single first-order differential equation with x on the horizontal axis and y on the vertical axis. A phase portrait plots an autonomous system of two or more coupled equations, showing how state variables evolve together parametrically in time with direction arrows."}},{"@type":"Question","name":"How do you find equilibria and linearize a nonlinear system using the Jacobian matrix?","acceptedAnswer":{"@type":"Answer","text":"Set dx/dt = 0 and dy/dt = 0 to locate all equilibrium points (x*, y*). Then compute the Jacobian matrix J of partial derivatives at each equilibrium. By the Hartman–Grobman theorem, when J is hyperbolic (no eigenvalue has zero real part), the nonlinear flow near (x*, y*) matches the linear system X′ = J X."}},{"@type":"Question","name":"What is a limit cycle and a Hopf bifurcation?","acceptedAnswer":{"@type":"Answer","text":"A limit cycle is an isolated closed trajectory in phase space that attracts or repels nearby orbits, as seen in the Van der Pol oscillator. A Hopf bifurcation occurs when a complex conjugate eigenvalue pair crosses the imaginary axis as a parameter varies, causing an equilibrium to switch stability and birth or absorb a limit cycle."}},{"@type":"Question","name":"Can I view time-series graphs x(t) and y(t) alongside the phase portrait?","acceptedAnswer":{"@type":"Answer","text":"Yes. Switch the view toggle in the top-right corner of the graph from Phase to Time to inspect x(t), y(t), and (in 3D) z(t) against time t, synchronized with the playback scrubber and RK4 trajectory engine."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PhaseLab","item":"https://phaselab.skrafi.dev/"},{"@type":"ListItem","position":2,"name":"Phase Portrait Plotter","item":"https://phaselab.skrafi.dev/"}]}]}</script>
   <!-- SEO_META_END -->
 
   <meta name="theme-color" content="#f8f8f8" media="(prefers-color-scheme: light)" />
@@ -418,6 +419,10 @@
       <canvas id="simCanvas" data-testid="phase-canvas" aria-label="Interactive phase portrait canvas"></canvas>
 
       <div class="hud-top-right">
+        <div class="cam-group view-group" id="viewModeGroup" role="group" aria-label="Plot view mode">
+          <button type="button" class="cam-btn active" data-view="phase" aria-pressed="true" title="Phase portrait view">Phase</button>
+          <button type="button" class="cam-btn" data-view="time" aria-pressed="false" title="Time series x(t), y(t) view">Time</button>
+        </div>
         <div class="cam-group hidden" id="cam3dPresets" role="group" aria-label="3D view angle">
           <button type="button" class="cam-btn" data-cam="iso">Iso</button>
           <button type="button" class="cam-btn" data-cam="xy">XY</button>
@@ -610,9 +615,147 @@
             <p>Green dashed lines mark <span class="math-serif">dx/dt = 0</span> (vertical motion). Amber dashed lines mark <span class="math-serif">dy/dt = 0</span> (horizontal motion). Where they cross, the system is at rest.</p>
           </div>
           <div class="concept">
-            <h3>RK4 curves</h3>
-            <p>Clicking the graph integrates forward and backward in time using 4th-order Runge-Kutta so curves stay smooth around tight spirals and limit cycles.</p>
+            <h3>Phase portrait vs. time series</h3>
+            <p>A phase portrait eliminates time to reveal global geometry, while the <strong>Time</strong> view plots <span class="math-serif">x(t)</span>, <span class="math-serif">y(t)</span>, and <span class="math-serif">z(t)</span> directly against <span class="math-serif">t</span> for growth, decay, and oscillations.</p>
           </div>
+        </div>
+      </section>
+
+      <!-- Eigenvalues, General Solutions & Wronskian -->
+      <section class="guide-block" id="theory">
+        <h2>Eigenvalues, general solutions &amp; Wronskian</h2>
+        <p>For any constant-coefficient 2×2 autonomous linear system <span class="math-serif">X′ = AX</span>, exact solutions depend entirely on the eigenvalues and eigenvectors of <span class="math-serif">A</span>.</p>
+
+        <div class="formula-grid">
+          <div class="formula-card">
+            <h3>Characteristic polynomial &amp; discriminant</h3>
+            <div class="formula-eq">det(A − λI) = λ² − Tr(A)λ + det(A) = 0</div>
+            <p>Using <span class="math-serif">τ = Tr(A) = a + d</span> and <span class="math-serif">δ = det(A) = ad − bc</span>, the eigenvalues are <span class="math-serif">λ = (τ ± √Δ) / 2</span> with discriminant <span class="math-serif">Δ = τ² − 4δ</span>. Positive <span class="math-serif">Δ</span> gives real eigenvalues; negative <span class="math-serif">Δ</span> gives complex conjugates.</p>
+          </div>
+
+          <div class="formula-card">
+            <h3>Wronskian &amp; Abel’s identity</h3>
+            <div class="formula-eq">W(t) = det[X₁(t), X₂(t)] = W(0) · e^(Tr(A)·t)</div>
+            <p>The Wronskian measures signed phase-space area spanned by two fundamental solutions. Because <span class="math-serif">W(t)</span> scales exponentially by the trace, <span class="math-serif">Tr(A) &lt; 0</span> contracts area (dissipative flow), <span class="math-serif">Tr(A) = 0</span> preserves area (conservative), and <span class="math-serif">Tr(A) &gt; 0</span> expands area.</p>
+          </div>
+        </div>
+
+        <h3 class="ref-subhead">Canonical general solutions X(t)</h3>
+        <div class="formula-grid cols-3">
+          <div class="formula-card">
+            <h3>Real distinct (λ₁ ≠ λ₂)</h3>
+            <div class="formula-eq">X(t) = c₁v₁e^(λ₁t) + c₂v₂e^(λ₂t)</div>
+            <p>Lines spanned by eigenvectors <span class="math-serif">v₁, v₂</span> are invariant straight-line trajectories. Curves approach the slower direction as <span class="math-serif">t → +∞</span>.</p>
+          </div>
+          <div class="formula-card">
+            <h3>Complex conjugate (α ± iβ)</h3>
+            <div class="formula-eq">X(t) = e^(αt)[c₁(u cos βt − w sin βt) + c₂(u sin βt + w cos βt)]</div>
+            <p>With eigenvector <span class="math-serif">u + iw</span>, trajectories oscillate with angular frequency <span class="math-serif">β</span> while spiralling inward (<span class="math-serif">α &lt; 0</span>), outward (<span class="math-serif">α &gt; 0</span>), or orbiting (<span class="math-serif">α = 0</span>).</p>
+          </div>
+          <div class="formula-card">
+            <h3>Repeated eigenvalue (λ₁ = λ₂ = λ)</h3>
+            <div class="formula-eq">X(t) = c₁ve^(λt) + c₂(vt + p)e^(λt)</div>
+            <p>When only one independent eigenvector <span class="math-serif">v</span> exists, find a generalized vector <span class="math-serif">p</span> solving <span class="math-serif">(A − λI)p = v</span>, creating an improper (degenerate) node.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nonlinear Systems, Jacobian & Linearization -->
+      <section class="guide-block" id="nonlinear">
+        <h2>Nonlinear systems, Jacobian matrix &amp; linearization</h2>
+        <p>Most physical, biological, and engineering systems are nonlinear: <span class="math-serif">x′ = f(x, y), y′ = g(x, y)</span>. PhaseLab integrates the exact nonlinear equations numerically while you analyze local equilibria via linearization.</p>
+
+        <div class="formula-grid">
+          <div class="formula-card">
+            <h3>Finding equilibrium points</h3>
+            <div class="formula-eq">f(x*, y*) = 0 &nbsp;and&nbsp; g(x*, y*) = 0</div>
+            <p>Equilibria (fixed points) occur wherever the <span class="math-serif">x</span>-nullcline and <span class="math-serif">y</span>-nullcline intersect. In the Lotka–Volterra model, equilibria sit at <span class="math-serif">(0, 0)</span> and the coexistence point <span class="math-serif">(1.67, 1.75)</span>.</p>
+          </div>
+
+          <div class="formula-card">
+            <h3>Jacobian matrix J(x*, y*)</h3>
+            <div class="formula-eq">J = [ ∂f/∂x &nbsp; ∂f/∂y ; &nbsp; ∂g/∂x &nbsp; ∂g/∂y ]</div>
+            <p>Evaluate <span class="math-serif">J</span> at each fixed point <span class="math-serif">(x*, y*)</span>. Near a <em>hyperbolic</em> equilibrium (no eigenvalue has zero real part), the <strong>Hartman–Grobman theorem</strong> guarantees the nonlinear portrait matches <span class="math-serif">X′ = JX</span> topologically.</p>
+          </div>
+        </div>
+
+        <p class="ref-note">
+          <strong>Borderline caution:</strong> Linearization cannot classify a pure center (<span class="math-serif">Tr(J) = 0, det(J) &gt; 0</span>) or zero eigenvalue (<span class="math-serif">det(J) = 0</span>) on its own, because tiny nonlinear terms can turn a linear center into a weakly attracting or repelling spiral. Use a Lyapunov function, conserved quantity (energy), or Poincaré–Bendixson argument to confirm closed orbits.
+        </p>
+
+        <h3 class="ref-subhead">Key nonlinear phenomena</h3>
+        <div class="concepts-grid">
+          <div class="concept">
+            <h3>Limit cycles</h3>
+            <p>An isolated closed orbit that attracts or repels nearby paths—such as the self-sustaining oscillation of the Van der Pol equation. By Poincaré–Bendixson, bounded 2D flows without equilibria must approach a periodic orbit.</p>
+          </div>
+          <div class="concept">
+            <h3>Separatrices &amp; basins</h3>
+            <p>In multistable systems like the Duffing double-well or damped pendulum, stable manifolds of saddle points act as separatrices dividing phase space into distinct basins of attraction.</p>
+          </div>
+          <div class="concept">
+            <h3>Hopf bifurcation</h3>
+            <p>As a damping parameter crosses zero, a pair of complex eigenvalues crosses the imaginary axis, switching stability of the origin and spawning or collapsing a limit cycle.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Numerical RK4 & 3D Phase Space -->
+      <section class="guide-block" id="numerical-3d">
+        <h2>RK4 integration &amp; 3D phase space reference</h2>
+        <p>Every trajectory curve is integrated forward and backward in time using classical 4th-order Runge-Kutta (RK4), achieving <span class="math-serif">O(h⁴)</span> global error while staying responsive inside the browser.</p>
+
+        <div class="formula-grid">
+          <div class="formula-card">
+            <h3>4th-order Runge-Kutta (RK4) step</h3>
+            <div class="formula-eq">yₙ₊₁ = yₙ + (h / 6)(k₁ + 2k₂ + 2k₃ + k₄)</div>
+            <p>Evaluates four slopes per step—start (<span class="math-serif">k₁</span>), two midpoints (<span class="math-serif">k₂, k₃</span>), and endpoint (<span class="math-serif">k₄</span>)—for state <span class="math-serif">y = (x, y, z)</span>. Far more accurate than Euler’s method around stiff spirals, limit cycles, and chaotic folds.</p>
+          </div>
+          <div class="formula-card">
+            <h3>Sketching a phase portrait by hand</h3>
+            <div class="formula-eq">Nullclines → Equilibria → Jacobian → Signs → Curves</div>
+            <p>Plot where <span class="math-serif">x′ = 0</span> and <span class="math-serif">y′ = 0</span>, mark intersections as fixed points, determine arrow direction in each region, classify each fixed point using <span class="math-serif">Tr/det</span>, and draw smooth curves tangent to the field.</p>
+          </div>
+        </div>
+
+        <h3 class="ref-subhead">3D equilibrium &amp; attractor types</h3>
+        <div class="table-wrap">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>3D classification</th>
+                <th>Eigenvalue / flow signature</th>
+                <th>Behavior in phase space</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>3D stable node / spiral sink</strong></td>
+                <td class="mono">Re(λ₁, λ₂, λ₃) &lt; 0</td>
+                <td>All trajectories contract inward toward the origin (straight or spiralling on a 2D plane).</td>
+              </tr>
+              <tr>
+                <td><strong>3D unstable source</strong></td>
+                <td class="mono">Re(λ₁, λ₂, λ₃) &gt; 0</td>
+                <td>All trajectories expand outward from the origin in every direction.</td>
+              </tr>
+              <tr>
+                <td><strong>3D saddle (index 1 or 2)</strong></td>
+                <td class="mono">Real λ of mixed signs</td>
+                <td>Combines a 1D or 2D stable manifold with a complementary unstable manifold.</td>
+              </tr>
+              <tr>
+                <td><strong>Spiral saddle (Shilnikov)</strong></td>
+                <td class="mono">α ± iβ, λ₃ (opposite signs)</td>
+                <td>Contracts/spirals inside a 2D eigenplane while escaping along the axial eigenvector (or vice versa).</td>
+              </tr>
+              <tr>
+                <td><strong>Strange attractor (Lorenz / Rössler)</strong></td>
+                <td class="mono">Bounded, aperiodic, λ_max &gt; 0</td>
+                <td>Dissipative volume contraction paired with sensitive dependence on initial conditions (chaos).</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -644,6 +787,22 @@
             <summary>How does the Poincaré trace-determinant diagram work? <span class="faq-plus" aria-hidden="true">+</span></summary>
             <p class="faq-answer">For any 2×2 matrix A, the trace Tr(A) and determinant det(A) uniquely classify the equilibrium at the origin. The parabola det = Tr²/4 separates real eigenvalues (nodes) from complex conjugate eigenvalues (spirals), while det &lt; 0 always indicates a saddle point.</p>
           </details>
+          <details class="faq-item">
+            <summary>What is the difference between a phase portrait and a slope field? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p class="faq-answer">A slope field plots dy/dx = f(x, y) for a single first-order differential equation with x on the horizontal axis and y on the vertical axis. A phase portrait plots an autonomous system of two or more coupled equations, showing how state variables evolve together parametrically in time with direction arrows.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do you find equilibria and linearize a nonlinear system using the Jacobian matrix? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p class="faq-answer">Set dx/dt = 0 and dy/dt = 0 to locate all equilibrium points (x*, y*). Then compute the Jacobian matrix J of partial derivatives at each equilibrium. By the Hartman–Grobman theorem, when J is hyperbolic (no eigenvalue has zero real part), the nonlinear flow near (x*, y*) matches the linear system X′ = J X.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What is a limit cycle and a Hopf bifurcation? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p class="faq-answer">A limit cycle is an isolated closed trajectory in phase space that attracts or repels nearby orbits, as seen in the Van der Pol oscillator. A Hopf bifurcation occurs when a complex conjugate eigenvalue pair crosses the imaginary axis as a parameter varies, causing an equilibrium to switch stability and birth or absorb a limit cycle.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I view time-series graphs x(t) and y(t) alongside the phase portrait? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p class="faq-answer">Yes. Switch the view toggle in the top-right corner of the graph from Phase to Time to inspect x(t), y(t), and (in 3D) z(t) against time t, synchronized with the playback scrubber and RK4 trajectory engine.</p>
+          </details>
         </div>
       </section>
     </div>
@@ -659,7 +818,9 @@
         <a href="#workstation">Plotter</a>
         <a href="#examples">Examples</a>
         <a href="#stability">Stability</a>
+        <a href="#theory">Theory</a>
         <a href="#faq">FAQ</a>
+        <a href="https://skrafi.dev" target="_blank" rel="noopener noreferrer">skrafi.dev</a>
         <a href="/sitemap.xml">Sitemap</a>
       </nav>
     </div>
