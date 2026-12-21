@@ -9,6 +9,8 @@ import {
   buildArdManifest,
   injectSeoHead,
   serializeJsonLd,
+  DEFAULT_TITLE,
+  DEFAULT_DESCRIPTION,
   SEO_PRESET_PAGES,
 } from '../lib/seo.js';
 
@@ -48,6 +50,25 @@ test('buildSitemapXml emits valid XML with lastmod and preset deep links', () =>
   assert.match(xml, /<image:loc>https:\/\/phaselab\.example\.com\/og-image\.png<\/image:loc>/);
   for (const preset of SEO_PRESET_PAGES) {
     assert.ok(xml.includes(`?preset=${preset.id}`), `Missing preset ${preset.id} in sitemap`);
+  }
+  const canonicalOnly = buildSitemapXml('https://phaselab.example.com', '2026-12-18T00:00:00.000Z', {
+    includePresetsInSitemap: false,
+  });
+  assert.ok(!canonicalOnly.includes('?preset='), 'Static canonical sitemap must omit query-param duplicates');
+});
+
+test('SEO title and meta descriptions stay within Google and Bing length limits', () => {
+  assert.ok(DEFAULT_TITLE.length >= 25 && DEFAULT_TITLE.length <= 60, `Title length ${DEFAULT_TITLE.length} out of range`);
+  assert.ok(
+    DEFAULT_DESCRIPTION.length >= 100 && DEFAULT_DESCRIPTION.length <= 155,
+    `Description length ${DEFAULT_DESCRIPTION.length} out of range`
+  );
+  for (const preset of SEO_PRESET_PAGES) {
+    assert.ok(preset.title.length <= 60, `Preset ${preset.id} title too long (${preset.title.length})`);
+    assert.ok(
+      preset.description.length >= 90 && preset.description.length <= 160,
+      `Preset ${preset.id} desc length ${preset.description.length} out of range`
+    );
   }
 });
 

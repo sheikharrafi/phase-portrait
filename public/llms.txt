@@ -1,6 +1,6 @@
 # PhaseLab
 
-> Free 2D and 3D phase portrait plotter and phase plane calculator. Graph vector fields, slope fields, nullclines, x(t) time series, eigenvalues, Poincaré diagrams, and RK4 ODE curves.
+> Free 2D & 3D phase portrait plotter. Graph vector fields, nullclines, x(t) time series, eigenvalues, Poincaré diagrams, and RK4 ODE curves.
 
 ## Core Capabilities
 - Interactive 2×2 and 3×3 linear ODE phase portrait plotting with exact eigenvalues, eigenvectors, Wronskian, generalized eigenbasis, and Poincaré (Tr, Det) stability diagram.

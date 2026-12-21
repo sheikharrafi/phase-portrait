@@ -8,7 +8,7 @@
     {
       "identifier": "urn:air:phaselab.skrafi.dev:docs:llms-txt",
       "displayName": "PhaseLab Documentation & Preset Index",
-      "description": "Free 2D and 3D phase portrait plotter and phase plane calculator. Graph vector fields, slope fields, nullclines, x(t) time series, eigenvalues, Poincaré diagrams, and RK4 ODE curves.",
+      "description": "Free 2D & 3D phase portrait plotter. Graph vector fields, nullclines, x(t) time series, eigenvalues, Poincaré diagrams, and RK4 ODE curves.",
       "type": "text/markdown",
       "url": "https://phaselab.skrafi.dev/llms.txt",
       "representativeQueries": [

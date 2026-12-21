@@ -1,7 +1,7 @@
 {
-  "name": "PhaseLab — Interactive 2D & 3D Phase Portrait Plotter & ODE Analyzer",
+  "name": "PhaseLab — 2D & 3D Phase Portrait Plotter & ODE Tool",
   "short_name": "PhaseLab",
-  "description": "Free 2D and 3D phase portrait plotter and phase plane calculator. Graph vector fields, slope fields, nullclines, x(t) time series, eigenvalues, Poincaré diagrams, and RK4 ODE curves.",
+  "description": "Free 2D & 3D phase portrait plotter. Graph vector fields, nullclines, x(t) time series, eigenvalues, Poincaré diagrams, and RK4 ODE curves.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f8f8f8",

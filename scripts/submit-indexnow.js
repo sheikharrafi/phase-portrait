@@ -18,10 +18,10 @@ if (!origin) {
 }
 
 const host = new URL(origin).host;
-const urlList = [
-  `${origin}/`,
-  ...SEO_PRESET_PAGES.map((p) => `${origin}/?preset=${encodeURIComponent(p.id)}`),
-];
+const includePresets = String(process.env.INDEXNOW_INCLUDE_PRESETS || '').toLowerCase() === 'true';
+const urlList = includePresets
+  ? [`${origin}/`, ...SEO_PRESET_PAGES.map((p) => `${origin}/?preset=${encodeURIComponent(p.id)}`)]
+  : [`${origin}/`];
 
 const payload = {
   host,
