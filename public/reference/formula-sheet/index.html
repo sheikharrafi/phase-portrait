@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ODE &amp; Phase Portrait Formula Sheet (Print) — PhaseLab</title>
+  <meta name="description" content="Printable one-page ODE and phase portrait cheat sheet: 2×2 stability table, Poincaré diagram, Jacobian, nullclines, 1D potential well, Euler, and RK4." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://phaselab.skrafi.dev/reference/formula-sheet/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="PhaseLab" />
+  <meta property="og:title" content="ODE &amp; Phase Portrait Formula Sheet (Print) — PhaseLab" />
+  <meta property="og:description" content="Free printable cheat sheet covering 2×2 eigenvalues, Poincaré trace-determinant classification, Jacobian linearization, nullclines, Euler, and RK4." />
+  <meta property="og:url" content="https://phaselab.skrafi.dev/reference/formula-sheet/" />
+  <meta property="og:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ODE &amp; Phase Portrait Formula Sheet (Print) — PhaseLab" />
+  <meta name="twitter:description" content="One-page printable reference sheet for differential equations exams: stability rules, Jacobian, RK4, and Poincaré diagram." />
+  <meta name="twitter:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" />
+  <link rel="stylesheet" href="/docs.css" />
+  <script src="/theme-init.js"></script>
+  <script defer src="/nav-prefetch.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"ODE & Phase Portrait Printable Formula Sheet","description":"One-page printable cheat sheet summarizing 1D phase lines, potential wells, Euler's method, RK4, nullclines, Jacobian linearization, and 2×2 Poincaré stability classification.","url":"https://phaselab.skrafi.dev/reference/formula-sheet/","dateModified":"2026-12-22","author":{"@type":"Person","name":"Sheikh Arrafi","alternateName":"SK.Arrafi","url":"https://skrafi.dev"},"publisher":{"@type":"Organization","name":"PhaseLab","url":"https://phaselab.skrafi.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PhaseLab","item":"https://phaselab.skrafi.dev/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://phaselab.skrafi.dev/guides/"},{"@type":"ListItem","position":3,"name":"Formula Sheet","item":"https://phaselab.skrafi.dev/reference/formula-sheet/"}]}]}</script>
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <a href="/" class="doc-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5.25" fill="var(--bg-canvas)" stroke="var(--border-strong)" stroke-width="1.2" />
+          <path d="M4 12h16M12 4v16" stroke="var(--text-muted)" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M5 18.2C8.8 13.8 10.6 12 12 12s3.2-1.8 7-6.2" stroke="var(--accent-green)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="1.8" fill="var(--plot-red)" />
+        </svg>
+        <span>PhaseLab</span>
+      </a>
+      <nav class="doc-nav" aria-label="Primary navigation">
+        <a href="/examples/">Examples</a>
+        <a href="/guides/">Guides</a>
+        <a href="/slope-field/">Slope Field</a>
+        <a href="/embed/">Embed</a>
+        <a href="/">Plotter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">PhaseLab</a> <span aria-hidden="true">/</span>
+      <a href="/guides/">Guides</a> <span aria-hidden="true">/</span>
+      <span>Formula Sheet</span>
+    </nav>
+
+    <div class="doc-eyebrow">Printable Reference · One-Page Cheat Sheet</div>
+    <h1>ODE &amp; phase portrait formula sheet</h1>
+    <p class="doc-lede">
+      Compact exam reference for 1D phase lines, slope fields, 2×2 linear stability, nonlinear Jacobian linearization, nullclines, and numerical ODE solvers.
+    </p>
+
+    <div class="doc-actions">
+      <button type="button" class="btn btn-primary" data-print-page>Print / Save PDF</button>
+      <a href="/" class="btn">Open PhaseLab Plotter →</a>
+      <a href="/guides/equilibrium-classification/" class="btn">Full Classification Guide</a>
+    </div>
+
+    <figure class="doc-figure">
+      <svg viewBox="0 0 640 240" role="img" aria-label="Poincaré trace-determinant stability plane showing regions for spiral sinks, node sinks, spiral sources, node sources, saddles, and centers.">
+        <rect x="0" y="0" width="640" height="240" fill="var(--bg-canvas)" />
+        <!-- Shaded quadrants -->
+        <rect x="0" y="0" width="320" height="154" fill="#15803d" fill-opacity="0.09" />
+        <rect x="320" y="0" width="320" height="154" fill="#dc2626" fill-opacity="0.09" />
+        <rect x="0" y="154" width="640" height="86" fill="#475569" fill-opacity="0.11" />
+        <!-- Parabola det = Tr^2 / 4 (centered at 320,154) -->
+        <path d="M120 0 Q320 308 520 0" fill="none" stroke="var(--text-primary)" stroke-width="2" />
+        <!-- Centers axis Tr=0, det>0 -->
+        <line x1="320" y1="8" x2="320" y2="154" stroke="#d97706" stroke-width="3" stroke-dasharray="6 4" />
+        <!-- Axes -->
+        <line x1="20" y1="154" x2="620" y2="154" stroke="var(--text-primary)" stroke-width="1.8" />
+        <line x1="320" y1="232" x2="320" y2="10" stroke="var(--text-primary)" stroke-width="1.8" />
+        <!-- Arrowheads -->
+        <polygon points="622,154 612,149 612,159" fill="var(--text-primary)" />
+        <polygon points="320,8 315,18 325,18" fill="var(--text-primary)" />
+        <!-- Labels -->
+        <text x="618" y="144" text-anchor="end" font-family="STIX Two Text, Georgia, serif" font-style="italic" font-size="14" font-weight="600" fill="var(--text-primary)">Tr(A)</text>
+        <text x="330" y="20" font-family="STIX Two Text, Georgia, serif" font-style="italic" font-size="14" font-weight="600" fill="var(--text-primary)">det(A)</text>
+        <text x="235" y="42" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="13" font-weight="700" fill="#15803d">Spiral sink</text>
+        <text x="235" y="58" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--text-secondary)">Tr &lt; 0, Δ &lt; 0</text>
+        <text x="405" y="42" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="13" font-weight="700" fill="#dc2626">Spiral source</text>
+        <text x="405" y="58" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--text-secondary)">Tr &gt; 0, Δ &lt; 0</text>
+        <text x="90" y="114" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="13" font-weight="700" fill="#15803d">Node sink</text>
+        <text x="90" y="130" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--text-secondary)">Tr &lt; 0, det &gt; 0, Δ &gt; 0</text>
+        <text x="550" y="114" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="13" font-weight="700" fill="#dc2626">Node source</text>
+        <text x="550" y="130" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--text-secondary)">Tr &gt; 0, det &gt; 0, Δ &gt; 0</text>
+        <rect x="172" y="182" width="296" height="24" rx="4" fill="var(--bg-canvas)" fill-opacity="0.92" />
+        <text x="320" y="198" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="14" font-weight="700" fill="var(--text-primary)">Saddle point (det &lt; 0) — always unstable</text>
+        <rect x="278" y="88" width="84" height="20" rx="4" fill="var(--bg-canvas)" stroke="#d97706" stroke-width="1" />
+        <text x="320" y="102" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#b45309">Centers (Tr=0)</text>
+        <text x="150" y="24" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--text-secondary)">Δ = Tr² − 4·det = 0</text>
+      </svg>
+      <figcaption>Poincaré trace–determinant diagram for any 2×2 matrix <span class="math-serif">A</span> (or Jacobian <span class="math-serif">J</span> at an equilibrium). Shaded regions match PhaseLab’s live stability inspector.</figcaption>
+    </figure>
+
+    <section class="doc-section">
+      <h2>2×2 linear equilibrium classification table</h2>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Condition</th>
+              <th>Eigenvalues λ₁, λ₂</th>
+              <th>Type</th>
+              <th>Stability</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">det &lt; 0</td><td>Real, opposite signs</td><td>Saddle point</td><td>Unstable</td></tr>
+            <tr><td class="mono">det &gt; 0, Tr &lt; 0, Δ &gt; 0</td><td>Real, both negative</td><td>Stable node (sink)</td><td>Asymptotically stable</td></tr>
+            <tr><td class="mono">det &gt; 0, Tr &gt; 0, Δ &gt; 0</td><td>Real, both positive</td><td>Unstable node (source)</td><td>Unstable</td></tr>
+            <tr><td class="mono">det &gt; 0, Tr &lt; 0, Δ &lt; 0</td><td>α ± iβ, α &lt; 0</td><td>Stable spiral (focus)</td><td>Asymptotically stable</td></tr>
+            <tr><td class="mono">det &gt; 0, Tr &gt; 0, Δ &lt; 0</td><td>α ± iβ, α &gt; 0</td><td>Unstable spiral (focus)</td><td>Unstable</td></tr>
+            <tr><td class="mono">det &gt; 0, Tr = 0</td><td>±iβ (pure imaginary)</td><td>Center (borderline!)</td><td>Linear neutral*</td></tr>
+            <tr><td class="mono">Δ = 0, det &gt; 0</td><td>Repeated real λ</td><td>Star or degenerate node</td><td>Stable if Tr &lt; 0</td></tr>
+            <tr><td class="mono">det = 0, Tr ≠ 0</td><td>λ₁ = 0, λ₂ = Tr</td><td>Line of equilibria</td><td>Stable attr. if Tr &lt; 0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 12.5px; color: var(--text-muted);">*Non-hyperbolic warning: for <strong>nonlinear</strong> ODEs, centers (Re(λ) = 0) and zero eigenvalues (det(J) = 0) are inconclusive under Hartman–Grobman — check a conserved integral or Lyapunov function.</p>
+    </section>
+
+    <div class="sheet-grid">
+      <div class="sheet-card">
+        <h3>Jacobian linearization</h3>
+        <div class="sheet-formula">J(x*, y*) = [ ∂f/∂x &nbsp; ∂f/∂y ; ∂g/∂x &nbsp; ∂g/∂y ]</div>
+        <ul>
+          <li>Solve <span class="math-serif">f(x, y) = 0</span> and <span class="math-serif">g(x, y) = 0</span> simultaneously.</li>
+          <li>Evaluate <span class="math-serif">J</span> at each equilibrium <span class="math-serif">(x*, y*)</span>.</li>
+          <li>Characteristic eq: <span class="math-serif">λ² − Tr(J)λ + det(J) = 0</span>.</li>
+          <li><strong>Hyperbolic</strong> if every <span class="math-serif">Re(λ) ≠ 0</span>.</li>
+        </ul>
+      </div>
+
+      <div class="sheet-card">
+        <h3>Nullclines &amp; flow arrows</h3>
+        <div class="sheet-formula">x-nullcline: f = 0 (↑/↓) &nbsp;|&nbsp; y-nullcline: g = 0 (←/→)</div>
+        <ul>
+          <li>Crossings of x- and y-nullclines are equilibria.</li>
+          <li>Pick one test point per region to find sign of <span class="math-serif">(x′, y′)</span>.</li>
+          <li><strong>Spiral direction:</strong> test <span class="math-serif">(x*+1, y*)</span> or <span class="math-serif">(x*, y*+1)</span>.</li>
+          <li>Saddle <strong>separatrices</strong> follow <span class="math-serif">±εv</span> along eigenvectors.</li>
+        </ul>
+      </div>
+
+      <div class="sheet-card">
+        <h3>1D phase line &amp; potential well</h3>
+        <div class="sheet-formula">x′ = f(x) = −dV/dx &nbsp;⇒&nbsp; V(x) = −∫ f(x) dx</div>
+        <ul>
+          <li><span class="math-serif">f(x) &gt; 0</span> → flow right (→); <span class="math-serif">f(x) &lt; 0</span> → flow left (←).</li>
+          <li><strong>Sink:</strong> <span class="math-serif">f′(x*) &lt; 0</span> (valley minimum of <span class="math-serif">V</span>).</li>
+          <li><strong>Source:</strong> <span class="math-serif">f′(x*) &gt; 0</span> (hilltop maximum of <span class="math-serif">V</span>).</li>
+          <li><strong>Semi-stable:</strong> <span class="math-serif">f′(x*) = 0</span>, no sign change (saddle ledge).</li>
+        </ul>
+      </div>
+
+      <div class="sheet-card">
+        <h3>Euler’s method &amp; RK4</h3>
+        <div class="sheet-formula">Euler: yₙ₊₁ = yₙ + h·f(xₙ, yₙ)</div>
+        <div class="sheet-formula">RK4: yₙ₊₁ = yₙ + (h/6)(k₁ + 2k₂ + 2k₃ + k₄)</div>
+        <ul>
+          <li><span class="math-serif">k₁ = f(t, y)</span>, <span class="math-serif">k₂ = f(t+h/2, y+hk₁/2)</span></li>
+          <li><span class="math-serif">k₃ = f(t+h/2, y+hk₂/2)</span>, <span class="math-serif">k₄ = f(t+h, y+hk₃)</span></li>
+          <li><strong>RK45 (Dormand–Prince)</strong> adapts step size <span class="math-serif">h</span> automatically for stiff spirals &amp; sharp limit cycles.</li>
+        </ul>
+      </div>
+
+      <div class="sheet-card">
+        <h3>General solution forms X(t)</h3>
+        <ul>
+          <li><strong>Distinct real:</strong> <span class="math-serif">c₁v₁e^(λ₁t) + c₂v₂e^(λ₂t)</span></li>
+          <li><strong>Complex (α ± iβ):</strong> <span class="math-serif">e^(αt)[c₁(a cos βt − b sin βt) + …]</span></li>
+          <li><strong>Repeated (1 eigvec):</strong> <span class="math-serif">c₁ve^(λt) + c₂(tv + w)e^(λt)</span></li>
+          <li><strong>Abel’s Wronskian:</strong> <span class="math-serif">W(t) = W(0)·e^(Tr(A)·t)</span></li>
+        </ul>
+      </div>
+
+      <div class="sheet-card">
+        <h3>Common exam traps to check</h3>
+        <ul>
+          <li>Don’t trust a linear <strong>center</strong> for nonlinear ODEs.</li>
+          <li>Always write <span class="math-serif">x</span> and <span class="math-serif">y</span> nullcline curves separately — never combine.</li>
+          <li>Check spiral rotation (CW vs CCW) with one test point.</li>
+          <li>In <strong>SIR</strong>, <span class="math-serif">I′ = 0</span> occurs at <span class="math-serif">S = γ/β</span> (peak infection), not <span class="math-serif">I = 0</span> only.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        Made with <span class="footer-heart" aria-label="love">❤</span> by
+        <a href="https://github.com/sheikharrafi" target="_blank" rel="noopener noreferrer" class="footer-author">SK.Arrafi</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/">Plotter</a>
+        <a href="/examples/">Examples</a>
+        <a href="/guides/">Guides</a>
+        <a href="/slope-field/">Slope Field</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/print-btn.js"></script>
+</body>
+</html>

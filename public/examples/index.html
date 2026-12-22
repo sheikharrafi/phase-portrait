@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Phase Portrait Worked Examples Hub — PhaseLab</title>
+  <meta name="description" content="12 worked phase portrait examples with equilibria, Jacobians, eigenvalues, nullclines, and live PhaseLab links: nonlinear, linear, and 3D chaos." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://phaselab.skrafi.dev/examples/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PhaseLab" />
+  <meta property="og:title" content="Phase Portrait Worked Examples Hub — PhaseLab" />
+  <meta property="og:description" content="Browse 12 worked ODE phase portrait examples with verified eigenvalues, Jacobian matrices, nullclines, and direct PhaseLab presets." />
+  <meta property="og:url" content="https://phaselab.skrafi.dev/examples/" />
+  <meta property="og:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Phase Portrait Worked Examples Hub — PhaseLab" />
+  <meta name="twitter:description" content="Worked 2D nonlinear, 2D linear, and 3D chaotic phase portrait examples with verified math and live PhaseLab links." />
+  <meta name="twitter:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" />
+  <link rel="stylesheet" href="/docs.css" />
+  <script src="/theme-init.js"></script>
+  <script defer src="/nav-prefetch.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Phase Portrait Worked Examples Hub","description":"Twelve worked phase portrait examples spanning 2D nonlinear oscillators, ecological and epidemic models, linear stability, and 3D chaotic attractors.","url":"https://phaselab.skrafi.dev/examples/","dateModified":"2026-12-22","author":{"@type":"Person","name":"Sheikh Arrafi","alternateName":"SK.Arrafi","url":"https://skrafi.dev"},"publisher":{"@type":"Organization","name":"PhaseLab","url":"https://phaselab.skrafi.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PhaseLab","item":"https://phaselab.skrafi.dev/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://phaselab.skrafi.dev/examples/"}]}]}</script>
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <a href="/" class="doc-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5.25" fill="var(--bg-canvas)" stroke="var(--border-strong)" stroke-width="1.2" />
+          <path d="M4 12h16M12 4v16" stroke="var(--text-muted)" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M5 18.2C8.8 13.8 10.6 12 12 12s3.2-1.8 7-6.2" stroke="var(--accent-green)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="1.8" fill="var(--plot-red)" />
+        </svg>
+        <span>PhaseLab</span>
+      </a>
+      <nav class="doc-nav" aria-label="Primary navigation">
+        <a href="/features/">Features</a>
+        <a href="/examples/" aria-current="page">Examples</a>
+        <a href="/guides/">Guides</a>
+        <a href="/slope-field/">Slope Field</a>
+        <a href="/embed/">Embed</a>
+        <a href="/">Plotter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">PhaseLab</a> <span aria-hidden="true">/</span>
+      <span>Examples</span>
+    </nav>
+
+    <div class="doc-eyebrow">Worked ODE Library · 12 Systems</div>
+    <h1>Phase portrait worked examples</h1>
+    <p class="doc-lede">
+      Every worked example below includes hand-verified equilibria, exact Jacobian matrices, eigenvalues, stability classifications, common exam traps, and a one-click link that opens the matching system inside PhaseLab.
+    </p>
+
+    <div class="doc-actions">
+      <a href="/" class="btn btn-primary">Open Interactive Plotter →</a>
+      <a href="/guides/" class="btn">Browse Theory Guides</a>
+      <a href="/reference/formula-sheet/" class="btn">Printable Formula Sheet</a>
+    </div>
+
+    <section class="doc-section">
+      <h2>2D nonlinear oscillators &amp; bifurcations</h2>
+      <div class="hub-grid">
+        <a href="/examples/van-der-pol/" class="hub-card">
+          <span class="hub-tag">Limit Cycle · μ = 1.2</span>
+          <strong>Van der Pol oscillator</strong>
+          <div class="hub-eq">x′ = y, y′ = 1.2(1 − x²)y − x</div>
+          <p>Unstable spiral at (0, 0) with λ = 0.6 ± 0.8i surrounded by a globally attracting limit cycle.</p>
+        </a>
+        <a href="/examples/hopf-bifurcation/" class="hub-card">
+          <span class="hub-tag">Bifurcation · Supercritical</span>
+          <strong>Hopf bifurcation &amp; limit cycle</strong>
+          <div class="hub-eq">r′ = r(0.8 − 0.25r²), θ′ = 1</div>
+          <p>Exact circular limit cycle of radius √3.2 ≈ 1.7889 born as complex eigenvalues cross the imaginary axis.</p>
+        </a>
+        <a href="/examples/damped-pendulum/" class="hub-card">
+          <span class="hub-tag">Mechanics · Separatrix</span>
+          <strong>Damped nonlinear pendulum</strong>
+          <div class="hub-eq">x′ = y, y′ = −sin(x) − 0.35y</div>
+          <p>Spiral sinks at (0, 0) and saddles at (±π, 0) dividing swinging orbits from full rotations.</p>
+        </a>
+        <a href="/examples/duffing-oscillator/" class="hub-card">
+          <span class="hub-tag">Double Well · Bistable</span>
+          <strong>Duffing oscillator</strong>
+          <div class="hub-eq">x′ = y, y′ = x − 0.45x³ − 0.25y</div>
+          <p>Central saddle at (0, 0) separating two attracting spiral wells at (±1.4907, 0).</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Population &amp; epidemic models</h2>
+      <div class="hub-grid">
+        <a href="/examples/lotka-volterra/" class="hub-card">
+          <span class="hub-tag">Predator–Prey · Neutral Center</span>
+          <strong>Lotka–Volterra system</strong>
+          <div class="hub-eq">x′ = 1.4x − 0.8xy, y′ = 0.6xy − y</div>
+          <p>Saddle at (0, 0), conserved Hamiltonian cycles around (5/3, 7/4), and non-hyperbolic center caution.</p>
+        </a>
+        <a href="/examples/competing-species/" class="hub-card">
+          <span class="hub-tag">Bistability · Separatrix</span>
+          <strong>Competing species model</strong>
+          <div class="hub-eq">x′ = x(3 − x − 2y), y′ = y(2 − x − y)</div>
+          <p>Four equilibria including a coexistence saddle at (1, 1) whose stable manifold predicts which species wins.</p>
+        </a>
+        <a href="/examples/sir-model/" class="hub-card">
+          <span class="hub-tag">Epidemiology · R₀ Threshold</span>
+          <strong>SIR epidemic phase plane</strong>
+          <div class="hub-eq">S′ = −0.4SI, I′ = 0.4SI − 0.8I</div>
+          <p>Line of disease-free equilibria (S₀, 0), basic reproduction number R₀ = βS₀/γ, and herd immunity threshold.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>2D linear stability &amp; 3D chaotic attractors</h2>
+      <div class="hub-grid">
+        <a href="/examples/saddle-point/" class="hub-card">
+          <span class="hub-tag">2×2 Linear · det &lt; 0</span>
+          <strong>Saddle point &amp; eigenvectors</strong>
+          <div class="hub-eq">A = [1, 2; 2, 1]</div>
+          <p>Opposite-sign eigenvalues λ₁ = 3, λ₂ = −1 with explicit stable/unstable eigenlines and Wronskian.</p>
+        </a>
+        <a href="/examples/center-orbit/" class="hub-card">
+          <span class="hub-tag">2×2 Linear · τ = 0</span>
+          <strong>Center &amp; closed orbits</strong>
+          <div class="hub-eq">A = [0, −2; 2, 0]</div>
+          <p>Purely imaginary eigenvalues ±2i, circular trajectories, conserved energy, and non-hyperbolic caution.</p>
+        </a>
+        <a href="/examples/stable-spiral/" class="hub-card">
+          <span class="hub-tag">2×2 Linear · Complex Sink</span>
+          <strong>Stable spiral (focus)</strong>
+          <div class="hub-eq">A = [−0.4, −2; 2, −0.4]</div>
+          <p>Eigenvalues −0.4 ± 2i, exponential amplitude decay per revolution, and CCW direction test.</p>
+        </a>
+        <a href="/examples/lorenz-attractor-3d/" class="hub-card">
+          <span class="hub-tag">3D Chaos · Classic &amp; Scaled</span>
+          <strong>Lorenz butterfly system (3D)</strong>
+          <div class="hub-eq">Classic (10, 28, 8/3) + Scaled</div>
+          <p>Origin saddle, symmetric convection wings C±, 3×3 Jacobian eigenvalues, and live ρ bifurcation slider.</p>
+        </a>
+        <a href="/examples/rossler-attractor/" class="hub-card">
+          <span class="hub-tag">3D Chaos · Spiral Folding</span>
+          <strong>Rössler attractor (3D)</strong>
+          <div class="hub-eq">Classic c = 5.7 + Scaled c = 2.2</div>
+          <p>Exact pair of equilibria, index-1/2 spiral saddle behavior, and reinjection folding into phase space.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Explore by topic</h2>
+      <div class="related-grid">
+        <a href="/guides/how-to-sketch-phase-portrait/" class="related-card">
+          <span>Step-by-Step Guide</span>
+          <strong>How to sketch a phase portrait</strong>
+          <p>The 6-step exam method from equilibria to trajectories.</p>
+        </a>
+        <a href="/guides/equilibrium-classification/" class="related-card">
+          <span>Classification</span>
+          <strong>2×2 trace-determinant map</strong>
+          <p>Complete stability table and Poincaré parabola rules.</p>
+        </a>
+        <a href="/slope-field/" class="related-card">
+          <span>1st-Order ODEs</span>
+          <strong>Slope field &amp; Euler table</strong>
+          <p>Direction fields for dy/dx = f(x, y) and AP Calculus steps.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        Made with <span class="footer-heart" aria-label="love">❤</span> by
+        <a href="https://github.com/sheikharrafi" target="_blank" rel="noopener noreferrer" class="footer-author">SK.Arrafi</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/">Plotter</a>
+        <a href="/examples/">Examples</a>
+        <a href="/guides/">Guides</a>
+        <a href="/reference/formula-sheet/">Formula Sheet</a>
+        <a href="/about/">About</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

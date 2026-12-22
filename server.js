@@ -12,6 +12,7 @@ import {
   buildArdManifest,
   injectSeoHead,
   SEO_PRESET_PAGES,
+  STATIC_DOC_PAGES,
 } from './lib/seo.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -29,7 +30,18 @@ app.use(express.json({ limit: '16kb' }));
 
 // Track latest content modification timestamp across public assets so sitemap & JSON-LD stay fresh
 function getLatestModifiedDate() {
-  const files = ['index.html', 'app.js', 'math.js', 'styles.css', 'og-image.png'];
+  const files = [
+    'index.html',
+    'app.js',
+    'math.js',
+    'exports.js',
+    'embed.js',
+    'print-btn.js',
+    'styles.css',
+    'docs.css',
+    'og-image.png',
+    ...STATIC_DOC_PAGES.map((d) => d.file),
+  ];
   let latest = 0;
   for (const name of files) {
     try {
@@ -90,7 +102,9 @@ app.get('/sitemap.xml', (req, res) => {
   const lastMod = getLatestModifiedDate();
   res.setHeader('Last-Modified', lastMod.toUTCString());
   res.setHeader('Cache-Control', 'public, max-age=3600');
-  res.type('application/xml; charset=utf-8').send(buildSitemapXml(origin, lastMod.toISOString()));
+  res.type('application/xml; charset=utf-8').send(
+    buildSitemapXml(origin, lastMod.toISOString(), { includePresetsInSitemap: false })
+  );
 });
 
 // Machine-readable summary for search & answer engines
@@ -131,7 +145,7 @@ async function submitIndexNow(origin) {
   const host = new URL(origin).host;
   const urlList = [
     `${origin}/`,
-    ...SEO_PRESET_PAGES.map((p) => `${origin}/?preset=${encodeURIComponent(p.id)}`),
+    ...STATIC_DOC_PAGES.map((d) => `${origin}${d.path}`),
   ];
   const resp = await fetch('https://api.indexnow.org/indexnow', {
     method: 'POST',
@@ -181,6 +195,27 @@ app.post('/api/seo/ping', async (req, res) => {
   }
 });
 
+// Explicitly allowlisted prerendered worked examples & guides (301 enforces trailing-slash canonical)
+const notFoundPath = path.join(publicDir, '404.html');
+for (const doc of STATIC_DOC_PAGES) {
+  const noSlash = doc.path.replace(/\/+$/, '');
+  const filePath = path.join(publicDir, doc.file);
+  app.get([noSlash, doc.path], (req, res) => {
+    if (req.path === noSlash) {
+      const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+      return res.redirect(301, `${doc.path}${qs}`);
+    }
+    res.setHeader('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
+    return res.sendFile(filePath);
+  });
+}
+
+// Serve genuine HTTP 404 for direct /404.html requests (before express.static can return 200)
+app.get('/404.html', (_req, res) => {
+  res.status(404).setHeader('Cache-Control', 'no-cache, must-revalidate');
+  return res.type('text/html; charset=utf-8').sendFile(notFoundPath);
+});
+
 // Serve static public assets ONLY (never exposes server.js, package.json, or lib/)
 // Always revalidate JS/CSS via ETag so browser refreshes never mix old CSS/JS with new HTML
 app.use(
@@ -191,7 +226,7 @@ app.use(
     lastModified: true,
     setHeaders(res, filePath) {
       if (/\.(css|js|mjs|webmanifest)$/i.test(filePath)) {
-        res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+        res.setHeader('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
       } else {
         res.setHeader('Cache-Control', 'public, max-age=86400');
       }
@@ -200,7 +235,7 @@ app.use(
 );
 
 function getAssetVersion() {
-  const files = ['styles.css', 'app.js', 'math.js', 'theme-init.js'];
+  const files = ['styles.css', 'app.js', 'math.js', 'exports.js', 'embed.js', 'print-btn.js', 'theme-init.js'];
   const hash = crypto.createHash('sha1');
   for (const name of files) {
     try {
@@ -247,9 +282,11 @@ function serveHtml(req, res) {
 
 app.get(['/', '/index.html'], serveHtml);
 
+// Real HTTP 404 for all unknown routes (eliminates soft-404)
 app.use((req, res) => {
-  if (req.method === 'GET' && !path.extname(req.path) && req.accepts('html')) {
-    return serveHtml(req, res);
+  res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+  if ((req.method === 'GET' || req.method === 'HEAD') && req.accepts('html') && fs.existsSync(notFoundPath)) {
+    return res.status(404).type('text/html; charset=utf-8').sendFile(notFoundPath);
   }
   return res.status(404).type('text/plain; charset=utf-8').send('Not found');
 });

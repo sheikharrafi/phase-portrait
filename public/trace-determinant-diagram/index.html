@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Trace-Determinant (Poincaré) Diagram — PhaseLab</title>
+  <meta name="description" content="Interactive guide to the Poincaré trace-determinant plane: classify nodes, saddles, spirals, centers, and bifurcation lines with Δ = Tr² − 4Det." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://phaselab.skrafi.dev/trace-determinant-diagram/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="PhaseLab" />
+  <meta property="og:title" content="Trace-Determinant (Poincaré) Diagram — PhaseLab" />
+  <meta property="og:description" content="Interactive guide to the Poincaré trace-determinant plane: classify nodes, saddles, spirals, centers, and bifurcation lines with Δ = Tr² − 4Det." />
+  <meta property="og:url" content="https://phaselab.skrafi.dev/trace-determinant-diagram/" />
+  <meta property="og:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Trace-Determinant (Poincaré) Diagram — PhaseLab" />
+  <meta name="twitter:description" content="Read every region and boundary of the Poincaré (Tr, Det) stability diagram with worked bifurcation trajectories." />
+  <meta name="twitter:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" />
+  <link rel="stylesheet" href="/docs.css" />
+  <script src="/theme-init.js"></script>
+  <script defer src="/nav-prefetch.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Poincaré Trace-Determinant Diagram Guide","description":"How to locate any 2x2 matrix on the (Tr, Det) plane and read nodes, saddles, spirals, centers, and parameter bifurcation paths.","url":"https://phaselab.skrafi.dev/trace-determinant-diagram/","dateModified":"2026-12-22","author":{"@type":"Person","name":"Sheikh Arrafi","alternateName":"SK.Arrafi","url":"https://skrafi.dev"},"publisher":{"@type":"Organization","name":"PhaseLab","url":"https://phaselab.skrafi.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PhaseLab","item":"https://phaselab.skrafi.dev/"},{"@type":"ListItem","position":2,"name":"Trace-Determinant Diagram","item":"https://phaselab.skrafi.dev/trace-determinant-diagram/"}]}]}</script>
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <a href="/" class="doc-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5.25" fill="var(--bg-canvas)" stroke="var(--border-strong)" stroke-width="1.2" />
+          <path d="M4 12h16M12 4v16" stroke="var(--text-muted)" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M5 18.2C8.8 13.8 10.6 12 12 12s3.2-1.8 7-6.2" stroke="var(--accent-green)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="1.8" fill="var(--plot-red)" />
+        </svg>
+        <span>PhaseLab</span>
+      </a>
+      <nav class="doc-nav" aria-label="Primary navigation">
+        <a href="/examples/">Examples</a>
+        <a href="/guides/">Guides</a>
+        <a href="/slope-field/">Slope Field</a>
+        <a href="/embed/">Embed</a>
+        <a href="/">Plotter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">PhaseLab</a> <span aria-hidden="true">/</span>
+      <span>Trace-determinant diagram</span>
+    </nav>
+
+    <div class="doc-eyebrow">Live Stability Map · 2×2 Matrices</div>
+    <h1>Poincaré trace-determinant diagram</h1>
+    <p class="doc-lede">
+      Every 2×2 linear ODE <span class="math-serif">X′ = AX</span> maps to a single dot <span class="math-serif">(τ, D) = (Tr(A), det(A))</span> on the Poincaré plane. Watch that dot move live inside PhaseLab’s <strong>Analysis</strong> tab as you edit matrix entries — crossing a curve signals a qualitative bifurcation.
+    </p>
+
+    <div class="doc-actions">
+      <a href="/?preset=2_spiral_sink" class="btn btn-primary">Open Live Poincaré Diagram →</a>
+      <a href="/guides/equilibrium-classification/" class="btn">Full classification table</a>
+    </div>
+
+    <figure class="doc-figure">
+      <svg viewBox="0 0 640 280" role="img" aria-label="Poincaré trace-determinant diagram showing the parabola D = τ²/4, saddle half-plane D < 0, spiral sinks and sources above the parabola, nodes between the axis and parabola, and centers on the positive D axis.">
+        <rect x="0" y="190" width="640" height="90" fill="var(--plot-red)" opacity="0.06" />
+        <path d="M 80 57 Q 320 323 560 57" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-dasharray="6 4" />
+        <line x1="0" y1="190" x2="640" y2="190" stroke="var(--text-primary)" stroke-width="1.4" />
+        <line x1="320" y1="14" x2="320" y2="275" stroke="var(--text-primary)" stroke-width="1.4" />
+        <!-- Sample preset dots -->
+        <circle cx="292" cy="100" r="4.5" fill="var(--accent-green)" />
+        <rect x="152" y="92" width="132" height="16" rx="3" fill="var(--bg-canvas)" opacity="0.95" />
+        <text x="280" y="104" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--accent-green)">spiral (−0.8, 4.16)</text>
+        <circle cx="320" cy="110" r="4.5" fill="var(--plot-amber)" />
+        <rect x="330" y="102" width="94" height="16" rx="3" fill="var(--bg-canvas)" opacity="0.95" />
+        <text x="334" y="114" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--plot-amber)">center (0, 4)</text>
+        <circle cx="390" cy="240" r="4.5" fill="var(--plot-red)" />
+        <rect x="400" y="232" width="96" height="16" rx="3" fill="var(--bg-canvas)" opacity="0.95" />
+        <text x="404" y="244" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--plot-red)">saddle (2, −3)</text>
+        <text x="615" y="182" font-family="STIX Two Text, Georgia, serif" font-style="italic" font-size="14" fill="var(--text-primary)">Tr</text>
+        <text x="328" y="24" font-family="STIX Two Text, Georgia, serif" font-style="italic" font-size="14" fill="var(--text-primary)">Det</text>
+        <text x="488" y="42" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--text-secondary)">Δ = 0: D = τ²/4</text>
+      </svg>
+      <figcaption>Three PhaseLab presets plotted directly on the <span class="math-serif">(Tr, Det)</span> plane: stable spiral, harmonic center, and saddle point.</figcaption>
+    </figure>
+
+    <section class="doc-section">
+      <h2>The three boundary curves that cause bifurcations</h2>
+      <ul>
+        <li><strong>Horizontal axis (<span class="math-serif">D = 0</span>):</strong> one eigenvalue hits zero. Crossing it flips a stable/unstable node into a saddle (tangent to saddle-node and transcritical bifurcations).</li>
+        <li><strong>Positive vertical axis (<span class="math-serif">τ = 0, D &gt; 0</span>):</strong> complex eigenvalues cross the imaginary axis — the signature of a <strong>Hopf bifurcation</strong> where spirals reverse stability and can birth a limit cycle.</li>
+        <li><strong>Parabola (<span class="math-serif">D = τ²/4</span>):</strong> discriminant <span class="math-serif">Δ = 0</span> separates real eigenvalues (nodes, below) from complex conjugate eigenvalues (spirals, above). In damped springs, this exact curve is <strong>critical damping</strong> (<span class="math-serif">b² = 4mk</span>).</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>Tracking a damped harmonic oscillator</h2>
+      <p>Convert <span class="math-serif">mx″ + bx′ + kx = 0</span> into a 2×2 matrix:</p>
+      <div class="matrix-inline">A = [   0       1  ]    ⇒   τ = −b/m,   D = k/m,   Δ = (b² − 4mk)/m²
+    [ −k/m   −b/m  ]</div>
+      <p>As damping <span class="math-serif">b</span> increases from <span class="math-serif">0</span> while <span class="math-serif">m = 1, k = 4</span> stays fixed, the dot starts at the <strong>center (0, 4)</strong>, moves left through <strong>underdamped spirals</strong>, touches the parabola at <strong>critical damping (−4, 4)</strong>, and enters the <strong>overdamped stable node</strong> region beyond <span class="math-serif">b &gt; 4</span>.</p>
+    </section>
+
+
+    <section class="doc-section">
+      <h2>Worked classification: five dots, five portraits</h2>
+      <p>Read any matrix in three checks: sign of <span class="math-serif">D</span>, sign of <span class="math-serif">τ</span>, then compare <span class="math-serif">D</span> with <span class="math-serif">τ²/4</span>. Eigenvalues are always <span class="math-serif">λ = (τ ± √(τ² − 4D)) / 2</span>.</p>
+      <div class="matrix-inline">A = [−1 0; 0 −2]    τ = −3,  D = 2,   τ²/4 = 2.25 → D below parabola: stable node, λ = −1, −2
+A = [1 2; 2 1]      τ = 2,   D = −3              → D &lt; 0: saddle, λ = 3, −1
+A = [−0.4 −2; 2 −0.4] τ = −0.8, D = 4.16, τ²/4 = 0.16 → above parabola, τ &lt; 0: stable spiral, λ = −0.4 ± 2i
+A = [0 −2; 2 0]     τ = 0,   D = 4               → on the axis: centre, λ = ±2i
+A = [2 1; 0 2]      τ = 4,   D = 4,   τ²/4 = 4   → on the parabola: repeated λ = 2, unstable improper node</div>
+      <p>Notice the order matters: check <span class="math-serif">D &lt; 0</span> first, because a saddle can have any trace at all. Only when <span class="math-serif">D &gt; 0</span> does the sign of <span class="math-serif">τ</span> decide stability, and only then does the parabola separate nodes from spirals. Most exam errors come from comparing <span class="math-serif">D</span> with the parabola before checking the sign of <span class="math-serif">D</span>.</p>
+    </section>
+    <section class="doc-section">
+      <h2>Frequently asked questions</h2>
+      <h3>Why do two completely different matrices share the same dot?</h3>
+      <p>Similar matrices (<span class="math-serif">B = P⁻¹AP</span>) represent the same dynamical behavior viewed in rotated/sheared coordinates, so they always share identical trace and determinant — except on <span class="math-serif">Δ = 0</span> where a star node (<span class="math-serif">λI</span>) and a defective shear node differ in Jordan form.</p>
+      <h3>Where can I print this diagram for exams?</h3>
+      <p>PhaseLab’s one-page printable <a href="/reference/formula-sheet/">ODE &amp; Phase Portrait Formula Sheet</a> includes a clean Poincaré plane alongside the 2×2 table, Jacobian formula, and RK4 equations.</p>
+    </section>
+  </main>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        Made with <span class="footer-heart" aria-label="love">❤</span> by
+        <a href="https://github.com/sheikharrafi" target="_blank" rel="noopener noreferrer" class="footer-author">SK.Arrafi</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/">Plotter</a>
+        <a href="/guides/equilibrium-classification/">Classification</a>
+        <a href="/reference/formula-sheet/">Formula Sheet</a>
+        <a href="/about/">About</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

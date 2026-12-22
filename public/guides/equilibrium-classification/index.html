@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2×2 Equilibrium Classification &amp; Trace-Det Map — PhaseLab</title>
+  <meta name="description" content="Complete 2×2 linear ODE equilibrium classification table using trace, determinant, and discriminant: sinks, sources, saddles, spirals, and centers." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://phaselab.skrafi.dev/guides/equilibrium-classification/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="PhaseLab" />
+  <meta property="og:title" content="2×2 Equilibrium Classification &amp; Trace-Det Map — PhaseLab" />
+  <meta property="og:description" content="Complete 2×2 linear ODE equilibrium classification table using trace, determinant, and discriminant: sinks, sources, saddles, spirals, and centers." />
+  <meta property="og:url" content="https://phaselab.skrafi.dev/guides/equilibrium-classification/" />
+  <meta property="og:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2×2 Equilibrium Classification &amp; Trace-Det Map — PhaseLab" />
+  <meta name="twitter:description" content="Master the Poincaré trace-determinant plane and classify every 2×2 linear equilibrium including degenerate and non-isolated cases." />
+  <meta name="twitter:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" />
+  <link rel="stylesheet" href="/docs.css" />
+  <script src="/theme-init.js"></script>
+  <script defer src="/nav-prefetch.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"2×2 Equilibrium Classification & Poincaré Trace-Determinant Guide","description":"Complete reference table and diagram mapping Tr(A), det(A), and Δ = Tr² - 4det to every 2D linear equilibrium type and stability.","url":"https://phaselab.skrafi.dev/guides/equilibrium-classification/","dateModified":"2026-12-21","author":{"@type":"Person","name":"Sheikh Arrafi","alternateName":"SK.Arrafi","url":"https://skrafi.dev"},"publisher":{"@type":"Organization","name":"PhaseLab","url":"https://phaselab.skrafi.dev/"},"mainEntityOfPage":"https://phaselab.skrafi.dev/guides/equilibrium-classification/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PhaseLab","item":"https://phaselab.skrafi.dev/"},{"@type":"ListItem","position":2,"name":"Equilibrium Classification","item":"https://phaselab.skrafi.dev/guides/equilibrium-classification/"}]}]}</script>
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <a href="/" class="doc-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5.25" fill="var(--bg-canvas)" stroke="var(--border-strong)" stroke-width="1.2" />
+          <path d="M4 12h16M12 4v16" stroke="var(--text-muted)" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M5 18.2C8.8 13.8 10.6 12 12 12s3.2-1.8 7-6.2" stroke="var(--accent-green)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="1.8" fill="var(--plot-red)" />
+        </svg>
+        <span>PhaseLab</span>
+      </a>
+      <nav class="doc-nav" aria-label="Primary navigation">
+        <a href="/guides/jacobian-linearization/">Jacobian</a>
+        <a href="/guides/nullclines/">Nullclines</a>
+        <a href="/slope-field/">Slope Field</a>
+        <a href="/embed/">Embed</a>
+        <a href="/">Plotter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">PhaseLab</a> <span aria-hidden="true">/</span>
+      <span>Guides</span> <span aria-hidden="true">/</span>
+      <span>Equilibrium classification</span>
+    </nav>
+
+    <div class="doc-eyebrow">Reference Guide · Linear Systems &amp; Poincaré Plane</div>
+    <h1>2×2 equilibrium classification table</h1>
+    <p class="doc-lede">
+      For any autonomous 2D linear system <span class="math-serif">X′ = AX</span>, two numbers — trace <span class="math-serif">τ = Tr(A)</span> and determinant <span class="math-serif">D = det(A)</span> — determine the characteristic equation <span class="math-serif">λ² − τλ + D = 0</span> and completely classify the origin.
+    </p>
+
+    <div class="doc-actions">
+      <a href="/?preset=2_sink" class="btn btn-primary">Open Interactive Plotter →</a>
+      <a href="/guides/jacobian-linearization/" class="btn">Jacobian guide (nonlinear)</a>
+    </div>
+
+    <figure class="doc-figure">
+      <svg viewBox="0 0 640 280" role="img" aria-label="Poincaré trace-determinant diagram with Tr on the horizontal axis, Det on the vertical axis, the parabola Det = Tr^2/4, saddles below the horizontal axis, nodes between the axis and parabola, spirals above the parabola, and centers on the positive Det axis.">
+        <!-- Shading regions subtly -->
+        <rect x="0" y="190" width="640" height="90" fill="var(--plot-red)" opacity="0.06" />
+        <!-- Parabola D = tau^2 / 4: origin at (320, 190), scale x=70px/unit, y=45px/unit -> y = 190 - 45*(x^2/4) -->
+        <path d="M 80 57 Q 320 323 560 57" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-dasharray="6 4" />
+        <!-- Axes -->
+        <line x1="0" y1="190" x2="640" y2="190" stroke="var(--text-primary)" stroke-width="1.4" />
+        <line x1="320" y1="14" x2="320" y2="275" stroke="var(--text-primary)" stroke-width="1.4" />
+        <!-- Labels -->
+        <text x="615" y="182" font-family="STIX Two Text, Georgia, serif" font-style="italic" font-size="14" fill="var(--text-primary)">Tr</text>
+        <text x="328" y="24" font-family="STIX Two Text, Georgia, serif" font-style="italic" font-size="14" fill="var(--text-primary)">Det</text>
+        <text x="320" y="240" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="14" font-weight="600" fill="var(--plot-red)">Saddles (D &lt; 0, unstable)</text>
+        <text x="200" y="68" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="13" font-weight="600" fill="var(--accent-green)">Stable spirals</text>
+        <text x="440" y="68" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="13" font-weight="600" fill="var(--plot-red)">Unstable spirals</text>
+        <text x="118" y="156" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="13" font-weight="600" fill="var(--accent-green)">Stable nodes</text>
+        <text x="522" y="156" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="13" font-weight="600" fill="var(--plot-red)">Unstable nodes</text>
+        <rect x="268" y="96" width="104" height="20" rx="3" fill="var(--bg-canvas)" stroke="var(--warn-border)" />
+        <text x="320" y="110" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="600" fill="var(--plot-amber)">Centers (τ = 0)</text>
+        <text x="485" y="42" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--text-secondary)">Δ = 0: D = τ²/4</text>
+      </svg>
+      <figcaption>The Poincaré <span class="math-serif">(Tr, Det)</span> plane. Live coordinates update inside PhaseLab’s <strong>Analysis</strong> tab whenever you edit a 2×2 matrix.</figcaption>
+    </figure>
+
+    <section class="doc-section">
+      <h2>Complete 2×2 classification table</h2>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Phase portrait type</th>
+              <th>Trace / Det / Δ</th>
+              <th>Eigenvalues λ</th>
+              <th>Stability</th>
+              <th>Safe for nonlinear?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Stable node (sink)</strong></td>
+              <td class="mono">τ &lt; 0, 0 &lt; D &lt; τ²/4</td>
+              <td class="mono">λ₁, λ₂ &lt; 0 real</td>
+              <td>Asympt. stable</td>
+              <td>Yes (hyperbolic)</td>
+            </tr>
+            <tr>
+              <td><strong>Unstable node (source)</strong></td>
+              <td class="mono">τ &gt; 0, 0 &lt; D &lt; τ²/4</td>
+              <td class="mono">λ₁, λ₂ &gt; 0 real</td>
+              <td>Unstable</td>
+              <td>Yes (hyperbolic)</td>
+            </tr>
+            <tr>
+              <td><strong>Saddle point</strong></td>
+              <td class="mono">D &lt; 0 (any τ)</td>
+              <td class="mono">λ₁ &lt; 0 &lt; λ₂</td>
+              <td>Unstable</td>
+              <td>Yes (hyperbolic)</td>
+            </tr>
+            <tr>
+              <td><strong>Stable spiral (focus)</strong></td>
+              <td class="mono">τ &lt; 0, D &gt; τ²/4</td>
+              <td class="mono">α ± βi, α &lt; 0</td>
+              <td>Asympt. stable</td>
+              <td>Yes (hyperbolic)</td>
+            </tr>
+            <tr>
+              <td><strong>Unstable spiral (focus)</strong></td>
+              <td class="mono">τ &gt; 0, D &gt; τ²/4</td>
+              <td class="mono">α ± βi, α &gt; 0</td>
+              <td>Unstable</td>
+              <td>Yes (hyperbolic)</td>
+            </tr>
+            <tr>
+              <td><strong>Center (closed orbits)</strong></td>
+              <td class="mono">τ = 0, D &gt; 0</td>
+              <td class="mono">±βi (purely imag.)</td>
+              <td>Neutrally stable</td>
+              <td><strong>No — borderline!</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Degenerate / star node</strong></td>
+              <td class="mono">D = τ²/4, τ ≠ 0</td>
+              <td class="mono">λ₁ = λ₂ = τ/2</td>
+              <td>Stable if τ &lt; 0</td>
+              <td><strong>Borderline node/spiral</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Line of equilibria</strong></td>
+              <td class="mono">D = 0, τ ≠ 0</td>
+              <td class="mono">λ₁ = τ, λ₂ = 0</td>
+              <td>Non-isolated</td>
+              <td><strong>No — non-hyperbolic</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Fast 4-step exam decision tree</h2>
+      <ol>
+        <li><strong>Compute τ = a + d and D = ad − bc.</strong> You do not even need to find eigenvectors just to classify stability.</li>
+        <li><strong>Check D first:</strong> if <span class="math-serif">D &lt; 0</span>, stop — it is always a <strong>saddle point</strong> (unstable). If <span class="math-serif">D = 0</span>, there is a line (or plane) of equilibria.</li>
+        <li><strong>Check Δ = τ² − 4D:</strong> if <span class="math-serif">Δ &gt; 0</span>, eigenvalues are real and distinct (<strong>node</strong>). If <span class="math-serif">Δ = 0</span>, repeated real eigenvalue (<strong>degenerate or star node</strong>). If <span class="math-serif">Δ &lt; 0</span>, complex conjugate eigenvalues (<strong>spiral or center</strong>).</li>
+        <li><strong>Check the sign of τ:</strong> <span class="math-serif">τ &lt; 0</span> is asymptotically stable (sink), <span class="math-serif">τ &gt; 0</span> is unstable (source), and <span class="math-serif">τ = 0</span> with <span class="math-serif">D &gt; 0</span> is a neutrally stable center.</li>
+      </ol>
+    </section>
+
+    <section class="doc-section">
+      <h2>Three worked classification examples</h2>
+      <ul>
+        <li><strong>Matrix A = [−0.4, −2; 2, −0.4]:</strong> <span class="math-serif">τ = −0.8</span>, <span class="math-serif">D = 0.16 + 4 = 4.16</span>, <span class="math-serif">Δ = 0.64 − 16.64 = −16 &lt; 0</span> ⇒ <span class="math-serif">λ = −0.4 ± 2i</span>, <strong>stable spiral sink</strong>. <a href="/examples/stable-spiral/">Open full worked page →</a></li>
+        <li><strong>Matrix B = [0, −2; 2, 0]:</strong> <span class="math-serif">τ = 0</span>, <span class="math-serif">D = 4 &gt; 0</span>, <span class="math-serif">Δ = −16 &lt; 0</span> ⇒ <span class="math-serif">λ = ±2i</span>, <strong>center</strong> with circular orbits. <a href="/examples/center-orbit/">Open full worked page →</a></li>
+        <li><strong>Matrix C = [−1, 1; 0, −1]:</strong> <span class="math-serif">τ = −2</span>, <span class="math-serif">D = 1</span>, <span class="math-serif">Δ = 0</span>, only one independent eigenvector <span class="math-serif">(1, 0)ᵀ</span> ⇒ <strong>degenerate (improper) stable node</strong>.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>Borderline cases: why PhaseLab warns you</h2>
+      <div class="doc-callout">
+        <strong>Linearization can fail on centers, lines, and Δ = 0</strong>
+        When you linearize a <em>nonlinear</em> ODE with the Jacobian matrix and land on <span class="math-serif">Re(λ) = 0</span> (a center), <span class="math-serif">det(J) = 0</span>, or <span class="math-serif">Δ = 0</span>, tiny higher-order terms can flip a center into a weak spiral or bend a node into a focus. Always check a conserved quantity or Lyapunov function in those cases.
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Frequently asked questions</h2>
+      <h3>How does a star node differ from a degenerate node?</h3>
+      <p>Both sit on the parabola <span class="math-serif">D = τ²/4</span> with a repeated eigenvalue <span class="math-serif">λ = τ/2</span>. A <em>star (proper) node</em> is diagonalizable (<span class="math-serif">A = λI</span>) with straight-line radial rays in every direction, whereas a <em>degenerate (improper) node</em> has only one eigenvector direction and curves S-shaped trajectories tangent to that line.</p>
+      <h3>Does the Poincaré diagram work for 3×3 systems?</h3>
+      <p>No — the two-parameter <span class="math-serif">(Tr, Det)</span> plane is specific to 2×2 matrices. For 3×3 systems, check the signs of the real parts of all three eigenvalues (or use the Routh–Hurwitz stability criterion).</p>
+    </section>
+  </main>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        Made with <span class="footer-heart" aria-label="love">❤</span> by
+        <a href="https://github.com/sheikharrafi" target="_blank" rel="noopener noreferrer" class="footer-author">SK.Arrafi</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/">Plotter</a>
+        <a href="/guides/jacobian-linearization/">Jacobian</a>
+        <a href="/guides/nullclines/">Nullclines</a>
+        <a href="/about/">About</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

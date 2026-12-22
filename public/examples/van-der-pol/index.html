@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Van der Pol Oscillator Phase Portrait — PhaseLab</title>
+  <meta name="description" content="Worked Van der Pol oscillator phase portrait (μ = 1.2): equilibrium (0,0), Jacobian matrix, exact eigenvalues 0.6 ± 0.8i, nullclines, and limit cycle." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://phaselab.skrafi.dev/examples/van-der-pol/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="PhaseLab" />
+  <meta property="og:title" content="Van der Pol Oscillator Phase Portrait — PhaseLab" />
+  <meta property="og:description" content="Worked Van der Pol oscillator phase portrait (μ = 1.2): exact eigenvalues 0.6 ± 0.8i, Jacobian linearization, nullclines, and limit cycle analysis." />
+  <meta property="og:url" content="https://phaselab.skrafi.dev/examples/van-der-pol/" />
+  <meta property="og:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Van der Pol Oscillator Phase Portrait — PhaseLab" />
+  <meta name="twitter:description" content="Exact worked analysis of x′ = y, y′ = 1.2(1 − x²)y − x with unstable spiral origin and stable limit cycle." />
+  <meta name="twitter:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" />
+  <link rel="stylesheet" href="/docs.css" />
+  <script src="/theme-init.js"></script>
+  <script defer src="/nav-prefetch.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Van der Pol Oscillator Phase Portrait & Worked Stability Analysis","description":"Step-by-step analysis of PhaseLab's Van der Pol oscillator preset x′ = y, y′ = 1.2(1 − x²)y − x including exact Jacobian, eigenvalues 0.6 ± 0.8i, nullclines, and limit cycle behavior.","url":"https://phaselab.skrafi.dev/examples/van-der-pol/","dateModified":"2026-12-21","author":{"@type":"Person","name":"Sheikh Arrafi","alternateName":"SK.Arrafi","url":"https://skrafi.dev"},"publisher":{"@type":"Organization","name":"PhaseLab","url":"https://phaselab.skrafi.dev/"},"mainEntityOfPage":"https://phaselab.skrafi.dev/examples/van-der-pol/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PhaseLab","item":"https://phaselab.skrafi.dev/"},{"@type":"ListItem","position":2,"name":"Van der Pol Oscillator","item":"https://phaselab.skrafi.dev/examples/van-der-pol/"}]}]}</script>
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <a href="/" class="doc-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5.25" fill="var(--bg-canvas)" stroke="var(--border-strong)" stroke-width="1.2" />
+          <path d="M4 12h16M12 4v16" stroke="var(--text-muted)" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M5 18.2C8.8 13.8 10.6 12 12 12s3.2-1.8 7-6.2" stroke="var(--accent-green)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="1.8" fill="var(--plot-red)" />
+        </svg>
+        <span>PhaseLab</span>
+      </a>
+      <nav class="doc-nav" aria-label="Primary navigation">
+        <a href="/examples/lotka-volterra/">Lotka–Volterra</a>
+        <a href="/examples/lorenz-attractor-3d/">Lorenz 3D</a>
+        <a href="/guides/jacobian-linearization/">Jacobian Guide</a>
+        <a href="/">Plotter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">PhaseLab</a> <span aria-hidden="true">/</span>
+      <span>Examples</span> <span aria-hidden="true">/</span>
+      <span>Van der Pol oscillator</span>
+    </nav>
+
+    <div class="doc-eyebrow">2D Nonlinear ODE · Limit Cycle</div>
+    <h1>Van der Pol oscillator phase portrait</h1>
+    <p class="doc-lede">
+      The Van der Pol equation models a self-sustaining oscillator whose damping switches sign with amplitude: it injects energy near the origin and dissipates energy far away, forcing every nonzero trajectory onto a single stable limit cycle.
+    </p>
+
+    <div class="doc-actions">
+      <a href="/?preset=2_vdp" class="btn btn-primary">Open in PhaseLab →</a>
+      <a href="/guides/jacobian-linearization/" class="btn">Jacobian linearization guide</a>
+    </div>
+
+    <div class="eq-box">
+      <div class="eq-label">Exact PhaseLab Preset Equations (ID: 2_vdp, μ = 1.2)</div>
+      <div class="eq-math">dx/dt = y<br />dy/dt = 1.2(1 − x²)y − x</div>
+      <div class="eq-meta">Equivalent second-order form: <span class="math-serif">x″ − 1.2(1 − x²)x′ + x = 0</span>.</div>
+    </div>
+
+    <figure class="doc-figure">
+      <svg viewBox="0 0 640 300" role="img" aria-label="Schematic phase portrait of the Van der Pol oscillator showing the unstable origin at (0,0), an outward inner spiral, an inward outer curve, the x-nullcline y = 0, and the attracting closed limit cycle.">
+        <g stroke="var(--border-hairline)" stroke-width="1">
+          <line x1="80" y1="0" x2="80" y2="300" /><line x1="160" y1="0" x2="160" y2="300" />
+          <line x1="240" y1="0" x2="240" y2="300" /><line x1="400" y1="0" x2="400" y2="300" />
+          <line x1="480" y1="0" x2="480" y2="300" /><line x1="560" y1="0" x2="560" y2="300" />
+          <line x1="0" y1="50" x2="640" y2="50" /><line x1="0" y1="100" x2="640" y2="100" />
+          <line x1="0" y1="200" x2="640" y2="200" /><line x1="0" y1="250" x2="640" y2="250" />
+        </g>
+        <!-- Axes -->
+        <g stroke="var(--text-muted)" stroke-width="1.2">
+          <line x1="0" y1="150" x2="640" y2="150" />
+          <line x1="320" y1="0" x2="320" y2="300" />
+        </g>
+        <!-- x-nullcline (y = 0) dashed green -->
+        <line x1="10" y1="150" x2="630" y2="150" stroke="var(--accent-green)" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.8" />
+        <!-- y-nullcline approximation: y = x / (1.2(1-x^2)) -->
+        <path d="M268 292 C282 220 300 185 320 150 C340 115 358 80 372 8" fill="none" stroke="var(--plot-amber)" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.85" />
+        <path d="M60 172 C130 176 205 186 226 292" fill="none" stroke="var(--plot-amber)" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.85" />
+        <path d="M580 128 C510 124 435 114 414 8" fill="none" stroke="var(--plot-amber)" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.85" />
+        <!-- Stable limit cycle -->
+        <path d="M320 55 C415 55 462 96 472 138 C482 182 440 232 355 245 C255 256 178 214 168 162 C158 112 218 62 320 55 Z" fill="none" stroke="var(--plot-blue)" stroke-width="2.8" />
+        <!-- Inner spiral growing outward -->
+        <path d="M320 150 C332 146 338 158 328 168 C310 180 288 164 292 140 C298 112 340 100 368 124 C394 148 386 196 340 212 C280 230 216 192 210 144 C204 98 258 68 320 62" fill="none" stroke="var(--plot-red)" stroke-width="1.7" opacity="0.85" />
+        <!-- Origin (unstable spiral - hollow red dot) -->
+        <circle cx="320" cy="150" r="5" fill="var(--bg-canvas)" stroke="var(--plot-red)" stroke-width="2.4" />
+        <!-- Labels -->
+        <text x="622" y="142" font-family="STIX Two Text, Georgia, serif" font-style="italic" font-size="14" fill="var(--text-primary)">x</text>
+        <text x="328" y="16" font-family="STIX Two Text, Georgia, serif" font-style="italic" font-size="14" fill="var(--text-primary)">y</text>
+        <rect x="456" y="69" width="110" height="19" rx="3" fill="var(--bg-canvas)" opacity="0.92" />
+        <text x="460" y="83" font-family="Public Sans, sans-serif" font-size="12" fill="var(--plot-blue)" font-weight="600">Stable limit cycle</text>
+        <rect x="331" y="155" width="150" height="16" rx="3" fill="var(--bg-canvas)" opacity="0.94" />
+        <text x="335" y="167" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--plot-red)">(0, 0) unstable spiral</text>
+      </svg>
+      <figcaption>Schematic view of the Van der Pol phase plane for <span class="math-serif">μ = 1.2</span>. The origin is an unstable spiral (hollow circle), the dashed green line is the <span class="math-serif">x</span>-nullcline (<span class="math-serif">y = 0</span>), and the amber branches show the <span class="math-serif">y</span>-nullcline (<span class="math-serif">y = x / [1.2(1 − x²)]</span>).</figcaption>
+    </figure>
+
+    <section class="doc-section">
+      <h2>Step 1: Find the equilibrium point</h2>
+      <p>Set both derivatives equal to zero simultaneously:</p>
+      <div class="matrix-inline">x′ = 0  ⇒  y = 0
+y′ = 0  ⇒  1.2(1 − x²)(0) − x = 0  ⇒  x = 0</div>
+      <p>Therefore, <strong>(0, 0)</strong> is the <em>only</em> equilibrium point in the entire phase plane, regardless of the value of <span class="math-serif">μ</span>.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Step 2: Jacobian matrix and exact eigenvalues at (0, 0)</h2>
+      <p>Let <span class="math-serif">f(x, y) = y</span> and <span class="math-serif">g(x, y) = 1.2(1 − x²)y − x</span>. Compute all four partial derivatives:</p>
+      <div class="matrix-inline">J(x, y) = [  ∂f/∂x          ∂f/∂y  ] = [      0              1       ]
+          [  ∂g/∂x          ∂g/∂y  ]   [ −2.4xy − 1    1.2(1 − x²) ]</div>
+      <p>Evaluating at <span class="math-serif">(x*, y*) = (0, 0)</span> gives:</p>
+      <div class="matrix-inline">J(0, 0) = [  0    1  ]
+          [ −1   1.2 ]</div>
+      <p>The trace, determinant, and discriminant are exact decimals:</p>
+      <div class="matrix-inline">Tr(J)  = 0 + 1.2 = 1.2
+det(J) = (0)(1.2) − (1)(−1) = 1
+Δ      = Tr² − 4·det = 1.44 − 4 = −2.56
+
+λ = (1.2 ± √(−2.56)) / 2 = (1.2 ± 1.6i) / 2 = 0.6 ± 0.8i</div>
+
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Equilibrium</th>
+              <th>Trace Tr(J)</th>
+              <th>Determinant det(J)</th>
+              <th>Eigenvalues λ</th>
+              <th>Local Classification</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">(0, 0)</td>
+              <td class="mono">1.2</td>
+              <td class="mono">1.0</td>
+              <td class="mono">0.6 ± 0.8i</td>
+              <td><strong>Unstable spiral (focus)</strong> — hyperbolic (<span class="math-serif">Re(λ) = 0.6 &gt; 0</span>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>By the Hartman–Grobman theorem, because neither eigenvalue has zero real part, the local nonlinear flow near <span class="math-serif">(0, 0)</span> is guaranteed to spiral outward. Checking direction at <span class="math-serif">(0, 1)</span> gives <span class="math-serif">x′ = +1 &gt; 0</span>, so the spiral winds <strong>clockwise</strong> in the standard <span class="math-serif">(x, y)</span> plane.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Step 3: Nullclines and why the limit cycle exists</h2>
+      <ul>
+        <li><strong><span class="math-serif">x</span>-nullcline (<span class="math-serif">x′ = 0</span>):</strong> the horizontal axis <span class="math-serif">y = 0</span>. Trajectories cross it purely vertically (downward for <span class="math-serif">x &gt; 0</span>, upward for <span class="math-serif">x &lt; 0</span>).</li>
+        <li><strong><span class="math-serif">y</span>-nullcline (<span class="math-serif">y′ = 0</span>):</strong> <span class="math-serif">y = x / [1.2(1 − x²)]</span>, which has vertical asymptotes at <span class="math-serif">x = ±1</span>. Trajectories cross it purely horizontally.</li>
+        <li><strong>Global trapping &amp; Liénard’s theorem:</strong> For <span class="math-serif">|x| &lt; 1</span>, the damping coefficient <span class="math-serif">−1.2(1 − x²)</span> is negative (energy grows). For <span class="math-serif">|x| &gt; 1</span>, it is positive (energy dissipates). By <strong>Liénard’s theorem</strong>, for every <span class="math-serif">μ &gt; 0</span> there exists a unique, globally attracting limit cycle surrounding the origin (with approximate amplitude <span class="math-serif">|x| ≈ 2</span> for small to moderate <span class="math-serif">μ</span>).</li>
+      </ul>
+      <p>What changes when you vary <span class="math-serif">μ</span>? For small <span class="math-serif">μ</span> (e.g., <span class="math-serif">0.2</span>), the limit cycle is nearly circular and oscillations look sinusoidal. As <span class="math-serif">μ</span> increases past <span class="math-serif">2</span>, the cycle sharpens into slow drifts along the cubic branches followed by rapid horizontal jumps (<em>relaxation oscillations</em>), which you can spot clearly in PhaseLab’s <strong>Time</strong> view.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Common exam &amp; homework mistakes</h2>
+      <div class="doc-callout">
+        <strong>1. Confusing the sign of damping</strong>
+        In <span class="math-serif">x″ − μ(1 − x²)x′ + x = 0</span>, the coefficient of <span class="math-serif">x′</span> is negative when <span class="math-serif">|x| &lt; 1</span>. Standard damped springs have <span class="math-serif">+cx′</span> (<span class="math-serif">c &gt; 0</span>). Plugging in <span class="math-serif">x = 0</span> immediately confirms <span class="math-serif">Tr(J) = +μ &gt; 0</span> (unstable origin), not stable.
+      </div>
+      <ul>
+        <li><strong>Thinking the limit cycle is an equilibrium:</strong> A limit cycle is a periodic closed trajectory (where <span class="math-serif">x′, y′ ≠ 0</span>), not a fixed point.</li>
+        <li><strong>Forgetting the vertical asymptotes of the <span class="math-serif">y</span>-nullcline:</strong> Solving <span class="math-serif">1.2(1 − x²)y − x = 0</span> requires checking <span class="math-serif">x = ±1</span> separately; there is no point on the <span class="math-serif">y</span>-nullcline at <span class="math-serif">x = ±1</span> because <span class="math-serif">0 − (±1) ≠ 0</span>.</li>
+        <li><strong>Calling the spiral counterclockwise:</strong> Test <span class="math-serif">(x, y) = (0, 1)</span>: <span class="math-serif">dx/dt = 1 &gt; 0</span> (moves right at the top), so orbits travel <strong>clockwise</strong>.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Why is the equilibrium at (0, 0) unstable for μ = 1.2?</summary>
+          <p>At (0, 0), the Jacobian has trace Tr(J) = 1.2 &gt; 0 and determinant det(J) = 1 &gt; 0, yielding eigenvalues λ = 0.6 ± 0.8i. Because the real part +0.6 is positive, small perturbations grow exponentially and spiral outward.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does the Van der Pol oscillator have any other fixed points?</summary>
+          <p>No. Setting x′ = 0 forces y = 0, and substituting y = 0 into y′ = 0 forces −x = 0, so (0, 0) is the unique equilibrium for all real μ.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What happens when μ = 0?</summary>
+          <p>When μ = 0, the nonlinear damping disappears and the equation becomes the simple harmonic oscillator x″ + x = 0, where every trajectory is a concentric circle (a neutrally stable center with eigenvalues ±i).</p>
+        </details>
+        <details class="faq-item">
+          <summary>How can I view x(t) and y(t) waveforms in PhaseLab?</summary>
+          <p>Open the Van der Pol preset using the button above, then toggle <strong>Time</strong> in the top-right corner of the graph to inspect x(t) and y(t) synchronized with the RK4 playhead.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Continue exploring</h2>
+      <div class="related-grid">
+        <a href="/examples/lotka-volterra/" class="related-card">
+          <span>2D Example</span>
+          <strong>Lotka–Volterra predator-prey</strong>
+          <p>Neutral center, Hamiltonian integral, and population cycles.</p>
+        </a>
+        <a href="/examples/lorenz-attractor-3d/" class="related-card">
+          <span>3D Example</span>
+          <strong>Lorenz system (scaled)</strong>
+          <p>Three equilibria and Routh–Hurwitz Hopf stability check.</p>
+        </a>
+        <a href="/guides/jacobian-linearization/" class="related-card">
+          <span>Theory Guide</span>
+          <strong>Jacobian linearization</strong>
+          <p>Worked damped pendulum &amp; borderline center warning.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        Made with <span class="footer-heart" aria-label="love">❤</span> by
+        <a href="https://github.com/sheikharrafi" target="_blank" rel="noopener noreferrer" class="footer-author">SK.Arrafi</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/">Plotter</a>
+        <a href="/examples/lotka-volterra/">Lotka–Volterra</a>
+        <a href="/examples/lorenz-attractor-3d/">Lorenz 3D</a>
+        <a href="/guides/jacobian-linearization/">Jacobian Guide</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

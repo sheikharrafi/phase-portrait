@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>3D Lorenz System Equilibria &amp; Stability — PhaseLab</title>
+  <meta name="description" content="Worked 3D Lorenz phase space analysis (scaled σ=2.5, ρ=7, β=0.8): exact eigenvalues at (0,0,0) and C±, Routh–Hurwitz check, and chaos threshold." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://phaselab.skrafi.dev/examples/lorenz-attractor-3d/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="PhaseLab" />
+  <meta property="og:title" content="3D Lorenz System Equilibria &amp; Stability — PhaseLab" />
+  <meta property="og:description" content="Exact worked equilibria, 3×3 Jacobian, eigenvalues, and Hopf transition notes for PhaseLab's scaled 3D Lorenz system." />
+  <meta property="og:url" content="https://phaselab.skrafi.dev/examples/lorenz-attractor-3d/" />
+  <meta property="og:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="3D Lorenz System Equilibria &amp; Stability — PhaseLab" />
+  <meta name="twitter:description" content="3×3 Jacobian eigenvalues at (0,0,0) and C± for the scaled Lorenz system, plus how raising ρ triggers butterfly chaos." />
+  <meta name="twitter:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" />
+  <link rel="stylesheet" href="/docs.css" />
+  <script src="/theme-init.js"></script>
+  <script defer src="/nav-prefetch.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"3D Lorenz System: Scaled Preset Equilibria, Jacobian & Chaos Threshold","description":"Worked 3D dynamical systems analysis of PhaseLab's scaled Lorenz preset (σ=2.5, ρ=7, β=0.8) including exact eigenvalues at the origin and C±, volume contraction, and comparison to classic chaotic parameters.","url":"https://phaselab.skrafi.dev/examples/lorenz-attractor-3d/","dateModified":"2026-12-21","author":{"@type":"Person","name":"Sheikh Arrafi","alternateName":"SK.Arrafi","url":"https://skrafi.dev"},"publisher":{"@type":"Organization","name":"PhaseLab","url":"https://phaselab.skrafi.dev/"},"mainEntityOfPage":"https://phaselab.skrafi.dev/examples/lorenz-attractor-3d/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PhaseLab","item":"https://phaselab.skrafi.dev/"},{"@type":"ListItem","position":2,"name":"3D Lorenz System","item":"https://phaselab.skrafi.dev/examples/lorenz-attractor-3d/"}]}]}</script>
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <a href="/" class="doc-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5.25" fill="var(--bg-canvas)" stroke="var(--border-strong)" stroke-width="1.2" />
+          <path d="M4 12h16M12 4v16" stroke="var(--text-muted)" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M5 18.2C8.8 13.8 10.6 12 12 12s3.2-1.8 7-6.2" stroke="var(--accent-green)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="1.8" fill="var(--plot-red)" />
+        </svg>
+        <span>PhaseLab</span>
+      </a>
+      <nav class="doc-nav" aria-label="Primary navigation">
+        <a href="/examples/van-der-pol/">Van der Pol</a>
+        <a href="/examples/lotka-volterra/">Lotka–Volterra</a>
+        <a href="/guides/jacobian-linearization/">Jacobian Guide</a>
+        <a href="/">Plotter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">PhaseLab</a> <span aria-hidden="true">/</span>
+      <span>Examples</span> <span aria-hidden="true">/</span>
+      <span>3D Lorenz system</span>
+    </nav>
+
+    <div class="doc-eyebrow">3D Nonlinear ODE · Atmospheric Convection Model</div>
+    <h1>3D Lorenz system: equilibria, stability &amp; phase space</h1>
+    <p class="doc-lede">
+      Edward Lorenz’s three-variable convection model is the canonical gateway to 3D phase space, volume contraction, and strange attractors. Below is the exact worked analysis of PhaseLab’s scaled 3D preset—and how it compares to the classic chaotic parameters.
+    </p>
+
+    <div class="doc-actions">
+      <a href="/?preset=3_lorenz" class="btn btn-primary">Open 3D Lorenz in PhaseLab →</a>
+      <a href="/guides/jacobian-linearization/" class="btn">Jacobian linearization guide</a>
+    </div>
+
+    <div class="eq-box">
+      <div class="eq-label">Exact PhaseLab Preset Equations (ID: 3_lorenz)</div>
+      <div class="eq-math">dx/dt = 2.5(y − x)<br />dy/dt = x(7 − 2.5z) − y<br />dz/dt = 2.5xy − 0.8z</div>
+      <div class="eq-meta">Under the coordinate scaling <span class="math-serif">(u, v, w) = 2.5(x, y, z)</span>, this equals the standard Lorenz form with <span class="math-serif">σ = 2.5, ρ = 7, β = 0.8</span>.</div>
+    </div>
+
+    <div class="doc-callout">
+      <strong>Important mathematical distinction (preset vs. classic chaos)</strong>
+      PhaseLab scales coordinates so the trajectories fit neatly inside the default 3D viewport box. For <span class="math-serif">σ = 2.5, ρ = 7, β = 0.8</span>, the two convective equilibria <span class="math-serif">C±</span> are actually <strong>locally stable spiral sinks</strong> (not chaotic yet!). In the classic chaotic regime (<span class="math-serif">σ = 10, ρ = 28, β = 8/3</span>), <span class="math-serif">ρ</span> exceeds the Hopf threshold <span class="math-serif">ρ<sub>H</sub> ≈ 24.74</span>, turning <span class="math-serif">C±</span> into unstable spiral saddles and creating the famous never-repeating butterfly attractor.
+    </div>
+
+    <figure class="doc-figure">
+      <svg viewBox="0 0 640 300" role="img" aria-label="Schematic projection of the 3D Lorenz system onto the x-z plane showing the origin saddle at (0,0,0), the two symmetric equilibria C- and C+ at z = 2.4, and spiralling lobes around each wing.">
+        <!-- Axes -->
+        <g stroke="var(--text-muted)" stroke-width="1.2">
+          <line x1="60" y1="255" x2="580" y2="255" />
+          <line x1="320" y1="20" x2="320" y2="275" />
+        </g>
+        <!-- Wing trajectories (symmetric projection) -->
+        <path d="M320 255 C240 220 120 185 135 110 C150 48 250 48 282 108 C302 146 270 200 220 190 C175 180 165 132 198 106 C224 86 254 112 238 142 C228 160 208 158 206 144" fill="none" stroke="var(--plot-blue)" stroke-width="2.1" opacity="0.9" />
+        <path d="M320 255 C400 220 520 185 505 110 C490 48 390 48 358 108 C338 146 370 200 420 190 C465 180 475 132 442 106 C416 86 386 112 402 142 C412 160 432 158 434 144" fill="none" stroke="var(--accent-green)" stroke-width="2.1" opacity="0.9" />
+        <!-- z = 2.4 guide line -->
+        <line x1="120" y1="142" x2="520" y2="142" stroke="var(--border-strong)" stroke-width="1.1" stroke-dasharray="5 4" />
+        <!-- Equilibria -->
+        <circle cx="320" cy="255" r="5" fill="var(--bg-canvas)" stroke="var(--plot-red)" stroke-width="2.4" />
+        <circle cx="206" cy="142" r="5" fill="var(--accent-green)" />
+        <circle cx="434" cy="142" r="5" fill="var(--accent-green)" />
+        <!-- Labels -->
+        <text x="568" y="272" font-family="STIX Two Text, Georgia, serif" font-style="italic" font-size="14" fill="var(--text-primary)">x</text>
+        <text x="329" y="34" font-family="STIX Two Text, Georgia, serif" font-style="italic" font-size="14" fill="var(--text-primary)">z</text>
+        <text x="330" y="248" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--plot-red)">(0,0,0) saddle</text>
+        <text x="112" y="135" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--accent-green-text)">C− (−0.876, −0.876, 2.4)</text>
+        <text x="444" y="135" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--accent-green-text)">C+ (+0.876, +0.876, 2.4)</text>
+      </svg>
+      <figcaption>Projection of the scaled 3D Lorenz preset (<span class="math-serif">σ = 2.5, ρ = 7, β = 0.8</span>) onto the <span class="math-serif">xz</span>-plane. Trajectories escape the saddle at the origin and spiral onto the symmetric convective equilibria <span class="math-serif">C±</span> at <span class="math-serif">z = 2.4</span>.</figcaption>
+    </figure>
+
+    <section class="doc-section">
+      <h2>Step 1: Find all three equilibria</h2>
+      <p>Set <span class="math-serif">x′ = 0, y′ = 0, z′ = 0</span>:</p>
+      <ol>
+        <li>From <span class="math-serif">2.5(y − x) = 0</span>, we get <span class="math-serif">y = x</span>.</li>
+        <li>Substituting <span class="math-serif">y = x</span> into <span class="math-serif">y′ = 0</span> gives <span class="math-serif">x(6 − 2.5z) = 0</span>.</li>
+        <li><strong>Branch 1 (<span class="math-serif">x = 0</span>):</strong> forces <span class="math-serif">y = 0, z = 0</span> → equilibrium <strong>(0, 0, 0)</strong>.</li>
+        <li><strong>Branch 2 (<span class="math-serif">x ≠ 0</span>):</strong> forces <span class="math-serif">z = 6 / 2.5 = 2.4</span>. Substituting into <span class="math-serif">z′ = 0</span> gives <span class="math-serif">2.5x² = 0.8 × 2.4 = 1.92</span>, so <span class="math-serif">x = y = ±√0.768 ≈ ±0.8764</span>.</li>
+      </ol>
+      <p>Therefore the scaled preset has three exact equilibria: <strong>(0, 0, 0)</strong> and <strong>C± = (±√0.768, ±√0.768, 2.4) ≈ (±0.8764, ±0.8764, 2.4000)</strong>.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Step 2: 3×3 Jacobian matrix &amp; divergence</h2>
+      <div class="matrix-inline">J(x, y, z) = [  −2.5        2.5         0    ]
+             [ 7 − 2.5z     −1       −2.5x   ]
+             [   2.5y      2.5x      −0.8    ]</div>
+      <p>Notice the trace (vector-field divergence) is constant everywhere in 3D space:</p>
+      <div class="matrix-inline">∇·F = Tr(J) = −2.5 − 1 − 0.8 = −4.3 &lt; 0</div>
+      <p>Because <span class="math-serif">∇·F = −4.3</span>, any 3D volume of initial conditions contracts exponentially at rate <span class="math-serif">e<sup>−4.3t</sup></span> — the Lorenz system is strictly dissipative.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Step 3: Eigenvalues &amp; stability at each equilibrium</h2>
+      <h3>At the origin (0, 0, 0)</h3>
+      <p>The Jacobian is block-diagonal, separating the <span class="math-serif">xy</span>-plane from the <span class="math-serif">z</span>-axis:</p>
+      <div class="matrix-inline">λ₃ = −0.8   (exact, along z-axis)
+λ² + 3.5λ − 15 = 0  ⇒  (λ − 2.5)(λ + 6) = 0  ⇒  λ₁ = 2.5, λ₂ = −6</div>
+
+      <h3>At the symmetric equilibria C± ≈ (±0.8764, ±0.8764, 2.4)</h3>
+      <p>Both <span class="math-serif">C+</span> and <span class="math-serif">C−</span> share the exact same characteristic cubic polynomial:</p>
+      <div class="matrix-inline">λ³ + 4.3λ² + 7.6λ + 24 = 0</div>
+      <p>By the <strong>Routh–Hurwitz stability criterion</strong>, all roots have negative real part iff <span class="math-serif">c₂, c₁, c₀ &gt; 0</span> and <span class="math-serif">c₂·c₁ &gt; c₀</span>. Here <span class="math-serif">4.3 × 7.6 = 32.68 &gt; 24</span>, so both <span class="math-serif">C+</span> and <span class="math-serif">C−</span> are <strong>locally asymptotically stable spiral sinks</strong>!</p>
+
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Equilibrium</th>
+              <th>Coordinates (x*, y*, z*)</th>
+              <th>Eigenvalues λ₁, λ₂, λ₃</th>
+              <th>Classification</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">O</td>
+              <td class="mono">(0, 0, 0)</td>
+              <td class="mono">2.5, −6.0, −0.8</td>
+              <td><strong>3D saddle (index 1)</strong> — unstable along 1D manifold</td>
+            </tr>
+            <tr>
+              <td class="mono">C+ / C−</td>
+              <td class="mono">(±0.8764, ±0.8764, 2.4)</td>
+              <td class="mono">−3.9224, −0.1888 ± 2.4664i</td>
+              <td><strong>3D stable spiral sink</strong> (hyperbolic; <span class="math-serif">Re(λ) &lt; 0</span>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Common exam &amp; numerical mistakes</h2>
+      <ul>
+        <li><strong>Assuming every Lorenz equation is chaotic:</strong> Chaos only occurs after <span class="math-serif">ρ</span> crosses the subcritical Hopf threshold <span class="math-serif">ρ<sub>H</sub> = σ(σ + β + 3) / (σ − β − 1)</span> (which requires <span class="math-serif">σ &gt; β + 1</span>). Here <span class="math-serif">σ = 2.5 &gt; 1.8</span> gives <span class="math-serif">ρ<sub>H</sub> ≈ 22.5</span>, well above <span class="math-serif">ρ = 7</span>.</li>
+        <li><strong>Forgetting coordinate scaling:</strong> Whenever a problem or plotter rescales <span class="math-serif">(x, y, z)</span> by a constant <span class="math-serif">k</span>, the equilibria scale by <span class="math-serif">1/k</span>, while the eigenvalues remain unchanged.</li>
+        <li><strong>Viewing only one 2D projection:</strong> In 3D, trajectories appear to cross in an <span class="math-serif">xy</span> projection even though solutions of autonomous ODEs never intersect in 3D space. Drag the canvas or use the <strong>Iso / XY / XZ / YZ</strong> presets in PhaseLab.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Can I test the classic chaotic Lorenz parameters (σ=10, ρ=28, β=8/3) in PhaseLab?</summary>
+          <p>Yes. Load the Lorenz preset, switch to the <strong>Equations</strong> tab, and enter scaled parameters such as <code>dx = 10*(y - x)</code>, <code>dy = x*(28 - 10*z) - y</code>, <code>dz = 10*x*y - (8/3)*z</code> to keep the attractor centered cleanly inside the viewport.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why is the trace of the Lorenz Jacobian constant?</summary>
+          <p>The diagonal entries of J(x, y, z) are −σ, −1, and −β, none of which depend on x, y, or z. Thus volume contracts at the exact same rate everywhere in phase space.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why is the origin a saddle with one positive and two negative eigenvalues?</summary>
+          <p>When ρ &gt; 1, the quadratic λ² + (σ+1)λ + σ(1−ρ) = 0 has negative constant term σ(1−ρ) &lt; 0, forcing one positive and one negative real root while the z-axis eigenvalue stays −β &lt; 0.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Continue exploring</h2>
+      <div class="related-grid">
+        <a href="/examples/van-der-pol/" class="related-card">
+          <span>2D Example</span>
+          <strong>Van der Pol oscillator</strong>
+          <p>Compare 3D spiralling sinks with a 2D attracting limit cycle.</p>
+        </a>
+        <a href="/examples/lotka-volterra/" class="related-card">
+          <span>2D Example</span>
+          <strong>Lotka–Volterra predator-prey</strong>
+          <p>Conservative system with zero trace vs dissipative Lorenz flow.</p>
+        </a>
+        <a href="/guides/jacobian-linearization/" class="related-card">
+          <span>Theory Guide</span>
+          <strong>Jacobian linearization</strong>
+          <p>Complete 2D/3D linearization workflow and borderline cautions.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        Made with <span class="footer-heart" aria-label="love">❤</span> by
+        <a href="https://github.com/sheikharrafi" target="_blank" rel="noopener noreferrer" class="footer-author">SK.Arrafi</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/">Plotter</a>
+        <a href="/examples/van-der-pol/">Van der Pol</a>
+        <a href="/examples/lotka-volterra/">Lotka–Volterra</a>
+        <a href="/guides/jacobian-linearization/">Jacobian Guide</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

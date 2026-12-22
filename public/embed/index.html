@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Embed Interactive Phase Portraits (HTML) — PhaseLab</title>
+  <meta name="description" content="Generate responsive iframe embed code for PhaseLab 1D, slope field, 2D, and 3D phase portraits for Canvas LMS, Notion, blogs, and course websites." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://phaselab.skrafi.dev/embed/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PhaseLab" />
+  <meta property="og:title" content="Embed Interactive Phase Portraits (HTML) — PhaseLab" />
+  <meta property="og:description" content="Generate responsive iframe embed code for PhaseLab 1D, slope field, 2D, and 3D phase portraits for Canvas LMS, Notion, blogs, and course websites." />
+  <meta property="og:url" content="https://phaselab.skrafi.dev/embed/" />
+  <meta property="og:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Embed Interactive Phase Portraits (HTML) — PhaseLab" />
+  <meta name="twitter:description" content="Free copy-paste iframe snippets for embedding interactive PhaseLab phase portraits and slope fields on lecture sites and LMS pages." />
+  <meta name="twitter:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" />
+  <link rel="stylesheet" href="/docs.css" />
+  <script src="/theme-init.js"></script>
+  <script defer src="/nav-prefetch.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"PhaseLab Embed Generator","description":"Generate responsive iframe embed snippets for PhaseLab interactive 1D, slope field, 2D, and 3D phase portraits on Canvas LMS, Notion, and course websites.","url":"https://phaselab.skrafi.dev/embed/","applicationCategory":"EducationalApplication","operatingSystem":"All","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Sheikh Arrafi","alternateName":"SK.Arrafi","url":"https://skrafi.dev"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PhaseLab","item":"https://phaselab.skrafi.dev/"},{"@type":"ListItem","position":2,"name":"Embed Generator","item":"https://phaselab.skrafi.dev/embed/"}]}]}</script>
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <a href="/" class="doc-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5.25" fill="var(--bg-canvas)" stroke="var(--border-strong)" stroke-width="1.2" />
+          <path d="M4 12h16M12 4v16" stroke="var(--text-muted)" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M5 18.2C8.8 13.8 10.6 12 12 12s3.2-1.8 7-6.2" stroke="var(--accent-green)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="1.8" fill="var(--plot-red)" />
+        </svg>
+        <span>PhaseLab</span>
+      </a>
+      <nav class="doc-nav" aria-label="Primary navigation">
+        <a href="/slope-field/">Slope Field</a>
+        <a href="/examples/van-der-pol/">Van der Pol</a>
+        <a href="/embed/" aria-current="page">Embed</a>
+        <a href="/">Plotter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">PhaseLab</a> <span aria-hidden="true">/</span>
+      <span>Embed generator</span>
+    </nav>
+
+    <div class="doc-eyebrow">For Instructors, Blogs &amp; LMS Pages</div>
+    <h1>Embed interactive PhaseLab graphs</h1>
+    <p class="doc-lede">
+      Drop a clean, distraction-free phase portrait, slope field, or 3D attractor straight into Canvas LMS, Blackboard, Moodle, Notion, or course notes. No API keys, no trackers, and no sign-up required.
+    </p>
+
+    <section class="embed-builder" aria-label="Embed code generator">
+      <div class="embed-controls">
+        <label class="embed-field">
+          <span>System or mode</span>
+          <select id="embedPreset">
+            <option value="preset=2_vdp">2D — Van der Pol oscillator</option>
+            <option value="preset=2_lotka">2D — Lotka–Volterra predator-prey</option>
+            <option value="preset=2_pend">2D — Damped pendulum</option>
+            <option value="preset=2_duffing">2D — Duffing double-well</option>
+            <option value="preset=2_saddle">2D — Saddle point linear</option>
+            <option value="preset=2_sink">2D — Stable node (sink)</option>
+            <option value="preset=3_lorenz_classic">3D — Lorenz butterfly (Classic: 10, 28, 8/3)</option>
+            <option value="preset=3_lorenz">3D — Lorenz attractor (scaled)</option>
+            <option value="preset=3_rossler_classic">3D — Rössler attractor (Classic: c = 5.7)</option>
+            <option value="preset=3_rossler">3D — Rössler attractor (scaled)</option>
+            <option value="mode=slope&eq=x%2By">Slope field — dy/dx = x + y</option>
+            <option value="mode=slope&eq=0.5*y*(3-y)">Slope field — Logistic 0.5y(3−y)</option>
+            <option value="mode=1d&eq=x*(2-x)">1D phase line — x(2 − x)</option>
+          </select>
+        </label>
+        <label class="embed-field">
+          <span>Height (px)</span>
+          <input type="number" id="embedHeight" min="320" max="900" step="20" value="460" />
+        </label>
+        <label class="embed-field">
+          <span>Width</span>
+          <input type="text" id="embedWidth" value="100%" />
+        </label>
+      </div>
+
+      <div class="embed-snippet-wrap">
+        <div class="embed-snippet-head">
+          <span>Copy-paste HTML snippet</span>
+          <button type="button" class="btn btn-primary" id="embedCopyBtn">Copy HTML</button>
+        </div>
+        <textarea id="embedCode" class="embed-textarea mono" rows="4" readonly aria-label="Generated iframe HTML snippet"></textarea>
+        <div id="embedCopyStatus" class="embed-status" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="embed-preview-wrap">
+        <div class="embed-preview-label">Live preview</div>
+        <iframe id="embedPreview" class="embed-preview-frame" title="PhaseLab embed preview" src="/?embed=1&amp;preset=2_vdp" loading="lazy"></iframe>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Supported query parameters</h2>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Example</th>
+              <th>Effect</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">embed=1</td>
+              <td class="mono">/?embed=1&amp;preset=2_vdp</td>
+              <td>Hides topbar, reference guide, and footer for a compact interactive canvas.</td>
+            </tr>
+            <tr>
+              <td class="mono">preset=...</td>
+              <td class="mono">2_vdp, 2_lotka, 2_pend, 3_lorenz</td>
+              <td>Opens any built-in 2D or 3D preset directly.</td>
+            </tr>
+            <tr>
+              <td class="mono">mode=slope&amp;eq=...</td>
+              <td class="mono">/?embed=1&amp;mode=slope&amp;eq=x+y</td>
+              <td>Opens Slope Field mode with a custom first-order ODE.</td>
+            </tr>
+            <tr>
+              <td class="mono">mode=1d&amp;eq=...</td>
+              <td class="mono">/?embed=1&amp;mode=1d&amp;eq=x*(2-x)</td>
+              <td>Opens 1D Phase Line mode with fixed points and stability arrows.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>How to embed in Canvas, Notion &amp; Blackboard</h2>
+      <ul>
+        <li><strong>Canvas LMS &amp; Blackboard:</strong> Switch the rich-content editor to <strong>HTML View (&lt;/&gt;)</strong>, paste the copied <code>&lt;iframe&gt;</code> snippet, and save. Set height to <code>480</code>–<code>540</code> so students can drag trajectories comfortably without scrolling inside the box.</li>
+        <li><strong>Notion:</strong> Type <code>/embed</code>, paste just the <code>https://phaselab.skrafi.dev/?embed=1&amp;...</code> URL inside the <code>src</code> attribute, and click <strong>Embed link</strong>.</li>
+        <li><strong>Static course websites &amp; Markdown:</strong> Most static generators (Hugo, Astro, Jekyll, MkDocs, Quarto) accept raw HTML <code>&lt;iframe&gt;</code> tags directly inside Markdown pages. Include <code>loading="lazy"</code> to keep long lecture notes fast.</li>
+        <li><strong>Tip for assignments:</strong> Pair an embedded graph with a link to the matching <a href="/examples/">worked example</a> or the printable <a href="/reference/formula-sheet/">formula sheet</a> so students can verify eigenvalues and hand sketches after experimenting.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        Made with <span class="footer-heart" aria-label="love">❤</span> by
+        <a href="https://github.com/sheikharrafi" target="_blank" rel="noopener noreferrer" class="footer-author">SK.Arrafi</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/">Plotter</a>
+        <a href="/slope-field/">Slope Field</a>
+        <a href="/about/">About</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/embed.js"></script>
+</body>
+</html>

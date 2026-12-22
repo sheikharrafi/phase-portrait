@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Jacobian Matrix &amp; Linearization Guide — PhaseLab</title>
+  <meta name="description" content="How to classify equilibria with the Jacobian matrix and Hartman–Grobman theorem, with a worked damped pendulum example and center warning." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://phaselab.skrafi.dev/guides/jacobian-linearization/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="PhaseLab" />
+  <meta property="og:title" content="Jacobian Matrix &amp; Linearization Guide — PhaseLab" />
+  <meta property="og:description" content="Step-by-step Jacobian linearization guide with exact damped pendulum eigenvalues, stability rules, and borderline center counterexamples." />
+  <meta property="og:url" content="https://phaselab.skrafi.dev/guides/jacobian-linearization/" />
+  <meta property="og:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Jacobian Matrix &amp; Linearization Guide — PhaseLab" />
+  <meta name="twitter:description" content="Classify nonlinear ODE equilibria using the Jacobian matrix, trace, determinant, and Hartman–Grobman theorem." />
+  <meta name="twitter:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" />
+  <link rel="stylesheet" href="/docs.css" />
+  <script src="/theme-init.js"></script>
+  <script defer src="/nav-prefetch.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Jacobian Matrix & Linearization for Nonlinear ODE Systems","description":"Complete guide to finding equilibria, computing the Jacobian matrix, applying the Hartman–Grobman theorem, and handling non-hyperbolic centers, illustrated with PhaseLab's damped pendulum preset.","url":"https://phaselab.skrafi.dev/guides/jacobian-linearization/","dateModified":"2026-12-21","author":{"@type":"Person","name":"Sheikh Arrafi","alternateName":"SK.Arrafi","url":"https://skrafi.dev"},"publisher":{"@type":"Organization","name":"PhaseLab","url":"https://phaselab.skrafi.dev/"},"mainEntityOfPage":"https://phaselab.skrafi.dev/guides/jacobian-linearization/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PhaseLab","item":"https://phaselab.skrafi.dev/"},{"@type":"ListItem","position":2,"name":"Jacobian Linearization Guide","item":"https://phaselab.skrafi.dev/guides/jacobian-linearization/"}]}]}</script>
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <a href="/" class="doc-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5.25" fill="var(--bg-canvas)" stroke="var(--border-strong)" stroke-width="1.2" />
+          <path d="M4 12h16M12 4v16" stroke="var(--text-muted)" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M5 18.2C8.8 13.8 10.6 12 12 12s3.2-1.8 7-6.2" stroke="var(--accent-green)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="1.8" fill="var(--plot-red)" />
+        </svg>
+        <span>PhaseLab</span>
+      </a>
+      <nav class="doc-nav" aria-label="Primary navigation">
+        <a href="/examples/van-der-pol/">Van der Pol</a>
+        <a href="/examples/lotka-volterra/">Lotka–Volterra</a>
+        <a href="/examples/lorenz-attractor-3d/">Lorenz 3D</a>
+        <a href="/">Plotter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">PhaseLab</a> <span aria-hidden="true">/</span>
+      <span>Guides</span> <span aria-hidden="true">/</span>
+      <span>Jacobian linearization</span>
+    </nav>
+
+    <div class="doc-eyebrow">Dynamical Systems Guide · Local Stability</div>
+    <h1>Jacobian matrix &amp; linearization for nonlinear ODEs</h1>
+    <p class="doc-lede">
+      Nonlinear differential equations rarely have closed-form solutions, yet their local geometry near any equilibrium point can be classified systematically using the Jacobian matrix, trace, determinant, and eigenvalues.
+    </p>
+
+    <div class="doc-actions">
+      <a href="/?preset=2_pend" class="btn btn-primary">Open damped pendulum in PhaseLab →</a>
+      <a href="/examples/lotka-volterra/" class="btn">See borderline center example</a>
+    </div>
+
+    <div class="eq-box">
+      <div class="eq-label">The 2×2 Jacobian Matrix</div>
+      <div class="eq-math">For x′ = f(x, y), &nbsp; y′ = g(x, y):<br />J(x, y) = [ ∂f/∂x &nbsp; ∂f/∂y ; &nbsp; ∂g/∂x &nbsp; ∂g/∂y ]</div>
+      <div class="eq-meta">Near an equilibrium <span class="math-serif">(x*, y*)</span>, small displacements <span class="math-serif">u = x − x*, v = y − y*</span> satisfy <span class="math-serif">U′ ≈ J(x*, y*) U</span>.</div>
+    </div>
+
+    <figure class="doc-figure">
+      <svg viewBox="0 0 640 270" role="img" aria-label="Phase portrait sketch of the damped pendulum showing saddles at (-pi, 0) and (+pi, 0) flanking a stable inward spiral at (0, 0).">
+        <g stroke="var(--text-muted)" stroke-width="1.2">
+          <line x1="20" y1="135" x2="620" y2="135" />
+          <line x1="320" y1="18" x2="320" y2="252" />
+        </g>
+        <!-- Separatrix-like curves approaching saddle at (+pi, 0) and (-pi, 0) -->
+        <path d="M55 62 C110 85 130 112 155 135 C200 175 260 218 320 202 C380 186 435 162 485 135" fill="none" stroke="var(--plot-blue)" stroke-width="1.8" opacity="0.7" />
+        <path d="M585 208 C530 185 510 158 485 135 C440 95 380 52 320 68 C260 84 205 108 155 135" fill="none" stroke="var(--plot-blue)" stroke-width="1.8" opacity="0.7" />
+        <!-- Stable inward spiral at origin -->
+        <path d="M235 110 C258 76 368 72 390 124 C406 164 352 188 302 178 C264 170 256 130 286 112 C314 96 350 110 348 138 C346 156 320 156 318 140" fill="none" stroke="var(--accent-green)" stroke-width="2.3" />
+        <!-- Equilibria -->
+        <circle cx="155" cy="135" r="5" fill="var(--bg-canvas)" stroke="var(--plot-red)" stroke-width="2.4" />
+        <circle cx="320" cy="135" r="5" fill="var(--accent-green)" />
+        <circle cx="485" cy="135" r="5" fill="var(--bg-canvas)" stroke="var(--plot-red)" stroke-width="2.4" />
+        <!-- Labels -->
+        <text x="604" y="128" font-family="STIX Two Text, Georgia, serif" font-style="italic" font-size="14" fill="var(--text-primary)">θ</text>
+        <text x="328" y="30" font-family="STIX Two Text, Georgia, serif" font-style="italic" font-size="14" fill="var(--text-primary)">ω</text>
+        <text x="115" y="158" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--plot-red)">(−π, 0) saddle</text>
+        <text x="275" y="198" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--accent-green-text)">(0, 0) spiral sink</text>
+        <text x="448" y="158" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--plot-red)">(+π, 0) saddle</text>
+      </svg>
+      <figcaption>Phase plane of PhaseLab’s damped pendulum (<span class="math-serif">θ′ = ω, ω′ = −sin θ − 0.35ω</span>): hanging straight down at <span class="math-serif">(0, 0)</span> is a hyperbolic stable spiral sink, while balanced upright at <span class="math-serif">(±π, 0)</span> are hyperbolic saddle points.</figcaption>
+    </figure>
+
+    <section class="doc-section">
+      <h2>The 4-step linearization workflow</h2>
+      <ol>
+        <li><strong>Find every equilibrium <span class="math-serif">(x*, y*)</span>:</strong> solve <span class="math-serif">f(x, y) = 0</span> and <span class="math-serif">g(x, y) = 0</span> simultaneously (the intersections of the <span class="math-serif">x</span>- and <span class="math-serif">y</span>-nullclines).</li>
+        <li><strong>Compute the symbolic Jacobian <span class="math-serif">J(x, y)</span>:</strong> take all four partial derivatives once.</li>
+        <li><strong>Substitute each equilibrium separately:</strong> calculate <span class="math-serif">τ = Tr(J)</span>, <span class="math-serif">δ = det(J)</span>, and eigenvalues <span class="math-serif">λ = (τ ± √(τ² − 4δ)) / 2</span> at <em>each</em> fixed point.</li>
+        <li><strong>Check hyperbolicity before concluding:</strong> by the <strong>Hartman–Grobman theorem</strong>, the nonlinear phase portrait matches the linear portrait topologically near <span class="math-serif">(x*, y*)</span> if and only if <em>no eigenvalue has zero real part</em> (<span class="math-serif">Re(λ) ≠ 0</span>).</li>
+      </ol>
+    </section>
+
+    <section class="doc-section">
+      <h2>Worked example: PhaseLab’s damped pendulum (ID: 2_pend)</h2>
+      <p>Consider the damped nonlinear pendulum preset <span class="math-serif">x′ = y, &nbsp; y′ = −sin(x) − 0.35y</span>:</p>
+      <div class="matrix-inline">Equilibria:  y = 0  and  sin(x) = 0  ⇒  (x*, y*) = (nπ, 0),  n ∈ ℤ
+
+Jacobian:    J(x, y) = [    0         1    ]
+                       [ −cos(x)   −0.35   ]</div>
+
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Equilibrium</th>
+              <th>cos(x*)</th>
+              <th>J(x*, y*)</th>
+              <th>Tr / det</th>
+              <th>Eigenvalues λ</th>
+              <th>Classification</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">(0, 0), (±2π, 0)…</td>
+              <td class="mono">+1</td>
+              <td class="mono">[0, 1; −1, −0.35]</td>
+              <td class="mono">Tr = −0.35, det = 1</td>
+              <td class="mono">−0.175 ± 0.9846i</td>
+              <td><strong>Stable spiral sink</strong> (hyperbolic; asymptotically stable)</td>
+            </tr>
+            <tr>
+              <td class="mono">(±π, 0), (±3π, 0)…</td>
+              <td class="mono">−1</td>
+              <td class="mono">[0, 1; +1, −0.35]</td>
+              <td class="mono">Tr = −0.35, det = −1</td>
+              <td class="mono">0.8402, −1.1902</td>
+              <td><strong>Saddle point</strong> (hyperbolic; unstable)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Notice how a single symbolic Jacobian classifies infinitely many equilibria cleanly by substituting <span class="math-serif">cos(nπ) = (−1)<sup>n</sup></span>.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2>When linearization fails (borderline cases)</h2>
+      <div class="doc-callout">
+        <strong>Never trust a linear “center” without an extra proof</strong>
+        If <span class="math-serif">Tr(J) = 0</span> and <span class="math-serif">det(J) &gt; 0</span> (eigenvalues <span class="math-serif">±iβ</span>), the equilibrium is <strong>non-hyperbolic</strong>. Linearization predicts closed orbits, yet arbitrarily small nonlinear terms can destroy them.
+      </div>
+      <p>Compare these two systems whose Jacobian at <span class="math-serif">(0, 0)</span> is identical (<span class="math-serif">[0, 1; −1, 0]</span>, <span class="math-serif">λ = ±i</span>):</p>
+      <ul>
+        <li><strong>True center:</strong> <span class="math-serif">x′ = y, &nbsp; y′ = −x</span> preserves energy <span class="math-serif">E = x² + y²</span>, so orbits really are circles. (Similarly, Lotka–Volterra preserves <span class="math-serif">H(x, y)</span>.)</li>
+        <li><strong>Nonlinear spiral sink:</strong> <span class="math-serif">x′ = y − 0.2x(x² + y²), &nbsp; y′ = −x − 0.2y(x² + y²)</span> satisfies <span class="math-serif">r′ = −0.2r³ &lt; 0</span> in polar coordinates, so trajectories actually spiral inward despite <span class="math-serif">λ = ±i</span>!</li>
+      </ul>
+      <p>The second borderline case is <span class="math-serif">det(J) = 0</span> (at least one zero eigenvalue), where equilibria may form entire curves or undergo saddle-node/pitchfork bifurcations—higher-order terms or center-manifold reduction are required.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Common exam mistakes</h2>
+      <ul>
+        <li><strong>Evaluating J once and forgetting to plug in <span class="math-serif">(x*, y*)</span>:</strong> Eigenvalues are always computed from a <em>numerical</em> matrix at a single equilibrium, never from variable entries containing <span class="math-serif">x</span> and <span class="math-serif">y</span>.</li>
+        <li><strong>Mixing up trace and determinant signs:</strong> <span class="math-serif">det(J) &lt; 0</span> is <em>always</em> a saddle regardless of <span class="math-serif">Tr(J)</span>. For spirals vs. nodes, compare <span class="math-serif">det(J)</span> against <span class="math-serif">Tr(J)²/4</span>.</li>
+        <li><strong>Assuming local stability means global stability:</strong> The damped pendulum’s hanging equilibrium <span class="math-serif">(0, 0)</span> is locally stable, yet pushing it hard enough sends it over the top into the adjacent basin around <span class="math-serif">(2π, 0)</span>.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>What makes an equilibrium hyperbolic?</summary>
+          <p>An equilibrium is hyperbolic if every eigenvalue of the Jacobian matrix J(x*, y*) has a nonzero real part (Re(λ) ≠ 0). In 2D, nodes, saddles, and spirals with α ≠ 0 are hyperbolic; centers and zero-eigenvalue equilibria are non-hyperbolic.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does Hartman–Grobman preserve exact curves or just qualitative shape?</summary>
+          <p>It guarantees a local homeomorphism (continuous deformation) mapping nonlinear trajectories to linear ones near (x*, y*). It preserves stability type and direction, though exact curvature and speeds differ slightly away from the fixed point.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can linearization handle 3D systems like Lorenz?</summary>
+          <p>Yes. Build the 3×3 Jacobian of partial derivatives of (dx/dt, dy/dt, dz/dt) with respect to (x, y, z), evaluate at each equilibrium, and check the real parts of all three eigenvalues (see our worked Lorenz 3D example).</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Worked examples using this method</h2>
+      <div class="related-grid">
+        <a href="/examples/van-der-pol/" class="related-card">
+          <span>Hyperbolic 2D</span>
+          <strong>Van der Pol oscillator</strong>
+          <p>Unstable spiral origin (λ = 0.6 ± 0.8i) inside a limit cycle.</p>
+        </a>
+        <a href="/examples/lotka-volterra/" class="related-card">
+          <span>Non-hyperbolic 2D</span>
+          <strong>Lotka–Volterra predator-prey</strong>
+          <p>Linear center proven closed with conserved Hamiltonian H(x, y).</p>
+        </a>
+        <a href="/examples/lorenz-attractor-3d/" class="related-card">
+          <span>3D Jacobian</span>
+          <strong>Lorenz system (scaled)</strong>
+          <p>3×3 Jacobian eigenvalues and Routh–Hurwitz check.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        Made with <span class="footer-heart" aria-label="love">❤</span> by
+        <a href="https://github.com/sheikharrafi" target="_blank" rel="noopener noreferrer" class="footer-author">SK.Arrafi</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/">Plotter</a>
+        <a href="/examples/van-der-pol/">Van der Pol</a>
+        <a href="/examples/lotka-volterra/">Lotka–Volterra</a>
+        <a href="/examples/lorenz-attractor-3d/">Lorenz 3D</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

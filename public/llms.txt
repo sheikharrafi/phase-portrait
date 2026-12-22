@@ -16,6 +16,34 @@
 - Nonlinear equilibrium analysis, Jacobian matrix linearization, Hartman–Grobman theorem, and limit cycles.
 - 4th-order Runge-Kutta (RK4) stage equations and 3D attractor classification (Shilnikov, Lorenz, Rössler).
 
+## Worked Examples & Guides
+- [Van der Pol Oscillator Phase Portrait](https://phaselab.skrafi.dev/examples/van-der-pol/): Worked Van der Pol oscillator phase portrait (μ = 1.2): equilibrium (0,0), Jacobian matrix, exact eigenvalues 0.6 ± 0.8i, nullclines, and limit cycle.
+- [Lotka–Volterra Phase Portrait & Nullclines](https://phaselab.skrafi.dev/examples/lotka-volterra/): Worked Lotka–Volterra predator-prey analysis: equilibria (0,0) and (5/3, 7/4), Jacobian eigenvalues ±1.1832i, nullclines, and conserved integral.
+- [3D Lorenz System Equilibria & Stability](https://phaselab.skrafi.dev/examples/lorenz-attractor-3d/): Worked 3D Lorenz phase space analysis (scaled σ=2.5, ρ=7, β=0.8): exact eigenvalues at (0,0,0) and C±, Routh–Hurwitz check, and chaos threshold.
+- [Jacobian Matrix & Linearization Guide](https://phaselab.skrafi.dev/guides/jacobian-linearization/): How to classify equilibria with the Jacobian matrix and Hartman–Grobman theorem, with a worked damped pendulum example and center warning.
+- [Slope Field Plotter & Euler's Method Guide](https://phaselab.skrafi.dev/slope-field/): Interactive slope field plotter for dy/dx = f(x,y) with RK4 curves and AP Calculus Euler's method table. Worked x + y and logistic examples included.
+- [Damped Pendulum Phase Portrait & Stability](https://phaselab.skrafi.dev/examples/damped-pendulum/): Worked damped pendulum phase portrait (x′=y, y′=-sin(x)-0.35y): spiral sinks at (0,0), saddles at (±π,0), eigenvalues, and separatrix behavior.
+- [Duffing Oscillator Phase Portrait & Wells](https://phaselab.skrafi.dev/examples/duffing-oscillator/): Worked damped Duffing double-well oscillator analysis: saddle at (0,0), spiral sinks at (±1.4907,0), Jacobian eigenvalues, and basins of attraction.
+- [Saddle Point Phase Portrait & Eigenvalues](https://phaselab.skrafi.dev/examples/saddle-point/): Worked 2D saddle point analysis for A=[1,2;2,1]: eigenvalues 3 and -1, stable/unstable eigenvectors, Wronskian, and general solution X(t).
+- [3D Rössler Attractor Equilibria & Analysis](https://phaselab.skrafi.dev/examples/rossler-attractor/): Worked 3D Rössler phase space analysis (a=0.2, b=0.2, c=2.2): exact equilibria, 3×3 Jacobian eigenvalues, index-1/2 spiral saddles, and folding.
+- [2×2 Equilibrium Classification & Trace-Det Map](https://phaselab.skrafi.dev/guides/equilibrium-classification/): Complete 2×2 linear ODE equilibrium classification table using trace, determinant, and discriminant: sinks, sources, saddles, spirals, and centers.
+- [Nullclines Guide & Flow Direction Rules](https://phaselab.skrafi.dev/guides/nullclines/): Learn how to sketch x-nullclines and y-nullclines, locate equilibria, and determine flow arrows in 2D nonlinear ODEs with a Lotka–Volterra example.
+- [Embed Interactive Phase Portraits (HTML)](https://phaselab.skrafi.dev/embed/): Generate responsive iframe embed code for PhaseLab 1D, slope field, 2D, and 3D phase portraits for Canvas LMS, Notion, blogs, and course websites.
+- [About PhaseLab — Author, Methods & Citation](https://phaselab.skrafi.dev/about/): Learn who built PhaseLab (Sheikh Arrafi, SK.Arrafi), how RK4, Newton–Raphson, and Jacobian classification work, numerical limits, and how to cite it.
+- [Phase Portrait Worked Examples Hub](https://phaselab.skrafi.dev/examples/): 12 worked phase portrait examples with equilibria, Jacobians, eigenvalues, nullclines, and live PhaseLab links: nonlinear, linear, and 3D chaos.
+- [ODE & Phase Portrait Guides Hub](https://phaselab.skrafi.dev/guides/): Reference guides for differential equations and phase plane analysis: Jacobian linearization, nullclines, 2×2 stability, slope fields, and formula sheet.
+- [ODE & Phase Portrait Formula Sheet (Print)](https://phaselab.skrafi.dev/reference/formula-sheet/): Printable one-page ODE and phase portrait cheat sheet: 2×2 stability table, Poincaré diagram, Jacobian, nullclines, 1D potential well, Euler, and RK4.
+- [Hopf Bifurcation & Limit Cycle Example](https://phaselab.skrafi.dev/examples/hopf-bifurcation/): Worked supercritical Hopf bifurcation phase portrait: polar form r′ = r(0.8 − 0.25r²), eigenvalues 0.8 ± i, and exact attracting limit cycle r* = √3.2.
+- [Competing Species Phase Portrait Example](https://phaselab.skrafi.dev/examples/competing-species/): Worked Lotka–Volterra competing species model: four equilibria (0,0), (3,0), (0,2), and saddle (1,1), nullclines, eigenvalues, and exclusion separatrix.
+- [SIR Epidemic Model Phase Portrait & R₀](https://phaselab.skrafi.dev/examples/sir-model/): Worked SIR epidemic model phase plane: basic reproduction number R₀ = βS₀/γ, herd immunity threshold S* = γ/β, and non-hyperbolic equilibria line.
+- [How to Sketch a Phase Portrait (6 Steps)](https://phaselab.skrafi.dev/guides/how-to-sketch-phase-portrait/): Sketch a 2D phase portrait by hand in 6 exam steps: equilibria, nullclines, sign regions, Jacobian linearization, separatrices, and flow curves.
+- [Equilibrium Point Calculator & Jacobian](https://phaselab.skrafi.dev/equilibrium-point-calculator/): Find 2D equilibrium points, compute the Jacobian matrix, check eigenvalues, and test Hartman-Grobman stability with worked examples and PhaseLab links.
+- [2D & 3D Vector Field Plotter Guide](https://phaselab.skrafi.dev/vector-field-plotter/): Plot 2D and 3D direction vector fields, normalize arrow lengths, trace integral curves, and inspect stagnation points with worked ODE examples.
+- [Trace-Determinant (Poincaré) Diagram](https://phaselab.skrafi.dev/trace-determinant-diagram/): Interactive guide to the Poincaré trace-determinant plane: classify nodes, saddles, spirals, centers, and bifurcation lines with Δ = Tr² − 4Det.
+- [Center & Closed Orbits Phase Portrait](https://phaselab.skrafi.dev/examples/center-orbit/): Worked harmonic center phase portrait A = [0,-2;2,0]: purely imaginary eigenvalues ±2i, circular orbits, conserved energy, and non-hyperbolic warning.
+- [Stable Spiral (Focus) Phase Portrait](https://phaselab.skrafi.dev/examples/stable-spiral/): Worked stable spiral sink A = [-0.4,-2;2,-0.4]: complex eigenvalues -0.4 ± 2i, spiral period, decay envelope, and exact general solution X(t).
+- [PhaseLab Features, Guide & Tool Comparison](https://phaselab.skrafi.dev/features/): All PhaseLab features: 1D phase lines, slope fields, 2D/3D portraits, live sliders, PDF/SVG/Python/TikZ exports, shortcuts, and tool comparison.
+
 ## Direct Example Links
 - [Stable Node (Sink) Phase Portrait](https://phaselab.skrafi.dev/?preset=2_sink): Interactive 2D phase portrait of a stable node (sink) with negative real eigenvalues, eigenvector lines, and Poincaré trace-determinant classification.
 - [Saddle Point Phase Portrait Plotter](https://phaselab.skrafi.dev/?preset=2_saddle): Explore a 2D saddle point phase portrait with opposite-sign eigenvalues, stable and unstable manifolds, vector field arrows, and RK4 trajectories.
@@ -27,6 +55,8 @@
 - [Duffing Oscillator Phase Portrait](https://phaselab.skrafi.dev/?preset=2_duffing): Explore double-well potential trajectories of the damped Duffing oscillator using real-time RK4 phase plane integration.
 - [3D Lorenz Attractor Phase Space](https://phaselab.skrafi.dev/?preset=3_lorenz): Orbit the chaotic 3D Lorenz attractor in interactive phase space with smooth inertial rotation, preset views, and high-DPI PNG export.
 - [3D Rössler Attractor Phase Space](https://phaselab.skrafi.dev/?preset=3_rossler): Inspect the 3D Rössler spiral attractor with real-time RK4 trajectories, vector lattice overlay, and camera plane presets.
+- [Classic Lorenz Butterfly Attractor (10,28,8/3)](https://phaselab.skrafi.dev/?preset=3_lorenz_classic): Explore the classic chaotic 3D Lorenz butterfly attractor (σ=10, ρ=28, β=8/3) with interactive orbit, RK4 integration, and live ρ slider.
+- [Classic Rössler Chaotic Attractor (c=5.7)](https://phaselab.skrafi.dev/?preset=3_rossler_classic): Inspect the classic chaotic 3D Rössler attractor (a=0.2, b=0.2, c=5.7) with spiral folding bands and interactive camera rotation.
 - [3D Spiral Saddle (Shilnikov) Phase Space](https://phaselab.skrafi.dev/?preset=3_shilnikov): Visualize a 3D linear spiral saddle with complex conjugate contracting plane and unstable axial eigenvector.
 
 ## Author & Links

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Competing Species Phase Portrait Example — PhaseLab</title>
+  <meta name="description" content="Worked Lotka–Volterra competing species model: four equilibria (0,0), (3,0), (0,2), and saddle (1,1), nullclines, eigenvalues, and exclusion separatrix." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://phaselab.skrafi.dev/examples/competing-species/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="PhaseLab" />
+  <meta property="og:title" content="Competing Species Phase Portrait Example — PhaseLab" />
+  <meta property="og:description" content="Complete competitive exclusion analysis for x′ = x(3 − x − 2y), y′ = y(2 − x − y) with Jacobian matrices, eigenvalues, nullclines, and separatrix." />
+  <meta property="og:url" content="https://phaselab.skrafi.dev/examples/competing-species/" />
+  <meta property="og:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Competing Species Phase Portrait Example — PhaseLab" />
+  <meta name="twitter:description" content="Exact equilibria (0,0), (3,0), (0,2), and saddle (1,1) for competitive exclusion with nullclines and live PhaseLab link." />
+  <meta name="twitter:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" />
+  <link rel="stylesheet" href="/docs.css" />
+  <script src="/theme-init.js"></script>
+  <script defer src="/nav-prefetch.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Competing Species Model — Competitive Exclusion Phase Portrait","description":"Worked analysis of the classic Lotka–Volterra competing species system x′ = x(3 − x − 2y), y′ = y(2 − x − y) with four equilibria, Jacobians, nullclines, and separatrix.","url":"https://phaselab.skrafi.dev/examples/competing-species/","dateModified":"2026-12-22","author":{"@type":"Person","name":"Sheikh Arrafi","alternateName":"SK.Arrafi","url":"https://skrafi.dev"},"publisher":{"@type":"Organization","name":"PhaseLab","url":"https://phaselab.skrafi.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PhaseLab","item":"https://phaselab.skrafi.dev/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://phaselab.skrafi.dev/examples/"},{"@type":"ListItem","position":3,"name":"Competing Species","item":"https://phaselab.skrafi.dev/examples/competing-species/"}]}]}</script>
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <a href="/" class="doc-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5.25" fill="var(--bg-canvas)" stroke="var(--border-strong)" stroke-width="1.2" />
+          <path d="M4 12h16M12 4v16" stroke="var(--text-muted)" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M5 18.2C8.8 13.8 10.6 12 12 12s3.2-1.8 7-6.2" stroke="var(--accent-green)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="1.8" fill="var(--plot-red)" />
+        </svg>
+        <span>PhaseLab</span>
+      </a>
+      <nav class="doc-nav" aria-label="Primary navigation">
+        <a href="/examples/">Examples</a>
+        <a href="/guides/">Guides</a>
+        <a href="/reference/formula-sheet/">Formula Sheet</a>
+        <a href="/">Plotter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">PhaseLab</a> <span aria-hidden="true">/</span>
+      <a href="/examples/">Examples</a> <span aria-hidden="true">/</span>
+      <span>Competing species</span>
+    </nav>
+
+    <div class="doc-eyebrow">2D Population Model · Competitive Exclusion</div>
+    <h1>Competing species phase portrait</h1>
+    <p class="doc-lede">
+      Two species competing for the same limited food supply create a classic bistable phase plane. Depending on which side of the saddle’s stable manifold the initial populations start on, one species thrives and drives the other to extinction.
+    </p>
+
+    <div class="doc-actions">
+      <a href="/?mode=eq&amp;dx=x*(3-x-2*y)&amp;dy=y*(2-x-y)&amp;xmin=-0.3&amp;xmax=4&amp;ymin=-0.3&amp;ymax=3&amp;nullclines=1&amp;sep=1" class="btn btn-primary">Open in PhaseLab →</a>
+      <a href="/examples/lotka-volterra/" class="btn">Predator–Prey model</a>
+    </div>
+
+    <div class="eq-box">
+      <div class="eq-label">Classic Lotka–Volterra Competition System (x ≥ 0, y ≥ 0)</div>
+      <div class="eq-math">dx/dt = x(3 − x − 2y)<br />dy/dt = y(2 − x − y)</div>
+      <div class="eq-meta">Tip: click <strong>Open in PhaseLab</strong> to view both nullclines and the saddle separatrices turned on automatically.</div>
+    </div>
+
+    <figure class="doc-figure">
+      <svg viewBox="0 0 640 290" role="img" aria-label="Competing species phase plane showing nullclines crossing at (1,1), stable nodes at (3,0) and (0,2), unstable node at (0,0), and the separatrix dividing their basins of attraction.">
+        <rect x="0" y="0" width="640" height="290" fill="var(--bg-canvas)" />
+        <!-- Origin at (80, 240), scale: x=1 -> 140px, y=1 -> 95px -->
+        <g stroke="var(--border-hairline)" stroke-width="1">
+          <line x1="220" y1="15" x2="220" y2="240" /><line x1="360" y1="15" x2="360" y2="240" />
+          <line x1="500" y1="15" x2="500" y2="240" /><line x1="80" y1="145" x2="600" y2="145" />
+          <line x1="80" y1="50" x2="600" y2="50" />
+        </g>
+        <!-- Axes -->
+        <line x1="55" y1="240" x2="608" y2="240" stroke="var(--text-primary)" stroke-width="1.8" />
+        <line x1="80" y1="262" x2="80" y2="18" stroke="var(--text-primary)" stroke-width="1.8" />
+        <!-- x-nullcline: x + 2y = 3 -> (0, 1.5)=(80,97.5) to (3,0)=(500,240) -->
+        <line x1="80" y1="97.5" x2="500" y2="240" stroke="#15803d" stroke-width="2" stroke-dasharray="6 5" />
+        <!-- y-nullcline: x + y = 2 -> (0, 2)=(80,50) to (2,0)=(360,240) -->
+        <line x1="80" y1="50" x2="360" y2="240" stroke="#d97706" stroke-width="2" stroke-dasharray="6 5" />
+        <!-- Stable separatrix entering (1,1)=(220,145) -->
+        <path d="M80 240 C130 205 170 176 220 145 C265 117 325 76 392 22" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-dasharray="5 4" />
+        <!-- Unstable manifold exiting (1,1) toward (0,2) and (3,0) -->
+        <path d="M220 145 C175 110 125 75 80 50" fill="none" stroke="#1d4ed8" stroke-width="2.4" />
+        <path d="M220 145 C295 190 400 222 500 240" fill="none" stroke="#1d4ed8" stroke-width="2.4" />
+        <!-- Sample trajectories -->
+        <path d="M160 225 C280 218 400 228 492 238" fill="none" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.6" />
+        <path d="M120 130 C110 92 94 68 83 54" fill="none" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.6" />
+        <!-- Equilibria -->
+        <circle cx="80" cy="240" r="5" fill="var(--bg-canvas)" stroke="#dc2626" stroke-width="2.5" />
+        <circle cx="500" cy="240" r="5.5" fill="#15803d" stroke="var(--bg-canvas)" stroke-width="1.5" />
+        <circle cx="80" cy="50" r="5.5" fill="#15803d" stroke="var(--bg-canvas)" stroke-width="1.5" />
+        <circle cx="220" cy="145" r="5" fill="#d97706" stroke="var(--bg-canvas)" stroke-width="1.5" />
+        <!-- Labels -->
+        <text x="606" y="256" text-anchor="end" font-family="STIX Two Text, Georgia, serif" font-style="italic" font-size="14" font-weight="600" fill="var(--text-primary)">x (species 1)</text>
+        <text x="89" y="24" font-family="STIX Two Text, Georgia, serif" font-style="italic" font-size="14" font-weight="600" fill="var(--text-primary)">y (species 2)</text>
+        <text x="500" y="260" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#15803d">(3,0) sink</text>
+        <text x="90" y="47" font-family="IBM Plex Mono, monospace" font-size="11" fill="#15803d">(0,2) sink</text>
+        <rect x="230" y="132" width="88" height="19" rx="3" fill="var(--bg-canvas)" opacity="0.94" />
+        <text x="234" y="145" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#b45309">(1,1) saddle</text>
+        <text x="355" y="44" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#7c3aed">Separatrix</text>
+      </svg>
+      <figcaption>Dashed green is the nontrivial <span class="math-serif">x</span>-nullcline (<span class="math-serif">x + 2y = 3</span>), dashed amber is the <span class="math-serif">y</span>-nullcline (<span class="math-serif">x + y = 2</span>), and the dashed violet curve is the stable separatrix dividing the basin of <span class="math-serif">(0, 2)</span> from <span class="math-serif">(3, 0)</span>.</figcaption>
+    </figure>
+
+    <section class="doc-section">
+      <h2>Step 1: Find all four equilibria</h2>
+      <p>Setting <span class="math-serif">x′ = 0</span> gives <span class="math-serif">x = 0</span> or <span class="math-serif">x + 2y = 3</span>. Setting <span class="math-serif">y′ = 0</span> gives <span class="math-serif">y = 0</span> or <span class="math-serif">x + y = 2</span>. Pairing them produces four fixed points:</p>
+      <ol>
+        <li><span class="mono">(0, 0)</span> — extinction of both species.</li>
+        <li><span class="mono">(3, 0)</span> — species <span class="math-serif">x</span> reaches its carrying capacity; <span class="math-serif">y</span> goes extinct.</li>
+        <li><span class="mono">(0, 2)</span> — species <span class="math-serif">y</span> reaches its carrying capacity; <span class="math-serif">x</span> goes extinct.</li>
+        <li><span class="mono">(1, 1)</span> — intersection of <span class="math-serif">x + 2y = 3</span> and <span class="math-serif">x + y = 2</span> (coexistence equilibrium).</li>
+      </ol>
+    </section>
+
+    <section class="doc-section">
+      <h2>Step 2: Jacobian matrix &amp; eigenvalue table</h2>
+      <div class="matrix-inline">J(x, y) = [  3 − 2x − 2y      −2x    ]
+          [      −y       2 − x − 2y ]</div>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Equilibrium</th>
+              <th>Jacobian J</th>
+              <th>Tr(J), det(J)</th>
+              <th>Eigenvalues λ</th>
+              <th>Classification</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">(0, 0)</td>
+              <td class="mono">[3, 0; 0, 2]</td>
+              <td class="mono">5, 6</td>
+              <td class="mono">3, 2</td>
+              <td><strong>Unstable node</strong> (source)</td>
+            </tr>
+            <tr>
+              <td class="mono">(3, 0)</td>
+              <td class="mono">[−3, −6; 0, −1]</td>
+              <td class="mono">−4, 3</td>
+              <td class="mono">−3, −1</td>
+              <td><strong>Stable node</strong> (<span class="math-serif">x</span> wins)</td>
+            </tr>
+            <tr>
+              <td class="mono">(0, 2)</td>
+              <td class="mono">[−1, 0; −2, −2]</td>
+              <td class="mono">−3, 2</td>
+              <td class="mono">−1, −2</td>
+              <td><strong>Stable node</strong> (<span class="math-serif">y</span> wins)</td>
+            </tr>
+            <tr>
+              <td class="mono">(1, 1)</td>
+              <td class="mono">[−1, −2; −1, −1]</td>
+              <td class="mono">−2, −1</td>
+              <td class="mono">−1 ± √2 ≈ 0.414, −2.414</td>
+              <td><strong>Saddle point</strong> (unstable)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Notice that every single fixed point is hyperbolic (<span class="math-serif">Re(λ) ≠ 0</span>), so Hartman–Grobman guarantees the linearization faithfully matches the nonlinear flow near all four equilibria.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Can both species stably coexist in this system?</summary>
+          <p>No. Because the coexistence point (1, 1) is a saddle (det(J) = −1 &lt; 0), only initial conditions lying exactly on the one-dimensional stable separatrix approach (1, 1). Any slight perturbation sends the system to either (3, 0) or (0, 2).</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I trace the separatrix automatically in PhaseLab?</summary>
+          <p>Click <strong>Open in PhaseLab →</strong> above, or manually toggle <strong>Separatrices</strong> inside the left control drawer. PhaseLab steps ±ε along both eigenvectors of the saddle at (1, 1).</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        Made with <span class="footer-heart" aria-label="love">❤</span> by
+        <a href="https://github.com/sheikharrafi" target="_blank" rel="noopener noreferrer" class="footer-author">SK.Arrafi</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/">Plotter</a>
+        <a href="/examples/">Examples</a>
+        <a href="/guides/">Guides</a>
+        <a href="/reference/formula-sheet/">Formula Sheet</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

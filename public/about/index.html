@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>About PhaseLab — Author, Methods &amp; Citation</title>
+  <meta name="description" content="Learn who built PhaseLab (Sheikh Arrafi, SK.Arrafi), how RK4, Newton–Raphson, and Jacobian classification work, numerical limits, and how to cite it." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://phaselab.skrafi.dev/about/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PhaseLab" />
+  <meta property="og:title" content="About PhaseLab — Author, Methods &amp; Citation" />
+  <meta property="og:description" content="Learn who built PhaseLab (Sheikh Arrafi, SK.Arrafi), how RK4, Newton–Raphson, and Jacobian classification work, numerical limits, and how to cite it." />
+  <meta property="og:url" content="https://phaselab.skrafi.dev/about/" />
+  <meta property="og:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="About PhaseLab — Author, Methods &amp; Citation" />
+  <meta name="twitter:description" content="Author background, numerical algorithms, verified accuracy checks, honest limitations, privacy commitment, and citation format." />
+  <meta name="twitter:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" />
+  <link rel="stylesheet" href="/docs.css" />
+  <script src="/theme-init.js"></script>
+  <script defer src="/nav-prefetch.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"AboutPage","name":"About PhaseLab","url":"https://phaselab.skrafi.dev/about/","description":"Author, numerical methodology, accuracy verification, and citation details for PhaseLab.","mainEntity":{"@type":"Person","name":"Sheikh Arrafi","alternateName":"SK.Arrafi","url":"https://skrafi.dev","affiliation":{"@type":"CollegeOrUniversity","name":"University of Dhaka"},"sameAs":["https://skrafi.dev","https://github.com/sheikharrafi"]}}]}</script>
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <a href="/" class="doc-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5.25" fill="var(--bg-canvas)" stroke="var(--border-strong)" stroke-width="1.2" />
+          <path d="M4 12h16M12 4v16" stroke="var(--text-muted)" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M5 18.2C8.8 13.8 10.6 12 12 12s3.2-1.8 7-6.2" stroke="var(--accent-green)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="1.8" fill="var(--plot-red)" />
+        </svg>
+        <span>PhaseLab</span>
+      </a>
+      <nav class="doc-nav" aria-label="Primary navigation">
+        <a href="/features/">Features</a>
+        <a href="/examples/">Examples</a>
+        <a href="/guides/">Guides</a>
+        <a href="/slope-field/">Slope Field</a>
+        <a href="/embed/">Embed</a>
+        <a href="/about/" aria-current="page">About</a>
+        <a href="/">Plotter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">PhaseLab</a> <span aria-hidden="true">/</span>
+      <span>About &amp; methodology</span>
+    </nav>
+
+    <div class="doc-eyebrow">Author · Numerical Methods · Citation</div>
+    <h1>About PhaseLab</h1>
+    <p class="doc-lede">
+      PhaseLab is a free, browser-based workbench for visualizing 1D phase lines, first-order slope fields, 2D phase portraits, and 3D dynamical systems — designed for differential equations students, instructors, and researchers.
+    </p>
+
+    <section class="doc-section">
+      <h2>Creator</h2>
+      <p>
+        PhaseLab is created and maintained by <strong>Sheikh Arrafi (SK.Arrafi)</strong>, an undergraduate student at the <strong>University of Dhaka</strong>. Explore more projects at <a href="https://skrafi.dev" target="_blank" rel="noopener noreferrer">skrafi.dev</a> or on <a href="https://github.com/sheikharrafi" target="_blank" rel="noopener noreferrer">GitHub</a>.
+      </p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Numerical methods &amp; verified accuracy</h2>
+      <ul>
+        <li><strong>Expression parser:</strong> A custom recursive-descent math parser evaluates user equations safely without <span class="mono">eval()</span> or <span class="mono">new Function()</span>.</li>
+        <li><strong>Trajectory integration:</strong> Classical 4th-order Runge–Kutta (RK4) integrates forward and backward in time with step capping to preserve phase curves without freezing the browser tab.</li>
+        <li><strong>Equilibrium finder (2D):</strong> Multi-start damped Newton–Raphson on a <span class="mono">7×7</span> grid plus the origin, with Levenberg–Marquardt regularization and backtracking line search, followed by central-difference Jacobian linearization.</li>
+        <li><strong>Fixed-point finder (1D):</strong> Sign-change bisection plus golden-section tangent root detection so semi-stable equilibria like <span class="math-serif">x′ = x²</span> are detected rather than silently skipped.</li>
+        <li><strong>Nullclines:</strong> Marching-squares zero-contour extraction over the visible viewport.</li>
+      </ul>
+
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Benchmark check</th>
+              <th>Exact value</th>
+              <th>PhaseLab engine</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Decay <span class="mono">x′ = −x</span> at <span class="mono">t = 1</span> (RK4, h=0.05)</td>
+              <td class="mono">e⁻¹ ≈ 0.3678794</td>
+              <td class="mono">Error &lt; 10⁻⁶</td>
+              <td>Verified in unit tests</td>
+            </tr>
+            <tr>
+              <td>Van der Pol <span class="mono">(0, 0)</span> eigenvalues</td>
+              <td class="mono">0.6 ± 0.8i</td>
+              <td class="mono">0.6 ± 0.8i</td>
+              <td>Verified in unit tests</td>
+            </tr>
+            <tr>
+              <td>Lotka–Volterra <span class="mono">(5/3, 7/4)</span></td>
+              <td class="mono">±1.1832i (center)</td>
+              <td class="mono">Flags non-hyperbolic warning</td>
+              <td>Verified in unit tests</td>
+            </tr>
+            <tr>
+              <td>1D <span class="mono">x′ = x²</span> at <span class="mono">x = 0</span></td>
+              <td class="mono">Semi-stable</td>
+              <td class="mono">Semi-stable (→ • →)</td>
+              <td>Verified in unit tests</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Honest limitations</h2>
+      <div class="doc-callout">
+        <strong>Know when to double-check numerically</strong>
+        <ul style="margin-top: 6px; margin-bottom: 0;">
+          <li><strong>Non-hyperbolic equilibria:</strong> When <span class="math-serif">Re(λ) ≈ 0</span>, <span class="math-serif">det(J) ≈ 0</span>, or <span class="math-serif">Δ ≈ 0</span>, linearization alone cannot distinguish a nonlinear center from a weak spiral. PhaseLab highlights these cases with an amber caution banner.</li>
+          <li><strong>Stiff ODEs &amp; long chaos runs:</strong> Fixed-step RK4 can lose accuracy on extremely stiff equations (such as Van der Pol with large <span class="math-serif">μ &gt; 10</span>) or diverge over long times on chaotic attractors due to sensitive dependence on initial conditions.</li>
+          <li><strong>Viewport-scoped root search:</strong> The Newton solver searches inside the current visible window; zoom out or pan to locate distant equilibria.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Privacy &amp; zero uploads</h2>
+      <p>
+        Every equation parse, RK4 integration, SVG/CSV/Python/TikZ export, and saved history item runs 100% locally inside your browser. Your equations are never uploaded to a server. Saved systems stay in your browser’s <span class="mono">localStorage</span>.
+      </p>
+    </section>
+
+    <section class="doc-section">
+      <h2>How to cite PhaseLab</h2>
+      <h3>APA</h3>
+      <div class="matrix-inline">Arrafi, S. (2026). PhaseLab: Interactive 1D, slope field, 2D &amp; 3D phase portrait plotter [Web application]. https://phaselab.skrafi.dev/</div>
+      <h3>BibTeX</h3>
+      <div class="matrix-inline">@software{phaselab_2026,
+  author  = {Arrafi, Sheikh},
+  title   = {PhaseLab: Interactive 1D, Slope Field, 2D \&amp; 3D Phase Portrait Plotter},
+  year    = {2026},
+  url     = {https://phaselab.skrafi.dev/}
+}</div>
+    </section>
+  </main>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        Made with <span class="footer-heart" aria-label="love">❤</span> by
+        <a href="https://github.com/sheikharrafi" target="_blank" rel="noopener noreferrer" class="footer-author">SK.Arrafi</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/">Plotter</a>
+        <a href="/slope-field/">Slope Field</a>
+        <a href="/guides/equilibrium-classification/">Classification</a>
+        <a href="/embed/">Embed</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

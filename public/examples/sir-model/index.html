@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SIR Epidemic Model Phase Portrait &amp; R₀ — PhaseLab</title>
+  <meta name="description" content="Worked SIR epidemic model phase plane: basic reproduction number R₀ = βS₀/γ, herd immunity threshold S* = γ/β, and non-hyperbolic equilibria line." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://phaselab.skrafi.dev/examples/sir-model/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="PhaseLab" />
+  <meta property="og:title" content="SIR Epidemic Model Phase Portrait &amp; R₀ — PhaseLab" />
+  <meta property="og:description" content="Exact (S, I) phase plane analysis of the SIR epidemic model: peak infection curve, R₀ threshold, herd immunity, and conserved phase trajectory formula." />
+  <meta property="og:url" content="https://phaselab.skrafi.dev/examples/sir-model/" />
+  <meta property="og:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SIR Epidemic Model Phase Portrait &amp; R₀ — PhaseLab" />
+  <meta name="twitter:description" content="Visualize S′ = −0.4SI, I′ = 0.4SI − 0.8I in PhaseLab with herd immunity threshold S* = 2 and non-hyperbolic line of equilibria." />
+  <meta name="twitter:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" />
+  <link rel="stylesheet" href="/docs.css" />
+  <script src="/theme-init.js"></script>
+  <script defer src="/nav-prefetch.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"SIR Epidemic Model Phase Plane & Basic Reproduction Number R0","description":"Worked analysis of the Kermack–McKendrick SIR epidemic model S′ = −0.4SI, I′ = 0.4SI − 0.8I showing the disease-free equilibrium line, Jacobian eigenvalues, and peak infection threshold S* = 2.","url":"https://phaselab.skrafi.dev/examples/sir-model/","dateModified":"2026-12-22","author":{"@type":"Person","name":"Sheikh Arrafi","alternateName":"SK.Arrafi","url":"https://skrafi.dev"},"publisher":{"@type":"Organization","name":"PhaseLab","url":"https://phaselab.skrafi.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PhaseLab","item":"https://phaselab.skrafi.dev/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://phaselab.skrafi.dev/examples/"},{"@type":"ListItem","position":3,"name":"SIR Model","item":"https://phaselab.skrafi.dev/examples/sir-model/"}]}]}</script>
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <a href="/" class="doc-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5.25" fill="var(--bg-canvas)" stroke="var(--border-strong)" stroke-width="1.2" />
+          <path d="M4 12h16M12 4v16" stroke="var(--text-muted)" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M5 18.2C8.8 13.8 10.6 12 12 12s3.2-1.8 7-6.2" stroke="var(--accent-green)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="1.8" fill="var(--plot-red)" />
+        </svg>
+        <span>PhaseLab</span>
+      </a>
+      <nav class="doc-nav" aria-label="Primary navigation">
+        <a href="/examples/">Examples</a>
+        <a href="/guides/">Guides</a>
+        <a href="/reference/formula-sheet/">Formula Sheet</a>
+        <a href="/">Plotter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">PhaseLab</a> <span aria-hidden="true">/</span>
+      <a href="/examples/">Examples</a> <span aria-hidden="true">/</span>
+      <span>SIR model</span>
+    </nav>
+
+    <div class="doc-eyebrow">2D Epidemiology · Non-Hyperbolic Line</div>
+    <h1>SIR epidemic model phase portrait</h1>
+    <p class="doc-lede">
+      In the Kermack–McKendrick SIR model, recovered individuals <span class="math-serif">R</span> do not feed back into new infections, so the entire epidemic unfolds on the 2D <span class="math-serif">(S, I)</span> phase plane (typed as <span class="math-serif">(x, y)</span> in PhaseLab).
+    </p>
+
+    <div class="doc-actions">
+      <a href="/?mode=eq&amp;dx=-0.4*x*y&amp;dy=0.4*x*y-0.8*y&amp;xmin=-0.2&amp;xmax=4.2&amp;ymin=-0.2&amp;ymax=2.5&amp;nullclines=1" class="btn btn-primary">Open in PhaseLab →</a>
+      <a href="/examples/competing-species/" class="btn">Competing species model</a>
+    </div>
+
+    <div class="eq-box">
+      <div class="eq-label">Reduced SIR Phase Plane (β = 0.4, γ = 0.8; x = S, y = I)</div>
+      <div class="eq-math">dS/dt = −0.4·S·I<br />dI/dt = 0.4·S·I − 0.8·I = 0.4(S − 2)I</div>
+      <div class="eq-meta">Recovered population follows <span class="math-serif">dR/dt = 0.8I</span>, with conserved total population <span class="math-serif">S + I + R = N</span>.</div>
+    </div>
+
+    <figure class="doc-figure">
+      <svg viewBox="0 0 640 270" role="img" aria-label="SIR epidemic phase plane showing susceptible S on the horizontal axis, infected I on the vertical axis, the vertical peak-infection nullcline at S = 2, the disease-free line I = 0, and epidemic arch trajectories.">
+        <rect x="0" y="0" width="640" height="270" fill="var(--bg-canvas)" />
+        <!-- Origin at (70, 226); x=1 -> 125px, y=1 -> 88px -->
+        <g stroke="var(--border-hairline)" stroke-width="1">
+          <line x1="195" y1="20" x2="195" y2="226" /><line x1="320" y1="20" x2="320" y2="226" />
+          <line x1="445" y1="20" x2="445" y2="226" /><line x1="570" y1="20" x2="570" y2="226" />
+          <line x1="70" y1="138" x2="590" y2="138" /><line x1="70" y1="50" x2="590" y2="50" />
+        </g>
+        <!-- Axes -->
+        <line x1="48" y1="226" x2="600" y2="226" stroke="var(--text-primary)" stroke-width="1.8" />
+        <line x1="70" y1="246" x2="70" y2="18" stroke="var(--text-primary)" stroke-width="1.8" />
+        <!-- Line of disease-free equilibria I = 0 -->
+        <line x1="70" y1="226" x2="320" y2="226" stroke="#15803d" stroke-width="4" stroke-opacity="0.7" />
+        <line x1="320" y1="226" x2="570" y2="226" stroke="#dc2626" stroke-width="4" stroke-opacity="0.7" />
+        <!-- Vertical I-nullcline S = 2 (x=320) -->
+        <line x1="320" y1="22" x2="320" y2="226" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6 5" />
+        <!-- Epidemic arch trajectories (moving right to left!) -->
+        <path d="M562 214 C500 92 390 66 320 66 C230 66 155 128 118 226" fill="none" stroke="#1d4ed8" stroke-width="2.6" />
+        <path d="M475 216 C430 146 368 124 320 124 C258 124 210 162 182 226" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-opacity="0.75" />
+        <path d="M398 218 C372 186 346 176 320 176 C288 176 264 196 248 226" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-opacity="0.55" />
+        <!-- Peak marker at S=2 -->
+        <circle cx="320" cy="66" r="4.5" fill="#d97706" stroke="var(--bg-canvas)" stroke-width="1.5" />
+        <!-- Labels -->
+        <text x="598" y="244" text-anchor="end" font-family="STIX Two Text, Georgia, serif" font-style="italic" font-size="14" font-weight="600" fill="var(--text-primary)">S (susceptible)</text>
+        <text x="80" y="26" font-family="STIX Two Text, Georgia, serif" font-style="italic" font-size="14" font-weight="600" fill="var(--text-primary)">I (infected)</text>
+        <rect x="256" y="24" width="128" height="20" rx="4" fill="var(--bg-canvas)" stroke="var(--border-hairline)" />
+        <text x="320" y="38" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#b45309">S* = γ/β = 2 (peak)</text>
+        <text x="195" y="246" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11" font-weight="600" fill="#15803d">S &lt; 2: dies out</text>
+        <text x="445" y="246" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11" font-weight="600" fill="#dc2626">S &gt; 2: epidemic grows</text>
+      </svg>
+      <figcaption>Trajectories always flow <strong>right to left</strong> (<span class="math-serif">S′ ≤ 0</span>). An outbreak rises while <span class="math-serif">S &gt; 2</span>, hits its peak infected count precisely on the dashed amber line <span class="math-serif">S = 2</span>, and declines to a disease-free state <span class="math-serif">(S∞, 0)</span>.</figcaption>
+    </figure>
+
+    <section class="doc-section">
+      <h2>Step 1: Equilibria and Jacobian along I = 0</h2>
+      <p>Every point <span class="math-serif">(S₀, 0)</span> on the horizontal axis is an equilibrium (a <em>line of non-isolated fixed points</em>). Computing the Jacobian:</p>
+      <div class="matrix-inline">J(S, I) = [  −0.4I       −0.4S     ]
+          [   0.4I     0.4S − 0.8  ]
+
+J(S₀, 0) = [  0    −0.4S₀    ]
+           [  0   0.4S₀ − 0.8 ]</div>
+      <p>Because <span class="math-serif">J(S₀, 0)</span> is upper triangular, its eigenvalues are simply the diagonal entries:</p>
+      <ul>
+        <li><span class="mono">λ₁ = 0</span> (eigenvector <span class="math-serif">(1, 0)ᵀ</span> along the equilibrium line — <strong>non-hyperbolic!</strong>)</li>
+        <li><span class="mono">λ₂ = 0.4(S₀ − 2)</span> — negative if <span class="math-serif">S₀ &lt; 2</span> (infection dies out), positive if <span class="math-serif">S₀ &gt; 2</span> (epidemic takes off).</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>Step 2: Basic reproduction number R₀ &amp; exact curve</h2>
+      <p>Define the basic reproduction number as <span class="math-serif">R₀ = βS₀/γ = S₀ / 2</span>. Whenever <span class="math-serif">R₀ &gt; 1</span> (<span class="math-serif">S₀ &gt; 2</span>), each infected person passes the illness to more than one susceptible person and <span class="math-serif">I(t)</span> initially climbs.</p>
+      <p>Dividing <span class="math-serif">dI/dt</span> by <span class="math-serif">dS/dt</span> removes time completely and integrates in closed form:</p>
+      <div class="matrix-inline">dI/dS = −1 + (γ/β)/S = −1 + 2/S
+
+⇒  I(S) = I₀ + S₀ − S + 2·ln(S / S₀)</div>
+      <p>This gives the <strong>peak infection size</strong> immediately by plugging in <span class="math-serif">S = 2</span>: <span class="math-serif">I<sub>max</sub> = I₀ + S₀ − 2 + 2·ln(2 / S₀)</span>.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Does everyone get infected in an SIR epidemic?</summary>
+          <p>No. Because the conserved trajectory approaches I = 0 with a strictly positive root S∞ &gt; 0, the epidemic ends from lack of sufficient density — not total infection.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why does PhaseLab warn "det(J) ≈ 0" for SIR equilibria?</summary>
+          <p>Every point (S₀, 0) belongs to a continuous line of equilibria rather than an isolated point, so λ₁ = 0 always. That makes every equilibrium non-hyperbolic.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        Made with <span class="footer-heart" aria-label="love">❤</span> by
+        <a href="https://github.com/sheikharrafi" target="_blank" rel="noopener noreferrer" class="footer-author">SK.Arrafi</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/">Plotter</a>
+        <a href="/examples/">Examples</a>
+        <a href="/guides/">Guides</a>
+        <a href="/reference/formula-sheet/">Formula Sheet</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

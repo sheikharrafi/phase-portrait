@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Damped Pendulum Phase Portrait &amp; Stability — PhaseLab</title>
+  <meta name="description" content="Worked damped pendulum phase portrait (x′=y, y′=-sin(x)-0.35y): spiral sinks at (0,0), saddles at (±π,0), eigenvalues, and separatrix behavior." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://phaselab.skrafi.dev/examples/damped-pendulum/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="PhaseLab" />
+  <meta property="og:title" content="Damped Pendulum Phase Portrait &amp; Stability — PhaseLab" />
+  <meta property="og:description" content="Worked damped pendulum phase portrait (x′=y, y′=-sin(x)-0.35y): spiral sinks at (0,0), saddles at (±π,0), eigenvalues, and separatrix behavior." />
+  <meta property="og:url" content="https://phaselab.skrafi.dev/examples/damped-pendulum/" />
+  <meta property="og:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Damped Pendulum Phase Portrait &amp; Stability — PhaseLab" />
+  <meta name="twitter:description" content="Exact Jacobian, eigenvalues, spiral sinks, saddles, and energy dissipation for the nonlinear damped pendulum." />
+  <meta name="twitter:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" />
+  <link rel="stylesheet" href="/docs.css" />
+  <script src="/theme-init.js"></script>
+  <script defer src="/nav-prefetch.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Damped Pendulum Phase Portrait & Equilibria Analysis","description":"Complete Jacobian and stability analysis of PhaseLab's damped pendulum preset x′ = y, y′ = -sin(x) - 0.35y.","url":"https://phaselab.skrafi.dev/examples/damped-pendulum/","dateModified":"2026-12-21","author":{"@type":"Person","name":"Sheikh Arrafi","alternateName":"SK.Arrafi","url":"https://skrafi.dev"},"publisher":{"@type":"Organization","name":"PhaseLab","url":"https://phaselab.skrafi.dev/"},"mainEntityOfPage":"https://phaselab.skrafi.dev/examples/damped-pendulum/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PhaseLab","item":"https://phaselab.skrafi.dev/"},{"@type":"ListItem","position":2,"name":"Damped Pendulum","item":"https://phaselab.skrafi.dev/examples/damped-pendulum/"}]}]}</script>
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <a href="/" class="doc-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5.25" fill="var(--bg-canvas)" stroke="var(--border-strong)" stroke-width="1.2" />
+          <path d="M4 12h16M12 4v16" stroke="var(--text-muted)" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M5 18.2C8.8 13.8 10.6 12 12 12s3.2-1.8 7-6.2" stroke="var(--accent-green)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="1.8" fill="var(--plot-red)" />
+        </svg>
+        <span>PhaseLab</span>
+      </a>
+      <nav class="doc-nav" aria-label="Primary navigation">
+        <a href="/examples/duffing-oscillator/">Duffing</a>
+        <a href="/guides/jacobian-linearization/">Jacobian</a>
+        <a href="/slope-field/">Slope Field</a>
+        <a href="/">Plotter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">PhaseLab</a> <span aria-hidden="true">/</span>
+      <span>Examples</span> <span aria-hidden="true">/</span>
+      <span>Damped pendulum</span>
+    </nav>
+
+    <div class="doc-eyebrow">2D Nonlinear Mechanics · Periodic Equilibria</div>
+    <h1>Damped pendulum phase portrait</h1>
+    <p class="doc-lede">
+      Unlike the linearized small-angle pendulum, the full nonlinear pendulum has infinitely many alternating equilibria along the angle axis: hanging-down stable spiral sinks and upside-down saddle points separating whirling motions from damped oscillations.
+    </p>
+
+    <div class="doc-actions">
+      <a href="/?preset=2_pend" class="btn btn-primary">Open in PhaseLab →</a>
+      <a href="/guides/jacobian-linearization/" class="btn">Jacobian linearization guide</a>
+    </div>
+
+    <div class="eq-box">
+      <div class="eq-label">Exact PhaseLab Preset Equations (ID: 2_pend, damping b = 0.35)</div>
+      <div class="eq-math">dx/dt = y<br />dy/dt = −sin(x) − 0.35y</div>
+      <div class="eq-meta">Here <span class="math-serif">x = θ</span> (angle in radians) and <span class="math-serif">y = θ′</span> (angular velocity).</div>
+    </div>
+
+    <figure class="doc-figure">
+      <svg viewBox="0 0 640 260" role="img" aria-label="Damped pendulum phase plane showing stable spiral sinks at 0 and ±2π and saddle points at ±π with spiraling trajectories settling downward.">
+        <g stroke="var(--border-hairline)" stroke-width="1">
+          <line x1="120" y1="0" x2="120" y2="260" /><line x1="220" y1="0" x2="220" y2="260" />
+          <line x1="420" y1="0" x2="420" y2="260" /><line x1="520" y1="0" x2="520" y2="260" />
+          <line x1="0" y1="65" x2="640" y2="65" /><line x1="0" y1="195" x2="640" y2="195" />
+        </g>
+        <g stroke="var(--text-muted)" stroke-width="1.2">
+          <line x1="0" y1="130" x2="640" y2="130" />
+          <line x1="320" y1="0" x2="320" y2="260" />
+        </g>
+        <!-- Spiral into (0, 0) -->
+        <path d="M180 65 C220 20 390 20 420 98 C442 155 390 212 315 205 C255 198 242 142 275 108 C306 78 362 92 365 132 C368 158 332 168 315 148 C305 136 314 124 320 130" fill="none" stroke="var(--plot-blue)" stroke-width="2.2" />
+        <!-- Overhead whirling curve dropping into (2π, 0) -->
+        <path d="M20 32 C120 18 230 35 320 48 C410 60 510 40 580 95 C610 120 595 162 560 162 C535 162 528 138 548 128" fill="none" stroke="var(--accent-green)" stroke-width="1.8" opacity="0.85" />
+        <!-- Saddle at (-π, 0) and (π, 0) -->
+        <circle cx="200" cy="130" r="5" fill="var(--bg-canvas)" stroke="var(--plot-red)" stroke-width="2.2" />
+        <circle cx="440" cy="130" r="5" fill="var(--bg-canvas)" stroke="var(--plot-red)" stroke-width="2.2" />
+        <!-- Stable spirals at (0,0), (±2π,0) -->
+        <circle cx="320" cy="130" r="5" fill="var(--accent-green)" />
+        <circle cx="80" cy="130" r="4.5" fill="var(--accent-green)" />
+        <circle cx="560" cy="130" r="4.5" fill="var(--accent-green)" />
+        <text x="190" y="150" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--plot-red)">(−π, 0)</text>
+        <text x="424" y="150" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--plot-red)">(π, 0)</text>
+        <text x="304" y="114" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--accent-green)">(0, 0)</text>
+        <text x="620" y="122" font-family="STIX Two Text, Georgia, serif" font-style="italic" font-size="14" fill="var(--text-primary)">θ</text>
+        <text x="328" y="16" font-family="STIX Two Text, Georgia, serif" font-style="italic" font-size="14" fill="var(--text-primary)">θ′</text>
+      </svg>
+      <figcaption>Phase plane of the damped pendulum. Filled green dots mark asymptotically stable spiral sinks (<span class="math-serif">θ = 2kπ</span>), while hollow red dots mark unstable saddle points (<span class="math-serif">θ = (2k+1)π</span>).</figcaption>
+    </figure>
+
+    <section class="doc-section">
+      <h2>Step 1: Equilibria and Jacobian matrix</h2>
+      <p>Setting <span class="math-serif">x′ = 0</span> forces <span class="math-serif">y = 0</span>. Substituting into <span class="math-serif">y′ = 0</span> gives <span class="math-serif">−sin(x) = 0</span>, so equilibria occur at <span class="math-serif">(kπ, 0)</span> for every integer <span class="math-serif">k</span>.</p>
+      <div class="matrix-inline">J(x, y) = [    0         1    ]
+          [ −cos(x)   −0.35 ]</div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Step 2: Verified eigenvalue table</h2>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Equilibrium</th>
+              <th>cos(x*)</th>
+              <th>Tr / Det</th>
+              <th>Eigenvalues λ</th>
+              <th>Classification</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">(0, 0), (±2π, 0)</td>
+              <td class="mono">+1</td>
+              <td class="mono">−0.35 / +1.0</td>
+              <td class="mono">−0.175 ± 0.9846i</td>
+              <td><strong>Stable spiral (sink)</strong> — hanging down</td>
+            </tr>
+            <tr>
+              <td class="mono">(±π, 0), (±3π, 0)</td>
+              <td class="mono">−1</td>
+              <td class="mono">−0.35 / −1.0</td>
+              <td class="mono">0.8402, −1.1902</td>
+              <td><strong>Saddle point</strong> — inverted balance</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Notice the trace is <strong>constant</strong> (<span class="math-serif">Tr(J) = −0.35 &lt; 0</span>) everywhere in the plane. By Liouville’s formula, phase-space areas shrink continuously at rate <span class="math-serif">e^(−0.35t)</span>, which rules out closed periodic orbits or limit cycles completely.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Step 3: Energy dissipation (why no closed loops survive)</h2>
+      <p>Define the total mechanical energy <span class="math-serif">E(x, y) = ½y² + (1 − cos x)</span>. Along any trajectory:</p>
+      <div class="matrix-inline">dE/dt = y·y′ + sin(x)·x′
+      = y(−sin x − 0.35y) + y·sin x
+      = −0.35 y² ≤ 0</div>
+      <p>Energy strictly decreases whenever the pendulum is moving (<span class="math-serif">y ≠ 0</span>). Even a pendulum launched with enough speed to swing over the top eventually loses energy and drops into one of the spiral basins around <span class="math-serif">θ = 2kπ</span>.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Keeping only (0, 0):</strong> The small-angle approximation <span class="math-serif">sin x ≈ x</span> erases the unstable saddles at <span class="math-serif">(±π, 0)</span> and the neighboring basins at <span class="math-serif">(±2π, 0)</span>.</li>
+        <li><strong>Calling (±π, 0) unstable spirals:</strong> Because <span class="math-serif">det(J) = −1 &lt; 0</span>, the inverted equilibria are always hyperbolic <em>saddle points</em> regardless of the damping value <span class="math-serif">b ≥ 0</span>.</li>
+        <li><strong>Checking overdamping threshold incorrectly:</strong> The bottom equilibrium switches from a stable spiral to a stable node at <span class="math-serif">Δ = b² − 4 = 0 ⇒ b = 2</span>. Since <span class="math-serif">b = 0.35 &lt; 2</span>, this preset is underdamped.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Why do trajectories spiral inward at (0, 0) instead of forming circles?</summary>
+          <p>Circles occur only when damping <span class="mono">b = 0</span> (giving purely imaginary eigenvalues <span class="mono">±i</span>). With <span class="mono">b = 0.35</span>, the real part is <span class="mono">−0.175 &lt; 0</span>, so amplitude decays like <span class="mono">e^(−0.175t)</span>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What separates trajectories that settle at 0 from those that settle at 2π?</summary>
+          <p>The stable manifolds (separatrices) entering the saddle points at <span class="mono">(±π, 0)</span> act as razor-thin basin boundaries between different full rotations of the pendulum.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        Made with <span class="footer-heart" aria-label="love">❤</span> by
+        <a href="https://github.com/sheikharrafi" target="_blank" rel="noopener noreferrer" class="footer-author">SK.Arrafi</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/">Plotter</a>
+        <a href="/examples/duffing-oscillator/">Duffing</a>
+        <a href="/guides/jacobian-linearization/">Jacobian</a>
+        <a href="/about/">About</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

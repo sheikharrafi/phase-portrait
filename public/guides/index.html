@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ODE &amp; Phase Portrait Guides Hub — PhaseLab</title>
+  <meta name="description" content="Reference guides for differential equations and phase plane analysis: Jacobian linearization, nullclines, 2×2 stability, slope fields, and formula sheet." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://phaselab.skrafi.dev/guides/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PhaseLab" />
+  <meta property="og:title" content="ODE &amp; Phase Portrait Guides Hub — PhaseLab" />
+  <meta property="og:description" content="Clear reference guides for Jacobian linearization, equilibrium classification, nullclines, sketching phase portraits, slope fields, and HTML embeds." />
+  <meta property="og:url" content="https://phaselab.skrafi.dev/guides/" />
+  <meta property="og:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ODE &amp; Phase Portrait Guides Hub — PhaseLab" />
+  <meta name="twitter:description" content="Complete reference library for 1D phase lines, slope fields, 2D nullclines, Jacobians, and printable ODE formula sheets." />
+  <meta name="twitter:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" />
+  <link rel="stylesheet" href="/docs.css" />
+  <script src="/theme-init.js"></script>
+  <script defer src="/nav-prefetch.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"ODE and Phase Portrait Guides Hub","description":"Reference guides covering phase portrait sketching, Jacobian linearization, equilibrium classification, nullclines, slope fields, and printable ODE formula sheets.","url":"https://phaselab.skrafi.dev/guides/","dateModified":"2026-12-22","author":{"@type":"Person","name":"Sheikh Arrafi","alternateName":"SK.Arrafi","url":"https://skrafi.dev"},"publisher":{"@type":"Organization","name":"PhaseLab","url":"https://phaselab.skrafi.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PhaseLab","item":"https://phaselab.skrafi.dev/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://phaselab.skrafi.dev/guides/"}]}]}</script>
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <a href="/" class="doc-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5.25" fill="var(--bg-canvas)" stroke="var(--border-strong)" stroke-width="1.2" />
+          <path d="M4 12h16M12 4v16" stroke="var(--text-muted)" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M5 18.2C8.8 13.8 10.6 12 12 12s3.2-1.8 7-6.2" stroke="var(--accent-green)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="1.8" fill="var(--plot-red)" />
+        </svg>
+        <span>PhaseLab</span>
+      </a>
+      <nav class="doc-nav" aria-label="Primary navigation">
+        <a href="/features/">Features</a>
+        <a href="/examples/">Examples</a>
+        <a href="/guides/" aria-current="page">Guides</a>
+        <a href="/slope-field/">Slope Field</a>
+        <a href="/embed/">Embed</a>
+        <a href="/">Plotter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">PhaseLab</a> <span aria-hidden="true">/</span>
+      <span>Guides</span>
+    </nav>
+
+    <div class="doc-eyebrow">Theory &amp; Reference Library</div>
+    <h1>ODE &amp; phase portrait guides</h1>
+    <p class="doc-lede">
+      Concise, textbook-grade references written to pair directly with PhaseLab’s interactive 1D phase line, slope field, 2D phase plane, and 3D phase space tools.
+    </p>
+
+    <div class="doc-actions">
+      <a href="/" class="btn btn-primary">Open Interactive Plotter →</a>
+      <a href="/examples/" class="btn">Worked Examples (12)</a>
+      <a href="/reference/formula-sheet/" class="btn">Print Formula Sheet</a>
+    </div>
+
+    <section class="doc-section">
+      <h2>Core phase plane theory</h2>
+      <div class="hub-grid">
+        <a href="/guides/how-to-sketch-phase-portrait/" class="hub-card">
+          <span class="hub-tag">Exam Method · 6 Steps</span>
+          <strong>How to sketch a phase portrait</strong>
+          <div class="hub-eq">Equilibria → Nullclines → Signs → Jacobian</div>
+          <p>A reliable step-by-step workflow for hand-sketching autonomous 2D systems on exams and homework.</p>
+        </a>
+        <a href="/guides/equilibrium-classification/" class="hub-card">
+          <span class="hub-tag">Stability Map · 2×2</span>
+          <strong>Equilibrium classification &amp; Poincaré map</strong>
+          <div class="hub-eq">Δ = Tr(A)² − 4·det(A)</div>
+          <p>Complete reference table for nodes, saddles, spirals, centers, degenerate nodes, and lines of equilibria.</p>
+        </a>
+        <a href="/guides/jacobian-linearization/" class="hub-card">
+          <span class="hub-tag">Nonlinear · Hartman–Grobman</span>
+          <strong>Jacobian matrix &amp; linearization</strong>
+          <div class="hub-eq">J(x*, y*) = [∂f/∂x, ∂f/∂y; ∂g/∂x, ∂g/∂y]</div>
+          <p>How to classify fixed points of nonlinear ODEs and recognize non-hyperbolic center warnings.</p>
+        </a>
+        <a href="/guides/nullclines/" class="hub-card">
+          <span class="hub-tag">Geometry · Flow Arrows</span>
+          <strong>Nullclines &amp; flow direction rules</strong>
+          <div class="hub-eq">x′ = 0 (vertical), y′ = 0 (horizontal)</div>
+          <p>Using nullclines to divide the plane into sign regions, locate intersections, and predict trajectories.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Course tools, cheat sheets &amp; docs</h2>
+      <div class="hub-grid">
+        <a href="/equilibrium-point-calculator/" class="hub-card">
+          <span class="hub-tag">Tool Guide · Newton–Raphson</span>
+          <strong>Equilibrium point calculator</strong>
+          <div class="hub-eq">f(x, y) = 0, g(x, y) = 0</div>
+          <p>Auto-locate 2D fixed points, inspect central-difference Jacobians, and check Hartman–Grobman warnings.</p>
+        </a>
+        <a href="/vector-field-plotter/" class="hub-card">
+          <span class="hub-tag">2D &amp; 3D Flow</span>
+          <strong>Vector field plotter guide</strong>
+          <div class="hub-eq">F(x, y) = (P, Q) · div &amp; curl</div>
+          <p>Normalized 2D and 3D direction fields, stagnation points, divergence intuition, and Python quiver snippets.</p>
+        </a>
+        <a href="/trace-determinant-diagram/" class="hub-card">
+          <span class="hub-tag">Bifurcations · (Tr, Det)</span>
+          <strong>Trace-determinant (Poincaré) diagram</strong>
+          <div class="hub-eq">Δ = τ² − 4D = 0</div>
+          <p>Read nodes, saddles, spirals, centers, and critical damping curves directly on the Poincaré plane.</p>
+        </a>
+        <a href="/slope-field/" class="hub-card">
+          <span class="hub-tag">AP Calc · 1st-Order</span>
+          <strong>Slope field &amp; Euler’s method</strong>
+          <div class="hub-eq">yₙ₊₁ = yₙ + h·f(xₙ, yₙ)</div>
+          <p>Interactive direction fields for dy/dx = f(x, y) with RK4 solution curves and step-by-step Euler tables.</p>
+        </a>
+        <a href="/reference/formula-sheet/" class="hub-card">
+          <span class="hub-tag">Printable · 1 Page</span>
+          <strong>ODE &amp; phase portrait formula sheet</strong>
+          <div class="hub-eq">RK4 · Jacobian · Poincaré · Potential V(x)</div>
+          <p>Clean one-page exam cheat sheet formatted for crisp printing or saving to PDF straight from your browser.</p>
+        </a>
+        <a href="/embed/" class="hub-card">
+          <span class="hub-tag">Instructors · LMS</span>
+          <strong>Embed interactive phase portraits</strong>
+          <div class="hub-eq">&lt;iframe src="…?embed=1"&gt;</div>
+          <p>Generate responsive iframe snippets for Canvas LMS, Notion, course notes, and math blogs.</p>
+        </a>
+        <a href="/features/" class="hub-card">
+          <span class="hub-tag">Overview · Comparison</span>
+          <strong>Features &amp; tool comparison</strong>
+          <div class="hub-eq">1D · Slope · 2D · 3D · Exports</div>
+          <p>Every PhaseLab capability, where to find each tool, keyboard shortcuts, and an honest competitor comparison.</p>
+        </a>
+        <a href="/about/" class="hub-card">
+          <span class="hub-tag">Methods &amp; Citation</span>
+          <strong>About PhaseLab &amp; numerical methods</strong>
+          <div class="hub-eq">RK4 · RK45 · Newton–Raphson</div>
+          <p>How PhaseLab solves and classifies systems, known numerical caveats, author info, and citation text.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        Made with <span class="footer-heart" aria-label="love">❤</span> by
+        <a href="https://github.com/sheikharrafi" target="_blank" rel="noopener noreferrer" class="footer-author">SK.Arrafi</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/">Plotter</a>
+        <a href="/examples/">Examples</a>
+        <a href="/guides/">Guides</a>
+        <a href="/reference/formula-sheet/">Formula Sheet</a>
+        <a href="/about/">About</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

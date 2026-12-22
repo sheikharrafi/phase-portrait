@@ -24,24 +24,23 @@
   <meta name="twitter:title" content="PhaseLab — 2D &amp; 3D Phase Portrait Plotter &amp; ODE Tool" />
   <meta name="twitter:description" content="Free 2D &amp; 3D phase portrait plotter. Graph vector fields, nullclines, x(t) time series, eigenvalues, Poincaré diagrams, and RK4 ODE curves." />
   <meta name="twitter:image" content="https://phaselab.skrafi.dev/og-image.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://phaselab.skrafi.dev/#app","name":"PhaseLab","alternateName":"PhaseLab Phase Portrait Plotter","url":"https://phaselab.skrafi.dev/","description":"Free 2D & 3D phase portrait plotter. Graph vector fields, nullclines, x(t) time series, eigenvalues, Poincaré diagrams, and RK4 ODE curves.","applicationCategory":"EducationalApplication","applicationSubCategory":"Mathematics & Dynamical Systems","educationalLevel":"Undergraduate, Graduate, Engineering","operatingSystem":"All","browserRequirements":"Requires HTML5 Canvas and JavaScript","isAccessibleForFree":true,"dateModified":"2026-12-21T02:48:51.809Z","author":{"@type":"Person","name":"Sheikh Arrafi","alternateName":"SK.Arrafi","url":"https://skrafi.dev","affiliation":{"@type":"CollegeOrUniversity","name":"University of Dhaka"},"sameAs":["https://skrafi.dev","https://github.com/sheikharrafi"]},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"teaches":["Phase portraits and phase plane analysis","Eigenvalues, eigenvectors, and linear stability","Poincaré trace-determinant classification","Nullclines, equilibria, and Jacobian linearization","Runge-Kutta (RK4) numerical ODE integration","Limit cycles, bifurcations, and 3D chaotic attractors"],"featureList":["2D and 3D phase portrait plotter","Phase space and x(t), y(t), z(t) time-series view toggle","Direction vector field and slope field visualization","Exact 2x2 and 3x3 eigenvalues, eigenvectors, and Wronskian","Marching-squares nullclines (dx/dt = 0, dy/dt = 0)","4th-order Runge-Kutta (RK4) trajectory integrator","Poincaré trace-determinant stability plane","Parametric solution family plotter with c1, c2, c3 sliders","Nonlinear presets: Van der Pol, Lotka-Volterra, Damped Pendulum, Duffing, Hopf, Lorenz, Rössler","High-DPI PNG export and shareable preset URLs"],"screenshot":"https://phaselab.skrafi.dev/og-image.png"},{"@type":"FAQPage","@id":"https://phaselab.skrafi.dev/#faq","mainEntity":[{"@type":"Question","name":"What is a phase portrait plot?","acceptedAnswer":{"@type":"Answer","text":"A phase portrait plot is a geometric picture of all trajectories of a dynamical system in state space. Each curve shows how variables such as position and velocity, or predator and prey populations, evolve over time without explicitly graphing time on an axis."}},{"@type":"Question","name":"How do eigenvalues determine stability in a 2×2 linear system?","acceptedAnswer":{"@type":"Answer","text":"For X′ = AX, negative real parts produce asymptotically stable sinks (nodes or spirals), positive real parts produce unstable sources, opposite-sign real eigenvalues create an unstable saddle point, and purely imaginary eigenvalues yield a neutrally stable center with closed orbits."}},{"@type":"Question","name":"How do nullclines help analyze nonlinear ODE systems?","acceptedAnswer":{"@type":"Answer","text":"The x-nullcline is where dx/dt = 0 (trajectories cross vertically) and the y-nullcline is where dy/dt = 0 (trajectories cross horizontally). Every point where both nullclines intersect is an equilibrium point of the system."}},{"@type":"Question","name":"Which numerical method does PhaseLab use for trajectories?","acceptedAnswer":{"@type":"Answer","text":"PhaseLab integrates both linear and nonlinear differential equations forward and backward in time using adaptive-capped 4th-order Runge-Kutta (RK4), which provides accurate phase curves for stiff spirals, limit cycles, and 3D chaotic attractors like Lorenz and Rössler."}},{"@type":"Question","name":"Can I plot custom nonlinear equations and 3D systems?","acceptedAnswer":{"@type":"Answer","text":"Yes. Switch to the Equations tab to enter custom expressions for dx/dt, dy/dt, and dz/dt using sin, cos, tan, exp, ln, sqrt, abs, pi, and powers (^), or use the Solution tab to graph parametric families X(t) with live c₁, c₂, c₃ sliders."}},{"@type":"Question","name":"How does the Poincaré trace-determinant diagram work?","acceptedAnswer":{"@type":"Answer","text":"For any 2×2 matrix A, the trace Tr(A) and determinant det(A) uniquely classify the equilibrium at the origin. The parabola det = Tr²/4 separates real eigenvalues (nodes) from complex conjugate eigenvalues (spirals), while det \u003c 0 always indicates a saddle point."}},{"@type":"Question","name":"What is the difference between a phase portrait and a slope field?","acceptedAnswer":{"@type":"Answer","text":"A slope field plots dy/dx = f(x, y) for a single first-order differential equation with x on the horizontal axis and y on the vertical axis. A phase portrait plots an autonomous system of two or more coupled equations, showing how state variables evolve together parametrically in time with direction arrows."}},{"@type":"Question","name":"How do you find equilibria and linearize a nonlinear system using the Jacobian matrix?","acceptedAnswer":{"@type":"Answer","text":"Set dx/dt = 0 and dy/dt = 0 to locate all equilibrium points (x*, y*). Then compute the Jacobian matrix J of partial derivatives at each equilibrium. By the Hartman–Grobman theorem, when J is hyperbolic (no eigenvalue has zero real part), the nonlinear flow near (x*, y*) matches the linear system X′ = J X."}},{"@type":"Question","name":"What is a limit cycle and a Hopf bifurcation?","acceptedAnswer":{"@type":"Answer","text":"A limit cycle is an isolated closed trajectory in phase space that attracts or repels nearby orbits, as seen in the Van der Pol oscillator. A Hopf bifurcation occurs when a complex conjugate eigenvalue pair crosses the imaginary axis as a parameter varies, causing an equilibrium to switch stability and birth or absorb a limit cycle."}},{"@type":"Question","name":"Can I view time-series graphs x(t) and y(t) alongside the phase portrait?","acceptedAnswer":{"@type":"Answer","text":"Yes. Switch the view toggle in the top-right corner of the graph from Phase to Time to inspect x(t), y(t), and (in 3D) z(t) against time t, synchronized with the playback scrubber and RK4 trajectory engine."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PhaseLab","item":"https://phaselab.skrafi.dev/"},{"@type":"ListItem","position":2,"name":"Phase Portrait Plotter","item":"https://phaselab.skrafi.dev/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://phaselab.skrafi.dev/#app","name":"PhaseLab","alternateName":"PhaseLab Phase Portrait Plotter","url":"https://phaselab.skrafi.dev/","description":"Free 2D & 3D phase portrait plotter. Graph vector fields, nullclines, x(t) time series, eigenvalues, Poincaré diagrams, and RK4 ODE curves.","applicationCategory":"EducationalApplication","applicationSubCategory":"Mathematics & Dynamical Systems","educationalLevel":"Undergraduate, Graduate, Engineering","operatingSystem":"All","browserRequirements":"Requires HTML5 Canvas and JavaScript","isAccessibleForFree":true,"dateModified":"2026-12-22T00:00:00.000Z","author":{"@type":"Person","name":"Sheikh Arrafi","alternateName":"SK.Arrafi","url":"https://skrafi.dev","affiliation":{"@type":"CollegeOrUniversity","name":"University of Dhaka"},"sameAs":["https://skrafi.dev","https://github.com/sheikharrafi"]},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"teaches":["Phase portraits and phase plane analysis","Eigenvalues, eigenvectors, and linear stability","Poincaré trace-determinant classification","Nullclines, equilibria, and Jacobian linearization","Runge-Kutta (RK4) numerical ODE integration","Limit cycles, bifurcations, and 3D chaotic attractors"],"featureList":["2D and 3D phase portrait plotter","Phase space and x(t), y(t), z(t) time-series view toggle","Direction vector field and slope field visualization","Exact 2x2 and 3x3 eigenvalues, eigenvectors, and Wronskian","Marching-squares nullclines (dx/dt = 0, dy/dt = 0)","4th-order Runge-Kutta (RK4) trajectory integrator","Poincaré trace-determinant stability plane","Parametric solution family plotter with c1, c2, c3 sliders","Nonlinear presets: Van der Pol, Lotka-Volterra, Damped Pendulum, Duffing, Hopf, Lorenz, Rössler","High-DPI PNG export and shareable preset URLs"],"screenshot":"https://phaselab.skrafi.dev/og-image.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PhaseLab","item":"https://phaselab.skrafi.dev/"},{"@type":"ListItem","position":2,"name":"Phase Portrait Plotter","item":"https://phaselab.skrafi.dev/"}]}]}</script>
   <!-- SEO_META_END -->
 
   <meta name="theme-color" content="#f8f8f8" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="ard" href="/.well-known/ard.json" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link id="googleFontsLink" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet" media="print" />
-  <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet" />
-  </noscript>
+  <link id="googleFontsLink" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="/styles.css" />
   <script src="/theme-init.js"></script>
+  <script defer src="/nav-prefetch.js"></script>
 </head>
 <body>
   <!-- Single-Row Graphing Tool Top Bar -->
@@ -65,8 +64,10 @@
 
     <nav class="top-nav" aria-label="Primary navigation">
       <a href="#workstation">Plotter</a>
-      <a href="#examples">Examples</a>
-      <a href="#stability">Stability</a>
+      <a href="/slope-field/">Slope Field</a>
+      <a href="/examples/">Examples</a>
+      <a href="/guides/">Guides</a>
+      <a href="/features/">Features</a>
       <a href="#faq">FAQ</a>
     </nav>
 
@@ -90,22 +91,55 @@
         </svg>
       </button>
 
-      <button type="button" class="btn btn-primary" id="exportPngBtn" aria-label="Export PNG image">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-        <span class="action-label-export">Export PNG</span>
-      </button>
+      <div class="export-split">
+        <button type="button" class="btn btn-primary export-main-btn" id="exportPngBtn" aria-label="Export PNG image">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="action-label-export">Export PNG</span>
+        </button>
+        <button type="button" class="btn btn-primary export-caret-btn" id="exportMenuBtn" aria-label="More export formats" aria-haspopup="menu" aria-expanded="false" aria-controls="exportMenu">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <div class="export-menu hidden" id="exportMenu" role="menu" aria-label="Export options">
+          <button type="button" class="export-item" role="menuitem" id="expPngItem">Download PNG (high-DPI)</button>
+          <button type="button" class="export-item" role="menuitem" id="expSvgItem">Download SVG (vector)</button>
+          <button type="button" class="export-item" role="menuitem" id="expPdfItem">Download PDF (.pdf)</button>
+          <button type="button" class="export-item" role="menuitem" id="expCsvItem">Download CSV (data)</button>
+          <button type="button" class="export-item" role="menuitem" id="expPrintItem">Print / Worksheet</button>
+          <div class="export-sep" role="separator"></div>
+          <button type="button" class="export-item" role="menuitem" id="expPyItem">Copy Python (Matplotlib)</button>
+          <button type="button" class="export-item" role="menuitem" id="expTikzItem">Copy LaTeX (TikZ)</button>
+          <button type="button" class="export-item" role="menuitem" id="expEmbedItem">Copy Embed HTML</button>
+          <a href="/embed/" class="export-item export-item-link" role="menuitem">Customize Embed →</a>
+        </div>
+      </div>
     </div>
   </header>
 
   <!-- Compact Quick Navigation Strip for Mobile & Tablet (Examples & Stability always one tap away) -->
   <nav class="mobile-quick-nav" aria-label="Quick sections">
     <a href="#workstation">Plotter</a>
+    <a href="/slope-field/">Slope Field</a>
     <a href="#examples">Examples</a>
-    <a href="#stability">Stability</a>
+    <a href="/guides/">Guides</a>
     <a href="#faq">FAQ</a>
   </nav>
+
+  <!-- Compact single-line desktop sub-bar (hidden on mobile/tablet so graph stays uncluttered) -->
+  <div class="intro-strip" role="region" aria-label="About PhaseLab">
+    <p class="intro-text"><strong>Free phase portrait plotter</strong><span class="intro-text-sub"> — click the graph to trace 1D, 2D &amp; 3D trajectories. No sign-up.</span></p>
+    <nav class="intro-links" aria-label="Quick tools">
+      <a href="/slope-field/">Slope field</a>
+      <a href="/equilibrium-point-calculator/">Equilibria</a>
+      <a href="/vector-field-plotter/">Vector field</a>
+      <a href="/trace-determinant-diagram/">Poincaré</a>
+      <a href="/reference/formula-sheet/">Formula sheet</a>
+      <a href="/guides/how-to-sketch-phase-portrait/">Sketch guide</a>
+    </nav>
+  </div>
 
   <!-- Main Interactive Graph Workspace -->
   <section class="workstation" id="workstation" aria-label="Interactive phase portrait plotter">
@@ -120,8 +154,10 @@
       </div>
       <nav class="drawer-mobile-nav" aria-label="Mobile navigation">
         <a href="#workstation" data-close-drawer>Plotter</a>
+        <a href="/slope-field/" data-close-drawer>Slope Field</a>
         <a href="#examples" data-close-drawer>Examples</a>
-        <a href="#stability" data-close-drawer>Stability</a>
+        <a href="/guides/" data-close-drawer>Guides</a>
+        <a href="/equilibrium-point-calculator/" data-close-drawer>Equilibria</a>
         <a href="#faq" data-close-drawer>FAQ</a>
       </nav>
 
@@ -139,14 +175,19 @@
       <div class="panel-body" id="panelTabControls" role="tabpanel">
         <div class="pane-section">
           <div class="section-header">
-            <label class="section-title" for="presetSelect">Example system</label>
-            <div class="seg-control cols-2 dim-compact" id="dimControl" role="tablist" aria-label="System dimension">
-              <div class="seg-pill" aria-hidden="true"></div>
-              <button type="button" class="seg-btn active" data-dim="2" role="tab" aria-selected="true">2D</button>
-              <button type="button" class="seg-btn" data-dim="3" role="tab" aria-selected="false">3D</button>
-            </div>
+            <label class="section-title" for="presetSelect">System mode</label>
           </div>
-          <select id="presetSelect" class="select-input" aria-label="Choose a dynamical system preset"></select>
+          <div class="seg-control cols-4 workspace-tabs" id="dimControl" role="tablist" aria-label="System dimension and mode">
+            <div class="seg-pill" aria-hidden="true"></div>
+            <button type="button" class="seg-btn" data-dim="1" data-ws="1d" role="tab" aria-selected="false" title="1D phase line: dx/dt = f(x)">1D</button>
+            <button type="button" class="seg-btn" data-dim="slope" data-ws="slope" role="tab" aria-selected="false" title="Slope field: dy/dx = f(x, y)">Slope</button>
+            <button type="button" class="seg-btn active" data-dim="2" data-ws="2d" role="tab" aria-selected="true" title="2D phase portrait">2D</button>
+            <button type="button" class="seg-btn" data-dim="3" data-ws="3d" role="tab" aria-selected="false" title="3D phase space (Lorenz, Rössler)">3D</button>
+          </div>
+          <div class="preset-select-wrap">
+            <label class="section-title sr-label" for="presetSelect">Example system</label>
+            <select id="presetSelect" class="select-input" aria-label="Choose a dynamical system preset"></select>
+          </div>
         </div>
 
         <div class="pane-section">
@@ -204,6 +245,7 @@
                 <input type="text" id="inDz" class="expr-input mono" value="2.5*x*y - 0.8*z" spellcheck="false" autocomplete="off" aria-label="dz/dt equation" />
               </label>
             </div>
+            <div id="eqParamPanel" class="slider-panel eq-param-panel hidden" aria-label="Live bifurcation parameters"></div>
             <div class="editor-footer">
               <span id="eqError" class="inline-status">Equations ready</span>
               <button type="button" class="btn btn-primary btn-sm" id="btnPlotEq">Plot system</button>
@@ -253,6 +295,36 @@
               <button type="button" class="btn btn-primary btn-sm" id="btnPlotSol">Update curves</button>
             </div>
           </div>
+
+          <!-- Mode D: Slope Field dy/dx = f(x, y) -->
+          <div id="panelSlope" class="editor-body hidden">
+            <div class="expr-list">
+              <label class="expr-row">
+                <span class="expr-gutter expr-blue">1</span>
+                <span class="expr-lhs math-serif">dy/dx =</span>
+                <input type="text" id="inSlope" class="expr-input mono" value="x + y" spellcheck="false" autocomplete="off" aria-label="dy/dx slope field equation" />
+              </label>
+            </div>
+            <div class="editor-footer">
+              <span id="slopeError" class="inline-status">Click plot to trace curve</span>
+              <button type="button" class="btn btn-primary btn-sm" id="btnPlotSlope">Plot field</button>
+            </div>
+          </div>
+
+          <!-- Mode E: 1D Phase Line dx/dt = f(x) -->
+          <div id="panel1D" class="editor-body hidden">
+            <div class="expr-list">
+              <label class="expr-row">
+                <span class="expr-gutter expr-green">1</span>
+                <span class="expr-lhs math-serif">dx/dt =</span>
+                <input type="text" id="in1D" class="expr-input mono" value="x*(2 - x)" spellcheck="false" autocomplete="off" aria-label="dx/dt 1D phase line equation" />
+              </label>
+            </div>
+            <div class="editor-footer">
+              <span id="line1dError" class="inline-status">Phase line ready</span>
+              <button type="button" class="btn btn-primary btn-sm" id="btnPlot1D">Plot line</button>
+            </div>
+          </div>
         </div>
 
         <div class="pane-section">
@@ -276,6 +348,10 @@
             </button>
             <button type="button" class="layer-toggle" id="layerNull" aria-pressed="false">
               <span>Nullclines</span>
+              <span class="layer-state">Off</span>
+            </button>
+            <button type="button" class="layer-toggle" id="layerSeparatrix" aria-pressed="false">
+              <span>Separatrices</span>
               <span class="layer-state">Off</span>
             </button>
           </div>
@@ -374,22 +450,50 @@
 
           <div class="poincare-card" id="poincareCard">
             <div class="section-header poincare-head">
-              <span class="section-title poincare-title">Poincaré (Tr, Det) plane</span>
+              <span class="section-title poincare-title">Poincaré (Tr, Det) stability plane</span>
               <span class="section-meta mono" id="poincareCoords">(-3, 2)</span>
             </div>
-            <svg id="poincareSvg" viewBox="0 0 260 120" width="100%" height="114" role="img" aria-label="Poincaré trace-determinant stability plane">
-              <text x="190" y="106" font-size="8.5" fill="var(--text-muted)" font-family="IBM Plex Mono, monospace">Saddle</text>
-              <text x="14" y="22" font-size="8" fill="var(--accent-green)" font-family="IBM Plex Mono, monospace">Spiral sink</text>
-              <text x="176" y="22" font-size="8" fill="var(--plot-red)" font-family="IBM Plex Mono, monospace">Spiral source</text>
-              <text x="14" y="68" font-size="8" fill="var(--accent-green)" font-family="IBM Plex Mono, monospace">Sink</text>
-              <text x="246" y="68" text-anchor="end" font-size="8" fill="var(--plot-red)" font-family="IBM Plex Mono, monospace">Source</text>
-              <line x1="8" y1="82" x2="252" y2="82" stroke="var(--border-strong)" stroke-width="1" />
-              <line x1="130" y1="6" x2="130" y2="115" stroke="var(--border-strong)" stroke-width="1" />
-              <path d="M 30 12 Q 130 152 230 12" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" stroke-dasharray="3 2" />
-              <text x="250" y="94" text-anchor="end" font-size="8.5" fill="var(--text-muted)" font-family="IBM Plex Mono, monospace">Tr</text>
-              <text x="135" y="14" font-size="8.5" fill="var(--text-muted)" font-family="IBM Plex Mono, monospace">Det</text>
-              <circle id="poincareDot" cx="82" cy="60" r="4.5" fill="var(--plot-red)" stroke="var(--bg-canvas)" stroke-width="1.8" />
+            <svg id="poincareSvg" viewBox="0 0 280 156" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Poincaré trace-determinant stability plane">
+              <defs>
+                <marker id="poincArrow" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                  <path d="M 1 1 L 7 4 L 1 7 z" fill="var(--text-primary)" />
+                </marker>
+                <clipPath id="poincPlotClip">
+                  <rect x="14" y="10" width="252" height="136" rx="4" />
+                </clipPath>
+              </defs>
+              <g clip-path="url(#poincPlotClip)">
+                <!-- Region shading: Sink (green), Source (red), Saddle (muted slate) -->
+                <rect x="14" y="10" width="126" height="90" fill="rgba(21, 128, 61, 0.08)" />
+                <rect x="140" y="10" width="126" height="90" fill="rgba(220, 38, 38, 0.08)" />
+                <rect x="14" y="100" width="252" height="46" fill="rgba(100, 116, 139, 0.08)" />
+                <!-- Center highlight on positive Det axis -->
+                <line x1="140" y1="10" x2="140" y2="100" stroke="var(--plot-amber)" stroke-width="2" stroke-opacity="0.7" stroke-dasharray="3 2" />
+                <!-- Parabola: Det = Tr^2 / 4 (scale: 1 Tr = 18px, 1 Det = 10px, origin=(140,100)) -->
+                <path d="M 14 14 Q 140 186 266 14" fill="none" stroke="var(--text-secondary)" stroke-width="1.6" stroke-dasharray="4 2.5" />
+                <!-- Dynamic crosshair guides -->
+                <line id="poincareGuideX" x1="86" y1="100" x2="86" y2="80" stroke="var(--plot-red)" stroke-width="1" stroke-dasharray="2 2" stroke-opacity="0.55" />
+                <line id="poincareGuideY" x1="140" y1="80" x2="86" y2="80" stroke="var(--plot-red)" stroke-width="1" stroke-dasharray="2 2" stroke-opacity="0.55" />
+              </g>
+              <!-- Crisp axes with arrowheads -->
+              <line x1="14" y1="100" x2="266" y2="100" stroke="var(--text-primary)" stroke-width="1.4" marker-end="url(#poincArrow)" />
+              <line x1="140" y1="146" x2="140" y2="10" stroke="var(--text-primary)" stroke-width="1.4" marker-end="url(#poincArrow)" />
+              <!-- Region labels (large, clear contrast) -->
+              <text x="24" y="26" font-size="9.2" font-weight="600" fill="var(--accent-green-text)" font-family="Public Sans, system-ui, sans-serif">Spiral sink</text>
+              <text x="256" y="26" text-anchor="end" font-size="9.2" font-weight="600" fill="var(--plot-red)" font-family="Public Sans, system-ui, sans-serif">Spiral source</text>
+              <text x="24" y="88" font-size="9.2" font-weight="600" fill="var(--accent-green-text)" font-family="Public Sans, system-ui, sans-serif">Node sink</text>
+              <text x="256" y="88" text-anchor="end" font-size="9.2" font-weight="600" fill="var(--plot-red)" font-family="Public Sans, system-ui, sans-serif">Node source</text>
+              <rect x="97" y="117" width="86" height="16" rx="3" fill="var(--bg-canvas)" fill-opacity="0.9" />
+              <text x="140" y="128" text-anchor="middle" font-size="9.6" font-weight="600" fill="var(--text-secondary)" font-family="Public Sans, system-ui, sans-serif">Saddle (Det &lt; 0)</text>
+              <text x="145" y="42" font-size="8.4" font-weight="600" fill="var(--plot-amber)" font-family="Public Sans, system-ui, sans-serif">Centers</text>
+              <rect x="193" y="44" width="32" height="12" rx="2" fill="var(--bg-canvas)" fill-opacity="0.88" />
+              <text x="209" y="53" text-anchor="middle" font-size="7.8" fill="var(--text-muted)" font-family="IBM Plex Mono, monospace">Δ = 0</text>
+              <text x="262" y="112" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--text-primary)" font-family="IBM Plex Mono, monospace">Tr</text>
+              <text x="133" y="21" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--text-primary)" font-family="IBM Plex Mono, monospace">Det</text>
+              <!-- Current system marker -->
+              <circle id="poincareDot" cx="86" cy="80" r="5.5" fill="var(--accent-green)" stroke="var(--bg-surface)" stroke-width="2" />
             </svg>
+            <div class="poincare-caption">Origin is (0, 0) · Dashed parabola separates nodes from spirals.</div>
           </div>
         </div>
 
@@ -400,6 +504,98 @@
           <p class="note-prose" id="nonMatrixDesc">
             Curves are integrated forward and backward with 4th-order Runge-Kutta. Click anywhere on the plot to add trajectories, or toggle Nullclines to inspect equilibria.
           </p>
+        </div>
+
+        <!-- Nonlinear 2D Newton–Raphson Equilibria Finder -->
+        <div class="pane-section hidden" id="eqFinderSection">
+          <div class="section-header">
+            <span class="section-title">Equilibria &amp; Jacobian</span>
+            <button type="button" class="btn btn-sm" id="btnRescanEq" title="Re-run Newton solver in current view">Rescan</button>
+          </div>
+          <div id="eqFinderWarning" class="eq-warn-box hidden" role="alert"></div>
+          <div class="eq-mini-wrap">
+            <table class="eq-mini-table" aria-label="Detected equilibria and classifications">
+              <thead>
+                <tr>
+                  <th>(x*, y*)</th>
+                  <th>Tr / Det</th>
+                  <th>λ / Type</th>
+                </tr>
+              </thead>
+              <tbody id="eqFinderBody"></tbody>
+            </table>
+          </div>
+          <p class="eq-finder-note">
+            Multi-start damped Newton–Raphson in the current viewport. Verify borderline centers with a conserved quantity or Lyapunov function.
+          </p>
+        </div>
+
+        <!-- Slope Field Euler's Method Table (AP Calculus BC) -->
+        <div class="pane-section hidden" id="eulerSection">
+          <div class="section-header">
+            <span class="section-title">Euler’s method table</span>
+            <span class="section-meta">AP Calc BC</span>
+          </div>
+          <div class="euler-controls">
+            <label class="seed-field">
+              <span class="seed-prefix math-serif">x₀</span>
+              <input type="number" step="any" id="eulerX0" value="0" aria-label="Euler initial x" />
+            </label>
+            <label class="seed-field">
+              <span class="seed-prefix math-serif">y₀</span>
+              <input type="number" step="any" id="eulerY0" value="1" aria-label="Euler initial y" />
+            </label>
+            <label class="seed-field">
+              <span class="seed-prefix math-serif">h</span>
+              <input type="number" step="0.1" id="eulerH" value="0.5" aria-label="Euler step size" />
+            </label>
+          </div>
+          <div class="eq-mini-wrap">
+            <table class="eq-mini-table" aria-label="Euler method approximation steps">
+              <thead>
+                <tr>
+                  <th>n</th>
+                  <th>xₙ</th>
+                  <th>yₙ</th>
+                  <th>dy/dx</th>
+                  <th>Δy</th>
+                </tr>
+              </thead>
+              <tbody id="eulerTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 1D Phase Line Equilibria Table -->
+        <div class="pane-section hidden" id="line1dSection">
+          <div class="section-header">
+            <span class="section-title">1D fixed points</span>
+            <span class="section-meta">dx/dt = 0</span>
+          </div>
+          <div class="eq-mini-wrap">
+            <table class="eq-mini-table" aria-label="1D phase line fixed points">
+              <thead>
+                <tr>
+                  <th>x*</th>
+                  <th>f′(x*)</th>
+                  <th>Stability</th>
+                </tr>
+              </thead>
+              <tbody id="line1dTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="pane-section" id="solverSection">
+          <div class="solver-row">
+            <span class="section-title">ODE solver</span>
+            <div class="seg-control cols-2 solver-seg" id="solverControl" role="group" aria-label="Numerical integrator">
+              <div class="seg-pill" aria-hidden="true"></div>
+              <button type="button" class="seg-btn active" data-solver="rk4" aria-pressed="true">RK4</button>
+              <button type="button" class="seg-btn" data-solver="rk45" aria-pressed="false">RK45</button>
+            </div>
+          </div>
+          <p class="eq-finder-note solver-note" id="solverNote">Fixed-capped 4th-order Runge–Kutta (fast interactive preview).</p>
         </div>
 
         <div class="pane-section">
@@ -433,6 +629,8 @@
           <button type="button" class="cam-btn" id="btnZoomIn" aria-label="Zoom in" title="Zoom in">+</button>
           <button type="button" class="cam-btn" id="btnZoomOut" aria-label="Zoom out" title="Zoom out">−</button>
           <button type="button" class="cam-btn" id="btnResetView" title="Reset view (R)">Reset</button>
+          <button type="button" class="cam-btn" id="btnShortcuts" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
+          <button type="button" class="cam-btn" id="btnFullscreen" aria-label="Toggle fullscreen" title="Fullscreen (F)">⛶</button>
         </div>
       </div>
 
@@ -462,8 +660,42 @@
         <div class="guide-hero-actions">
           <a href="#workstation" class="btn btn-primary">Back to graph</a>
           <a href="#examples" class="btn">Example systems</a>
+          <a href="/reference/formula-sheet/" class="btn">Formula sheet</a>
         </div>
       </div>
+
+      <section class="quickstart-strip" aria-label="Quick start paths">
+        <div class="quickstart-card">
+          <div class="quickstart-role">Student</div>
+          <h3>Learn &amp; check homework</h3>
+          <p>Verify equilibria, trace nullclines, compare Euler tables, and print a one-page exam cheat sheet.</p>
+          <div class="quickstart-links">
+            <a href="/equilibrium-point-calculator/">Equilibrium calculator →</a>
+            <a href="/slope-field/">Slope field &amp; Euler →</a>
+            <a href="/guides/how-to-sketch-phase-portrait/">6-step sketch guide →</a>
+          </div>
+        </div>
+        <div class="quickstart-card">
+          <div class="quickstart-role">Teacher</div>
+          <h3>Embed &amp; hand out worksheets</h3>
+          <p>Drop live phase portraits into Canvas, Notion, or course pages and export crisp PDF or SVG diagrams.</p>
+          <div class="quickstart-links">
+            <a href="/embed/">Embed builder →</a>
+            <a href="/reference/formula-sheet/">Printable formula sheet →</a>
+            <a href="/trace-determinant-diagram/">Poincaré diagram →</a>
+          </div>
+        </div>
+        <div class="quickstart-card">
+          <div class="quickstart-role">Researcher</div>
+          <h3>Explore &amp; export code</h3>
+          <p>Switch RK4/RK45, slide Hopf &amp; Lorenz parameters live, and copy reproducible Python or TikZ plots.</p>
+          <div class="quickstart-links">
+            <a href="/?preset=3_lorenz_classic">Classic Lorenz butterfly →</a>
+            <a href="/?preset=2_hopf">Hopf bifurcation slider →</a>
+            <a href="/vector-field-plotter/">Vector field guide →</a>
+          </div>
+        </div>
+      </section>
 
       <!-- Classic Examples List -->
       <section class="guide-block" id="examples">
@@ -478,7 +710,10 @@
               <div class="example-eq math-serif">x′ = y, &nbsp; y′ = 1.2(1 − x²)y − x</div>
               <p class="example-desc">Nearby orbits spiral outward from zero and inward from afar onto the same closed loop.</p>
             </div>
-            <a href="/?preset=2_vdp" class="example-link" data-open-preset="2_vdp">Load example →</a>
+            <div class="example-actions">
+              <a href="/?preset=2_vdp" class="example-link" data-open-preset="2_vdp">Load example →</a>
+              <a href="/examples/van-der-pol/" class="example-link example-link-secondary">Worked math →</a>
+            </div>
           </div>
 
           <div class="example-item">
@@ -488,7 +723,10 @@
               <div class="example-eq math-serif">x′ = x(1.4 − 0.8y), &nbsp; y′ = y(0.6x − 1)</div>
               <p class="example-desc">Closed population cycles rotating around the non-zero intersection of the two nullclines.</p>
             </div>
-            <a href="/?preset=2_lotka" class="example-link" data-open-preset="2_lotka">Load example →</a>
+            <div class="example-actions">
+              <a href="/?preset=2_lotka" class="example-link" data-open-preset="2_lotka">Load example →</a>
+              <a href="/examples/lotka-volterra/" class="example-link example-link-secondary">Worked math →</a>
+            </div>
           </div>
 
           <div class="example-item">
@@ -498,7 +736,10 @@
               <div class="example-eq math-serif">A = [1, 2; 2, 1], &nbsp; λ = 3, −1</div>
               <p class="example-desc">One attracting direction and one repelling direction crossing at the origin.</p>
             </div>
-            <a href="/?preset=2_saddle" class="example-link" data-open-preset="2_saddle">Load example →</a>
+            <div class="example-actions">
+              <a href="/?preset=2_saddle" class="example-link" data-open-preset="2_saddle">Load example →</a>
+              <a href="/examples/saddle-point/" class="example-link example-link-secondary">Worked math →</a>
+            </div>
           </div>
 
           <div class="example-item">
@@ -508,17 +749,23 @@
               <div class="example-eq math-serif">x′ = y, &nbsp; y′ = x − 0.45x³ − 0.25y</div>
               <p class="example-desc">Two stable resting wells separated by a saddle point, showing competing basins of attraction.</p>
             </div>
-            <a href="/?preset=2_duffing" class="example-link" data-open-preset="2_duffing">Load example →</a>
+            <div class="example-actions">
+              <a href="/?preset=2_duffing" class="example-link" data-open-preset="2_duffing">Load example →</a>
+              <a href="/examples/duffing-oscillator/" class="example-link example-link-secondary">Worked math →</a>
+            </div>
           </div>
 
           <div class="example-item">
             <div>
               <div class="example-meta">3D nonlinear · Chaos</div>
-              <h3>Lorenz attractor</h3>
-              <div class="example-eq math-serif">Scaled 3D convection system</div>
-              <p class="example-desc">Two butterfly lobes traced in 3D space. Drag on the canvas to rotate the view.</p>
+              <h3>Lorenz butterfly (Classic)</h3>
+              <div class="example-eq math-serif">σ = 10, &nbsp; ρ = 28, &nbsp; β = 8/3</div>
+              <p class="example-desc">Two classic chaotic butterfly lobes with a live ρ slider. Drag on the canvas to orbit in 3D.</p>
             </div>
-            <a href="/?preset=3_lorenz" class="example-link" data-open-preset="3_lorenz">Load example →</a>
+            <div class="example-actions">
+              <a href="/?preset=3_lorenz_classic" class="example-link" data-open-preset="3_lorenz_classic">Load butterfly →</a>
+              <a href="/examples/lorenz-attractor-3d/" class="example-link example-link-secondary">Worked math →</a>
+            </div>
           </div>
 
           <div class="example-item">
@@ -528,7 +775,10 @@
               <div class="example-eq math-serif">x′ = −(y + z), &nbsp; y′ = x + 0.2y</div>
               <p class="example-desc">A flat spiral that lifts along the z-axis and folds back into the xy plane.</p>
             </div>
-            <a href="/?preset=3_rossler" class="example-link" data-open-preset="3_rossler">Load example →</a>
+            <div class="example-actions">
+              <a href="/?preset=3_rossler" class="example-link" data-open-preset="3_rossler">Load example →</a>
+              <a href="/examples/rossler-attractor/" class="example-link example-link-secondary">Worked math →</a>
+            </div>
           </div>
         </div>
       </section>
@@ -680,7 +930,7 @@
         </div>
 
         <p class="ref-note">
-          <strong>Borderline caution:</strong> Linearization cannot classify a pure center (<span class="math-serif">Tr(J) = 0, det(J) &gt; 0</span>) or zero eigenvalue (<span class="math-serif">det(J) = 0</span>) on its own, because tiny nonlinear terms can turn a linear center into a weakly attracting or repelling spiral. Use a Lyapunov function, conserved quantity (energy), or Poincaré–Bendixson argument to confirm closed orbits.
+          <strong>Borderline caution:</strong> Linearization cannot classify a pure center (<span class="math-serif">Tr(J) = 0, det(J) &gt; 0</span>) or zero eigenvalue (<span class="math-serif">det(J) = 0</span>) on its own, because tiny nonlinear terms can turn a linear center into a weakly attracting or repelling spiral. Use a Lyapunov function, conserved quantity (energy), or Poincaré–Bendixson argument to confirm closed orbits. <a href="/guides/jacobian-linearization/" class="example-link">Read the worked Jacobian guide →</a>
         </p>
 
         <h3 class="ref-subhead">Key nonlinear phenomena</h3>
@@ -816,10 +1066,16 @@
       </div>
       <nav class="footer-links" aria-label="Footer links">
         <a href="#workstation">Plotter</a>
-        <a href="#examples">Examples</a>
-        <a href="#stability">Stability</a>
-        <a href="#theory">Theory</a>
-        <a href="#faq">FAQ</a>
+        <a href="/slope-field/">Slope Field</a>
+        <a href="/examples/">Examples</a>
+        <a href="/guides/">Guides</a>
+        <a href="/equilibrium-point-calculator/">Equilibrium Calculator</a>
+        <a href="/vector-field-plotter/">Vector Field</a>
+        <a href="/trace-determinant-diagram/">Trace–Determinant</a>
+        <a href="/reference/formula-sheet/">Formula Sheet</a>
+        <a href="/features/">Features</a>
+        <a href="/embed/">Embed</a>
+        <a href="/about/">About</a>
         <a href="https://skrafi.dev" target="_blank" rel="noopener noreferrer">skrafi.dev</a>
         <a href="/sitemap.xml">Sitemap</a>
       </nav>
@@ -841,6 +1097,26 @@
     </div>
     <div class="drawer-body" id="historyList"></div>
   </aside>
+
+  <div class="modal-backdrop hidden" id="shortcutsBackdrop" aria-hidden="true"></div>
+  <div class="shortcuts-modal hidden" id="shortcutsModal" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
+    <div class="drawer-head">
+      <strong id="shortcutsTitle">Keyboard shortcuts</strong>
+      <button type="button" class="btn btn-icon btn-sm" id="btnCloseShortcuts" aria-label="Close keyboard shortcuts">✕</button>
+    </div>
+    <div class="shortcuts-body">
+      <div class="shortcut-row"><kbd>Space</kbd><span>Play / pause simulation</span></div>
+      <div class="shortcut-row"><kbd>R</kbd><span>Reset camera &amp; zoom</span></div>
+      <div class="shortcut-row"><kbd>F</kbd><span>Toggle fullscreen canvas</span></div>
+      <div class="shortcut-row"><kbd>C</kbd><span>Clear added user curves</span></div>
+      <div class="shortcut-row"><kbd>V</kbd><span>Toggle vector / slope field</span></div>
+      <div class="shortcut-row"><kbd>N</kbd><span>Toggle nullclines (2D)</span></div>
+      <div class="shortcut-row"><kbd>S</kbd><span>Toggle separatrices (2D)</span></div>
+      <div class="shortcut-row"><kbd>1</kbd>–<kbd>4</kbd><span>Switch 1D / Slope / 2D / 3D</span></div>
+      <div class="shortcut-row"><kbd>?</kbd><span>Show or hide this guide</span></div>
+      <div class="shortcut-row"><kbd>Esc</kbd><span>Close menus &amp; dialogs</span></div>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

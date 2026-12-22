@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>How to Sketch a Phase Portrait (6 Steps) — PhaseLab</title>
+  <meta name="description" content="Sketch a 2D phase portrait by hand in 6 exam steps: equilibria, nullclines, sign regions, Jacobian linearization, separatrices, and flow curves." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://phaselab.skrafi.dev/guides/how-to-sketch-phase-portrait/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="PhaseLab" />
+  <meta property="og:title" content="How to Sketch a Phase Portrait (6 Steps) — PhaseLab" />
+  <meta property="og:description" content="A 6-step exam checklist for drawing accurate 2D phase portraits by hand, complete with a worked nonlinear example and common mistakes to avoid." />
+  <meta property="og:url" content="https://phaselab.skrafi.dev/guides/how-to-sketch-phase-portrait/" />
+  <meta property="og:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Sketch a Phase Portrait (6 Steps) — PhaseLab" />
+  <meta name="twitter:description" content="Step-by-step method for sketching autonomous 2D ODE phase portraits from equilibria and nullclines to trajectories." />
+  <meta name="twitter:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" />
+  <link rel="stylesheet" href="/docs.css" />
+  <script src="/theme-init.js"></script>
+  <script defer src="/nav-prefetch.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HowTo","name":"How to Sketch a 2D Phase Portrait in 6 Steps","description":"A textbook 6-step method for sketching autonomous 2D phase portraits using equilibria, nullclines, sign regions, Jacobian linearization, separatrices, and global trajectories.","url":"https://phaselab.skrafi.dev/guides/how-to-sketch-phase-portrait/","step":[{"@type":"HowToStep","name":"Find all equilibrium points","text":"Set dx/dt = 0 and dy/dt = 0 and solve simultaneously for all (x*, y*)."},{"@type":"HowToStep","name":"Draw x-nullclines and y-nullclines","text":"Sketch f(x,y) = 0 with vertical crossing ticks and g(x,y) = 0 with horizontal crossing ticks."},{"@type":"HowToStep","name":"Mark sign arrows in each region","text":"Pick one test point per region to determine the quadrant direction of (x′, y′)."},{"@type":"HowToStep","name":"Linearize with the Jacobian","text":"Compute J(x*, y*), trace, determinant, and eigenvalues at every equilibrium."},{"@type":"HowToStep","name":"Sketch eigenvectors and separatrices","text":"Draw stable and unstable directions for every saddle point and real-eigenvalue node."},{"@type":"HowToStep","name":"Connect smooth, non-crossing trajectories","text":"Respect uniqueness (trajectories never cross) and check your sketch in PhaseLab."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PhaseLab","item":"https://phaselab.skrafi.dev/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://phaselab.skrafi.dev/guides/"},{"@type":"ListItem","position":3,"name":"How to Sketch a Phase Portrait","item":"https://phaselab.skrafi.dev/guides/how-to-sketch-phase-portrait/"}]}]}</script>
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <a href="/" class="doc-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5.25" fill="var(--bg-canvas)" stroke="var(--border-strong)" stroke-width="1.2" />
+          <path d="M4 12h16M12 4v16" stroke="var(--text-muted)" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M5 18.2C8.8 13.8 10.6 12 12 12s3.2-1.8 7-6.2" stroke="var(--accent-green)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="1.8" fill="var(--plot-red)" />
+        </svg>
+        <span>PhaseLab</span>
+      </a>
+      <nav class="doc-nav" aria-label="Primary navigation">
+        <a href="/examples/">Examples</a>
+        <a href="/guides/">Guides</a>
+        <a href="/reference/formula-sheet/">Formula Sheet</a>
+        <a href="/">Plotter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">PhaseLab</a> <span aria-hidden="true">/</span>
+      <a href="/guides/">Guides</a> <span aria-hidden="true">/</span>
+      <span>How to sketch a phase portrait</span>
+    </nav>
+
+    <div class="doc-eyebrow">Step-by-Step Guide · Exams &amp; Homework</div>
+    <h1>How to sketch a 2D phase portrait</h1>
+    <p class="doc-lede">
+      You do not need to solve a nonlinear differential equation to draw its phase portrait accurately. Follow these six steps in order, then verify your sketch instantaneously inside PhaseLab.
+    </p>
+
+    <div class="doc-actions">
+      <a href="/examples/competing-species/" class="btn btn-primary">See Full Worked Example →</a>
+      <a href="/reference/formula-sheet/" class="btn">Printable Cheat Sheet</a>
+    </div>
+
+    <section class="doc-section">
+      <h2>The 6-step phase portrait checklist</h2>
+      <ol>
+        <li><strong>Find all equilibria (fixed points):</strong> Solve <span class="math-serif">f(x, y) = 0</span> and <span class="math-serif">g(x, y) = 0</span> simultaneously. Factor expressions completely so you never divide out a solution like <span class="math-serif">x = 0</span>.</li>
+        <li><strong>Sketch the nullclines separately:</strong> Draw the <em><span class="math-serif">x</span>-nullcline</em> (<span class="math-serif">f = 0</span>) in one color with tiny vertical ticks (↑ or ↓). Draw the <em><span class="math-serif">y</span>-nullcline</em> (<span class="math-serif">g = 0</span>) in a second color with tiny horizontal ticks (← or →). Every intersection of an <span class="math-serif">x</span>-nullcline with a <span class="math-serif">y</span>-nullcline is an equilibrium.</li>
+        <li><strong>Label the flow quadrant in each region:</strong> Pick one easy test point inside each open region separated by the nullclines. Record the signs of <span class="math-serif">(x′, y′)</span> as a tiny diagonal arrow (↗, ↘, ↙, or ↖).</li>
+        <li><strong>Classify each equilibrium with the Jacobian:</strong> Compute <span class="math-serif">J(x*, y*)</span>, then find <span class="math-serif">Tr(J)</span> and <span class="math-serif">det(J)</span>. Use the <a href="/guides/equilibrium-classification/">2×2 classification map</a> to label nodes, saddles, spirals, or borderline centers.</li>
+        <li><strong>Draw eigenvectors &amp; saddle separatrices first:</strong> For any saddle (<span class="math-serif">det(J) &lt; 0</span>), sketch its unstable outgoing branches (away from the saddle) and stable incoming branches (toward the saddle). These act as invisible walls separating global basins of attraction.</li>
+        <li><strong>Thread smooth, non-crossing trajectories:</strong> By the Picard–Lindelöf uniqueness theorem, two distinct trajectories of a smooth autonomous ODE can <strong>never cross</strong>. Connect your local pictures so every curve respects the nullcline crossing ticks and direction arrows.</li>
+      </ol>
+    </section>
+
+    <section class="doc-section">
+      <h2>Quick self-check: 4 rules that catch 90% of errors</h2>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Check</th>
+              <th>What to verify</th>
+              <th>Common mistake</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Crossing angle</strong></td>
+              <td>Vertical across <span class="math-serif">x′ = 0</span>, horizontal across <span class="math-serif">y′ = 0</span></td>
+              <td>Swapping vertical and horizontal ticks</td>
+            </tr>
+            <tr>
+              <td><strong>Spiral direction</strong></td>
+              <td>Test <span class="math-serif">(x*, y* + 1)</span>: if <span class="math-serif">x′ &gt; 0</span> it goes CW</td>
+              <td>Guessing CCW without plugging in a point</td>
+            </tr>
+            <tr>
+              <td><strong>Uniqueness</strong></td>
+              <td>No two trajectories intersect anywhere</td>
+              <td>Drawing crossing arrows into a single node</td>
+            </tr>
+            <tr>
+              <td><strong>Non-hyperbolic warning</strong></td>
+              <td>Check <span class="math-serif">Re(λ) = 0</span> (centers) or <span class="math-serif">det(J) = 0</span></td>
+              <td>Assuming a linear center stays closed in a nonlinear ODE</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Verify your hand sketch in PhaseLab</h2>
+      <p>Once you finish a sketch on paper, open PhaseLab’s <strong>Equations</strong> tab, type your <span class="math-serif">dx/dt</span> and <span class="math-serif">dy/dt</span>, and toggle <strong>Nullclines</strong>, <strong>Vector field</strong>, and <strong>Separatrices</strong> on. Use <strong>RK45</strong> for sharp limit cycles or stiff systems, and click <strong>Print / Save PDF</strong> inside the Export menu to save a clean figure for your lab report.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Why do I have to check for dividing by zero when finding equilibria?</summary>
+          <p>In systems like competing species x′ = x(3 − x − 2y), dividing out x immediately drops the entire y-axis boundary of equilibria (0, 0) and (0, 2). Always factor instead of canceling.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is the fastest way to check if a spiral goes clockwise or counterclockwise?</summary>
+          <p>Evaluate the sign of x′ directly above the equilibrium (at x*, y* + ε), or evaluate y′ directly to the right (at x* + ε, y*). Moving right at the top means clockwise; moving up on the right means counterclockwise.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        Made with <span class="footer-heart" aria-label="love">❤</span> by
+        <a href="https://github.com/sheikharrafi" target="_blank" rel="noopener noreferrer" class="footer-author">SK.Arrafi</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/">Plotter</a>
+        <a href="/examples/">Examples</a>
+        <a href="/guides/">Guides</a>
+        <a href="/reference/formula-sheet/">Formula Sheet</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

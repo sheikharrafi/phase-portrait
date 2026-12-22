@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Stable Spiral (Focus) Phase Portrait — PhaseLab</title>
+  <meta name="description" content="Worked stable spiral sink A = [-0.4,-2;2,-0.4]: complex eigenvalues -0.4 ± 2i, spiral period, decay envelope, and exact general solution X(t)." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://phaselab.skrafi.dev/examples/stable-spiral/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="PhaseLab" />
+  <meta property="og:title" content="Stable Spiral (Focus) Phase Portrait — PhaseLab" />
+  <meta property="og:description" content="Worked stable spiral sink A = [-0.4,-2;2,-0.4]: complex eigenvalues -0.4 ± 2i, spiral period, decay envelope, and exact general solution X(t)." />
+  <meta property="og:url" content="https://phaselab.skrafi.dev/examples/stable-spiral/" />
+  <meta property="og:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Stable Spiral (Focus) Phase Portrait — PhaseLab" />
+  <meta name="twitter:description" content="Complex conjugate eigenvalues -0.4 ± 2i, exact general solution X(t), exponential decay envelope, and rotation sense." />
+  <meta name="twitter:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" />
+  <link rel="stylesheet" href="/docs.css" />
+  <script src="/theme-init.js"></script>
+  <script defer src="/nav-prefetch.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Stable Spiral (Focus) Phase Portrait & Eigenvalue Analysis","description":"Worked solution for PhaseLab's stable spiral matrix A = [-0.4, -2; 2, -0.4] with eigenvalues -0.4 ± 2i and decay envelope.","url":"https://phaselab.skrafi.dev/examples/stable-spiral/","dateModified":"2026-12-22","author":{"@type":"Person","name":"Sheikh Arrafi","alternateName":"SK.Arrafi","url":"https://skrafi.dev"},"publisher":{"@type":"Organization","name":"PhaseLab","url":"https://phaselab.skrafi.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PhaseLab","item":"https://phaselab.skrafi.dev/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://phaselab.skrafi.dev/examples/"},{"@type":"ListItem","position":3,"name":"Stable Spiral","item":"https://phaselab.skrafi.dev/examples/stable-spiral/"}]}]}</script>
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <a href="/" class="doc-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5.25" fill="var(--bg-canvas)" stroke="var(--border-strong)" stroke-width="1.2" />
+          <path d="M4 12h16M12 4v16" stroke="var(--text-muted)" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M5 18.2C8.8 13.8 10.6 12 12 12s3.2-1.8 7-6.2" stroke="var(--accent-green)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="1.8" fill="var(--plot-red)" />
+        </svg>
+        <span>PhaseLab</span>
+      </a>
+      <nav class="doc-nav" aria-label="Primary navigation">
+        <a href="/examples/">Examples</a>
+        <a href="/guides/">Guides</a>
+        <a href="/slope-field/">Slope Field</a>
+        <a href="/embed/">Embed</a>
+        <a href="/">Plotter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">PhaseLab</a> <span aria-hidden="true">/</span>
+      <a href="/examples/">Examples</a> <span aria-hidden="true">/</span>
+      <span>Stable spiral</span>
+    </nav>
+
+    <div class="doc-eyebrow">2D Linear System · Complex Eigenvalues (α &lt; 0)</div>
+    <h1>Stable spiral (focus) phase portrait</h1>
+    <p class="doc-lede">
+      Whenever a 2×2 matrix has complex conjugate eigenvalues <span class="math-serif">λ = α ± βi</span> with negative real part (<span class="math-serif">α &lt; 0, β ≠ 0</span>), every trajectory swirls inward toward the origin — the exact geometric picture of an underdamped oscillator settling to rest.
+    </p>
+
+    <div class="doc-actions">
+      <a href="/?preset=2_spiral_sink" class="btn btn-primary">Open Stable Spiral in PhaseLab →</a>
+      <a href="/examples/center-orbit/" class="btn">Compare with Center</a>
+    </div>
+
+    <div class="eq-box">
+      <div class="eq-label">Exact PhaseLab Preset Matrix (ID: 2_spiral_sink)</div>
+      <div class="eq-math">x′ = −0.4x − 2y<br />y′ = 2x − 0.4y &nbsp;&nbsp; (A = [−0.4, −2; 2, −0.4])</div>
+      <div class="eq-meta">Radius shrinks as <span class="math-serif">r(t) = r₀ e^(−0.4t)</span>; angle advances as <span class="math-serif">θ(t) = θ₀ + 2t</span>.</div>
+    </div>
+
+    <figure class="doc-figure">
+      <svg viewBox="0 0 640 250" role="img" aria-label="Two trajectories spiraling smoothly counterclockwise inward toward the stable equilibrium at (0,0).">
+        <line x1="0" y1="125" x2="640" y2="125" stroke="var(--text-muted)" stroke-width="1" opacity="0.5" />
+        <line x1="320" y1="0" x2="320" y2="250" stroke="var(--text-muted)" stroke-width="1" opacity="0.5" />
+        <path d="M448 125 C448 48 378 16 300 28 C218 42 190 120 218 182 C248 236 352 240 392 178 C422 132 396 74 342 68 C294 64 268 106 280 144 C290 172 332 174 346 148 C356 128 340 108 320 125" fill="none" stroke="var(--plot-blue)" stroke-width="2.1" />
+        <path d="M192 125 C192 202 262 234 340 222 C422 208 450 130 422 68 C392 14 288 10 248 72 C218 118 244 176 298 182 C346 186 372 144 360 106 C350 78 308 76 294 102 C284 122 300 142 320 125" fill="none" stroke="var(--accent-green)" stroke-width="1.8" opacity="0.85" />
+        <circle cx="320" cy="125" r="5" fill="var(--accent-green)" />
+        <text x="456" y="122" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--text-secondary)">λ = −0.4 ± 2i</text>
+      </svg>
+      <figcaption>Logarithmic spiral trajectories converging exponentially into the origin while turning counterclockwise every <span class="math-serif">π</span> seconds.</figcaption>
+    </figure>
+
+    <section class="doc-section">
+      <h2>Worked eigenanalysis &amp; polar form</h2>
+      <div class="matrix-inline">Tr(A)  = −0.4 + (−0.4) = −0.8 &lt; 0
+det(A) = (−0.4)² − (−2)(2) = 0.16 + 4 = 4.16
+Δ      = Tr² − 4·det = 0.64 − 16.64 = −16 &lt; 0
+
+Eigenvalues:      λ = (−0.8 ± √(−16)) / 2 = −0.4 ± 2i
+Polar system:     r′ = −0.4r,   θ′ = +2
+General solution: X(t) = e^(−0.4t) [ c₁(cos 2t, sin 2t)ᵀ + c₂(−sin 2t, cos 2t)ᵀ ]</div>
+      <p>Each full revolution takes <span class="math-serif">T = 2π / 2 = π ≈ 3.1416</span> seconds, during which the distance from the origin shrinks by the exact factor <span class="math-serif">e^(−0.4π) ≈ 0.2846</span> (over 71% amplitude decay per turn).</p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Determining clockwise vs. counterclockwise without eigenvectors</h2>
+      <p>Never guess spiral rotation from complex eigenvectors! Plug one test point <span class="math-serif">(1, 0)</span> directly into <span class="math-serif">X′ = AX</span>:</p>
+      <div class="matrix-inline">At (1, 0):  x′ = −0.4,  y′ = +2 &gt; 0   ⇒   moving upward on +x axis ⇒ counterclockwise (CCW)</div>
+      <p>If <span class="math-serif">y′</span> at <span class="math-serif">(1, 0)</span> were negative instead, every spiral trajectory would wind <strong>clockwise</strong>.</p>
+    </section>
+
+
+    <section class="doc-section">
+      <h2>How fast does it settle? Decay numbers</h2>
+      <p>The real part <span class="math-serif">α = −0.4</span> is a clock. Amplitude follows <span class="math-serif">e^(−0.4t)</span>, so the time constant is <span class="math-serif">1/0.4 = 2.5</span> seconds and the half-life is <span class="math-serif">ln 2 / 0.4 ≈ 1.73</span> seconds: every 1.73 seconds the distance to the origin halves, whatever the starting point. After one full turn (<span class="math-serif">t = π ≈ 3.14</span>) only <span class="math-serif">e^(−0.4π) ≈ 28.5%</span> of the amplitude remains; after two turns, <span class="math-serif">0.285² ≈ 8.1%</span>; after about <span class="math-serif">t = 11.5</span> seconds (five half-lives, under four turns) less than <span class="math-serif">3.2%</span> is left, which is why engineers call <span class="math-serif">4–5</span> time constants "settled".</p>
+      <p>Compare the two numbers before sketching any spiral: if <span class="math-serif">|α|</span> is large next to <span class="math-serif">β</span>, trajectories collapse before completing one visible loop and the portrait looks almost like a node; if <span class="math-serif">|α|</span> is tiny next to <span class="math-serif">β</span>, many almost-closed loops appear and the portrait is easily mistaken for a <a href="/examples/center-orbit/">centre</a>. Here <span class="math-serif">|α|/β = 0.2</span>, a clearly visible spiral. Drag the matrix entries in PhaseLab toward <span class="math-serif">α = 0</span> and watch the spiral open into closed orbits exactly at the trace-zero boundary of the <a href="/trace-determinant-diagram/">Poincaré diagram</a>.</p>
+    </section>
+    <section class="doc-section">
+      <h2>Frequently asked questions</h2>
+      <h3>Why do spiral sinks stay valid under small nonlinear perturbations?</h3>
+      <p>Because <span class="math-serif">Re(λ) = −0.4 ≠ 0</span>, the origin is <strong>hyperbolic</strong>. By the Hartman–Grobman theorem, small higher-order terms cannot reverse the inward decay — the nonlinear equilibrium remains an asymptotically stable spiral sink.</p>
+      <h3>How can I view the decaying oscillation wave x(t)?</h3>
+      <p>Open PhaseLab and click <strong>Time</strong> in the top-right corner of the canvas to switch from the phase plane to synchronized <span class="math-serif">x(t)</span> and <span class="math-serif">y(t)</span> damped cosine/sine curves.</p>
+    </section>
+  </main>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        Made with <span class="footer-heart" aria-label="love">❤</span> by
+        <a href="https://github.com/sheikharrafi" target="_blank" rel="noopener noreferrer" class="footer-author">SK.Arrafi</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/">Plotter</a>
+        <a href="/examples/center-orbit/">Center Orbit</a>
+        <a href="/trace-determinant-diagram/">Poincaré Diagram</a>
+        <a href="/about/">About</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

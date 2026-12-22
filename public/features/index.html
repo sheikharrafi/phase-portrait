@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PhaseLab Features, Guide &amp; Tool Comparison</title>
+  <meta name="description" content="All PhaseLab features: 1D phase lines, slope fields, 2D/3D portraits, live sliders, PDF/SVG/Python/TikZ exports, shortcuts, and tool comparison." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://phaselab.skrafi.dev/features/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PhaseLab" />
+  <meta property="og:title" content="PhaseLab Features, Guide &amp; Tool Comparison" />
+  <meta property="og:description" content="Everything you can do in PhaseLab, where to find every tool, keyboard shortcuts, and a factual comparison with other online ODE phase portrait plotters." />
+  <meta property="og:url" content="https://phaselab.skrafi.dev/features/" />
+  <meta property="og:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PhaseLab Features, Guide &amp; Tool Comparison" />
+  <meta name="twitter:description" content="See every PhaseLab feature, where to click to use it, keyboard shortcuts, and how it compares factually with alternative phase plane tools." />
+  <meta name="twitter:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" />
+  <link rel="stylesheet" href="/docs.css" />
+  <script src="/theme-init.js"></script>
+  <script defer src="/nav-prefetch.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"PhaseLab Features, Guide & Tool Comparison","description":"Complete overview of PhaseLab capabilities, step-by-step usage map, keyboard shortcuts, and honest feature comparison with alternative ODE phase portrait plotters.","url":"https://phaselab.skrafi.dev/features/","dateModified":"2026-12-22","author":{"@type":"Person","name":"Sheikh Arrafi","alternateName":"SK.Arrafi","url":"https://skrafi.dev"},"publisher":{"@type":"Organization","name":"PhaseLab","url":"https://phaselab.skrafi.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PhaseLab","item":"https://phaselab.skrafi.dev/"},{"@type":"ListItem","position":2,"name":"Features & Comparison","item":"https://phaselab.skrafi.dev/features/"}]}]}</script>
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <a href="/" class="doc-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5.25" fill="var(--bg-canvas)" stroke="var(--border-strong)" stroke-width="1.2" />
+          <path d="M4 12h16M12 4v16" stroke="var(--text-muted)" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M5 18.2C8.8 13.8 10.6 12 12 12s3.2-1.8 7-6.2" stroke="var(--accent-green)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="1.8" fill="var(--plot-red)" />
+        </svg>
+        <span>PhaseLab</span>
+      </a>
+      <nav class="doc-nav" aria-label="Primary navigation">
+        <a href="/features/" aria-current="page">Features</a>
+        <a href="/examples/">Examples</a>
+        <a href="/guides/">Guides</a>
+        <a href="/slope-field/">Slope Field</a>
+        <a href="/embed/">Embed</a>
+        <a href="/">Plotter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">PhaseLab</a> <span aria-hidden="true">/</span>
+      <span>Features &amp; comparison</span>
+    </nav>
+
+    <div class="doc-eyebrow">Complete Feature Overview · Honest Comparison</div>
+    <h1>Everything you can do in PhaseLab</h1>
+    <p class="doc-lede">
+      One free, zero-signup browser workspace covering 1D phase lines, first-order slope fields with Euler tables, 2D nonlinear phase planes, and chaotic 3D attractors — plus exact stability analysis, live bifurcation sliders, worked examples, and publication-ready exports.
+    </p>
+
+    <div class="doc-actions">
+      <a href="/" class="btn btn-primary">Open Interactive Plotter →</a>
+      <a href="/examples/" class="btn">Worked Examples (12)</a>
+      <a href="/reference/formula-sheet/" class="btn">Printable Formula Sheet</a>
+    </div>
+
+    <section class="doc-section" id="what-you-can-do">
+      <h2>All capabilities at a glance</h2>
+      <div class="hub-grid">
+        <div class="hub-card feat-card-static">
+          <span class="hub-tag">Mode 1 · 1D Autonomous</span>
+          <strong>1D Phase Line &amp; Potential Well</strong>
+          <p>Enter <span class="math-serif">x′ = f(x)</span> to find stable, unstable, and semi-stable tangent equilibria (like <span class="math-serif">x′ = x²</span>), draw directional arrows on the line, and plot the potential energy curve <span class="math-serif">V(x) = −∫f(x) dx</span>.</p>
+          <a class="feat-card-link" href="/?mode=1d">Try 1D mode →</a>
+        </div>
+        <div class="hub-card feat-card-static">
+          <span class="hub-tag">Mode 2 · AP Calculus</span>
+          <strong>Slope Field &amp; Euler’s Method Table</strong>
+          <p>Plot <span class="math-serif">dy/dx = f(x, y)</span> direction segments, click anywhere to integrate an RK4 solution curve, and inspect a live step-by-step Euler approximation table with custom step size <span class="math-serif">h</span>.</p>
+          <a class="feat-card-link" href="/slope-field/">Open Slope Field guide →</a>
+        </div>
+        <div class="hub-card feat-card-static">
+          <span class="hub-tag">Mode 3 · 2D Systems</span>
+          <strong>2D Linear &amp; Nonlinear Phase Plane</strong>
+          <p>Switch between 2×2 <strong>Matrix</strong>, custom <strong>Equations</strong>, and parametric <strong>Solution</strong> (<span class="math-serif">c₁, c₂</span> sliders). Overlay flow families, vector fields, eigenvectors, marching-squares nullclines, and saddle separatrices.</p>
+          <a class="feat-card-link" href="/?preset=2_vdp">Open Van der Pol →</a>
+        </div>
+        <div class="hub-card feat-card-static">
+          <span class="hub-tag">Mode 4 · 3D Phase Space</span>
+          <strong>3D Attractors &amp; Inertial Orbit</strong>
+          <p>Drag to orbit in 3D with color-coded <span class="math-serif">+X / +Y / +Z</span> axes, snap views (<strong>Iso, XY, XZ, YZ</strong>), 3×3 eigenlines, and one-click <strong>Classic Lorenz butterfly (10, 28, 8/3)</strong> and <strong>Rössler</strong> chaos presets.</p>
+          <a class="feat-card-link" href="/?preset=3_lorenz_classic">Open Lorenz butterfly →</a>
+        </div>
+        <div class="hub-card feat-card-static">
+          <span class="hub-tag">Analysis · Strogatz-Ready</span>
+          <strong>Newton Equilibria &amp; Live Bifurcations</strong>
+          <p>Multi-seed damped Newton–Raphson locates fixed points, evaluates Jacobians and eigenvalues, plots the live Poincaré <span class="math-serif">(Tr, Det)</span> plane, flags non-hyperbolic centers honestly, and offers live <span class="math-serif">μ / α / β / b / δ / σ / ρ</span> sliders.</p>
+          <a class="feat-card-link" href="/?preset=2_hopf">Try Hopf slider →</a>
+        </div>
+        <div class="hub-card feat-card-static">
+          <span class="hub-tag">Export &amp; Teaching</span>
+          <strong>PDF, SVG, Python, TikZ &amp; Embeds</strong>
+          <p>Export crisp high-DPI <strong>PNG</strong>, vector <strong>SVG</strong>, printable <strong>PDF (.pdf)</strong>, raw <strong>CSV</strong> data, or one-click <strong>Python (Matplotlib)</strong> and <strong>LaTeX (TikZ)</strong> code. Drop live interactive portraits into Canvas, Notion, or blogs via iframe.</p>
+          <a class="feat-card-link" href="/embed/">Open Embed Builder →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="comparison">
+      <h2>How PhaseLab compares with other tools</h2>
+      <p>
+        Rather than hiding trade-offs, this table compares publicly visible capabilities of major online ODE phase portrait tools as of December 2026. Competitors like Made Good Designs have strong PDF history and geekychris has a mature single-page ODE tool — PhaseLab is newer in domain authority, so we focus on depth, accuracy warnings, and combining every workflow in one fast interface.
+      </p>
+
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>PhaseLab</th>
+              <th>geekychris</th>
+              <th>Toolipedia</th>
+              <th>Made Good</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2D phase portrait &amp; click-to-plot</td>
+              <td><span class="cmp-yes">Yes</span></td>
+              <td><span class="cmp-yes">Yes</span></td>
+              <td><span class="cmp-yes">Yes</span></td>
+              <td><span class="cmp-warn">Preset</span></td>
+            </tr>
+            <tr>
+              <td>3D attractors (Lorenz / Rössler)</td>
+              <td><span class="cmp-yes">Yes</span></td>
+              <td><span class="cmp-yes">Yes</span></td>
+              <td><span class="cmp-no">No</span></td>
+              <td><span class="cmp-no">No</span></td>
+            </tr>
+            <tr>
+              <td>Nullclines (<span class="math-serif">x′=0, y′=0</span>)</td>
+              <td><span class="cmp-yes">Yes</span></td>
+              <td><span class="cmp-yes">Yes</span></td>
+              <td><span class="cmp-warn">Partial</span></td>
+              <td><span class="cmp-no">No</span></td>
+            </tr>
+            <tr>
+              <td>Newton equilibria + Jacobian + warnings</td>
+              <td><span class="cmp-yes">Yes + caution</span></td>
+              <td><span class="cmp-yes">Yes</span></td>
+              <td><span class="cmp-yes">Yes</span></td>
+              <td><span class="cmp-no">No</span></td>
+            </tr>
+            <tr>
+              <td>Slope field + AP Calc Euler table</td>
+              <td><span class="cmp-yes">Yes</span></td>
+              <td><span class="cmp-yes">Yes</span></td>
+              <td><span class="cmp-yes">Yes</span></td>
+              <td><span class="cmp-yes">Yes</span></td>
+            </tr>
+            <tr>
+              <td>1D phase line + potential well <span class="math-serif">V(x)</span></td>
+              <td><span class="cmp-yes">Yes</span></td>
+              <td><span class="cmp-no">No</span></td>
+              <td><span class="cmp-no">No</span></td>
+              <td><span class="cmp-no">No</span></td>
+            </tr>
+            <tr>
+              <td>Automatic saddle separatrix tracing</td>
+              <td><span class="cmp-yes">Yes</span></td>
+              <td><span class="cmp-no">No</span></td>
+              <td><span class="cmp-no">No</span></td>
+              <td><span class="cmp-no">No</span></td>
+            </tr>
+            <tr>
+              <td>RK45 adaptive solver option</td>
+              <td><span class="cmp-yes">Yes</span></td>
+              <td><span class="cmp-yes">Yes</span></td>
+              <td><span class="cmp-no">RK4 only</span></td>
+              <td><span class="cmp-no">No</span></td>
+            </tr>
+            <tr>
+              <td>Live bifurcation sliders (<span class="math-serif">μ, α, β, ρ</span>)</td>
+              <td><span class="cmp-yes">Yes</span></td>
+              <td><span class="cmp-warn">Partial</span></td>
+              <td><span class="cmp-no">No</span></td>
+              <td><span class="cmp-no">No</span></td>
+            </tr>
+            <tr>
+              <td>PNG / SVG / PDF export</td>
+              <td><span class="cmp-yes">All 3</span></td>
+              <td><span class="cmp-no">No</span></td>
+              <td><span class="cmp-no">No</span></td>
+              <td><span class="cmp-yes">SVG + PDF</span></td>
+            </tr>
+            <tr>
+              <td>CSV, Python (Matplotlib) &amp; LaTeX (TikZ)</td>
+              <td><span class="cmp-yes">All 3</span></td>
+              <td><span class="cmp-warn">CSV only</span></td>
+              <td><span class="cmp-no">No</span></td>
+              <td><span class="cmp-no">No</span></td>
+            </tr>
+            <tr>
+              <td>Responsive iframe embed for LMS / blogs</td>
+              <td><span class="cmp-yes">Yes</span></td>
+              <td><span class="cmp-yes">Yes</span></td>
+              <td><span class="cmp-yes">Yes</span></td>
+              <td><span class="cmp-no">No</span></td>
+            </tr>
+            <tr>
+              <td>Dedicated worked example &amp; guide pages</td>
+              <td><span class="cmp-yes">20+ pages</span></td>
+              <td><span class="cmp-no">Single page</span></td>
+              <td><span class="cmp-warn">FAQ only</span></td>
+              <td><span class="cmp-warn">Limited</span></td>
+            </tr>
+            <tr>
+              <td>Printable 1-page formula sheet / worksheet</td>
+              <td><span class="cmp-yes">Yes</span></td>
+              <td><span class="cmp-no">No</span></td>
+              <td><span class="cmp-no">No</span></td>
+              <td><span class="cmp-yes">Yes</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc-section" id="where-to-find">
+      <h2>Where to find &amp; how to use every feature</h2>
+      <p>Every major tool stays one or two clicks away inside the left <strong>Controls / Analysis</strong> panel (or via the mobile <strong>Controls</strong> button):</p>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Goal</th>
+              <th>Where to click in PhaseLab</th>
+              <th>Quick link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Plot a 1D autonomous ODE &amp; potential well</td>
+              <td>System mode → <strong>1D</strong> (or press <span class="kbd-chip">1</span>)</td>
+              <td><a href="/?mode=1d">Open 1D</a></td>
+            </tr>
+            <tr>
+              <td>Draw a slope field &amp; Euler table</td>
+              <td>System mode → <strong>Slope</strong> (or press <span class="kbd-chip">2</span>)</td>
+              <td><a href="/slope-field/">Guide</a></td>
+            </tr>
+            <tr>
+              <td>Enter a 2×2 matrix or custom equations</td>
+              <td>Mode <strong>2D</strong> → <strong>Matrix</strong> / <strong>Equations</strong> / <strong>Solution</strong></td>
+              <td><a href="/">Open 2D</a></td>
+            </tr>
+            <tr>
+              <td>Orbit the classic chaotic Lorenz butterfly</td>
+              <td>Mode <strong>3D</strong> → Example: <strong>Lorenz Butterfly (Classic)</strong></td>
+              <td><a href="/?preset=3_lorenz_classic">Load Lorenz</a></td>
+            </tr>
+            <tr>
+              <td>Watch a bifurcation happen live</td>
+              <td>Pick <strong>Hopf</strong>, <strong>Van der Pol</strong>, <strong>Lorenz</strong>, or <strong>Duffing</strong> → drag parameter slider</td>
+              <td><a href="/?preset=2_hopf">Try Hopf</a></td>
+            </tr>
+            <tr>
+              <td>View equilibria, Jacobian &amp; Poincaré plane</td>
+              <td>Left panel top tab → <strong>Analysis</strong></td>
+              <td><a href="/trace-determinant-diagram/">Poincaré Guide</a></td>
+            </tr>
+            <tr>
+              <td>Switch Phase Portrait ↔ Time Series <span class="math-serif">x(t), y(t)</span></td>
+              <td>Canvas top-right → <strong>Phase</strong> / <strong>Time</strong></td>
+              <td><a href="/">Open Plotter</a></td>
+            </tr>
+            <tr>
+              <td>Export PNG, SVG, PDF, CSV, Python, TikZ, Embed</td>
+              <td>Top-right green button → <strong>Export PNG ▾</strong> dropdown</td>
+              <td><a href="/embed/">Embed Builder</a></td>
+            </tr>
+            <tr>
+              <td>Save, pin, or reload previous systems</td>
+              <td>Top-right bar → <strong>Saved</strong> drawer (stored in your browser)</td>
+              <td><a href="/">Open Plotter</a></td>
+            </tr>
+            <tr>
+              <td>Switch light / dark theme</td>
+              <td>Top-right moon/sun icon (syncs across every page)</td>
+              <td><a href="/">Open Plotter</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc-section" id="shortcuts">
+      <h2>Keyboard shortcuts</h2>
+      <p>Press <span class="kbd-chip">?</span> inside the plotter anytime to open this list:</p>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Key</th>
+              <th>Action</th>
+              <th>Key</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="kbd-chip">Space</span></td>
+              <td>Play / pause animation</td>
+              <td><span class="kbd-chip">V</span></td>
+              <td>Toggle vector / slope field</td>
+            </tr>
+            <tr>
+              <td><span class="kbd-chip">R</span></td>
+              <td>Reset camera &amp; zoom</td>
+              <td><span class="kbd-chip">N</span></td>
+              <td>Toggle nullclines (2D)</td>
+            </tr>
+            <tr>
+              <td><span class="kbd-chip">F</span></td>
+              <td>Toggle fullscreen canvas</td>
+              <td><span class="kbd-chip">S</span></td>
+              <td>Toggle separatrices (2D)</td>
+            </tr>
+            <tr>
+              <td><span class="kbd-chip">C</span></td>
+              <td>Clear user-added curves</td>
+              <td><span class="kbd-chip">1</span>–<span class="kbd-chip">4</span></td>
+              <td>Switch 1D / Slope / 2D / 3D</td>
+            </tr>
+            <tr>
+              <td><span class="kbd-chip">?</span></td>
+              <td>Show shortcuts dialog</td>
+              <td><span class="kbd-chip">Esc</span></td>
+              <td>Close open menus &amp; modals</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc-section" id="why-phaselab">
+      <h2>Why students, teachers &amp; researchers pick PhaseLab</h2>
+      <ul>
+        <li><strong>Honest math, not blind labels:</strong> On borderline equilibria (<span class="math-serif">Re(λ) ≈ 0</span>, <span class="math-serif">det(J) ≈ 0</span>, or repeated eigenvalues), PhaseLab flags a clear caution banner rather than misclassifying a weak spiral as a center.</li>
+        <li><strong>Zero account &amp; 100% browser-local privacy:</strong> Every parse, RK4/RK45 solve, PDF/SVG/CSV generation, and saved system runs locally inside your browser. Nothing you type is uploaded to any server.</li>
+        <li><strong>Textbook guides paired with live presets:</strong> Every <a href="/examples/">worked example</a> and <a href="/guides/">theory guide</a> includes verified hand-computed equilibria, Jacobians, eigenvalues, common mistakes, Python code, and a one-click <strong>Open in PhaseLab →</strong> button.</li>
+        <li><strong>Safe expression engine:</strong> Equations run through a custom recursive-descent math parser — never <span class="mono">eval()</span> or <span class="mono">new Function()</span>.</li>
+        <li><strong>Built for speed:</strong> Pure static assets, cached styles/scripts, and hover-based link prefetching make switching between the plotter and reference pages feel instantaneous.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>Explore next</h2>
+      <div class="related-grid">
+        <a href="/examples/" class="related-card">
+          <span>Hub · 12 Systems</span>
+          <strong>Worked examples library</strong>
+          <p>Van der Pol, Lotka–Volterra, Lorenz, Rössler, Duffing, Hopf, SIR &amp; more.</p>
+        </a>
+        <a href="/guides/" class="related-card">
+          <span>Hub · Theory</span>
+          <strong>Guides &amp; calculators</strong>
+          <p>Jacobian linearization, nullclines, 2×2 stability, and 6-step sketching.</p>
+        </a>
+        <a href="/about/" class="related-card">
+          <span>E-E-A-T · Citation</span>
+          <strong>About &amp; numerical methods</strong>
+          <p>Benchmark accuracy checks, honest limitations, author info &amp; BibTeX citation.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        Made with <span class="footer-heart" aria-label="love">❤</span> by
+        <a href="https://github.com/sheikharrafi" target="_blank" rel="noopener noreferrer" class="footer-author">SK.Arrafi</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/">Plotter</a>
+        <a href="/features/">Features</a>
+        <a href="/examples/">Examples</a>
+        <a href="/guides/">Guides</a>
+        <a href="/slope-field/">Slope Field</a>
+        <a href="/reference/formula-sheet/">Formula Sheet</a>
+        <a href="/embed/">Embed</a>
+        <a href="/about/">About</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

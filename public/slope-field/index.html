@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Slope Field Plotter &amp; Euler's Method Guide — PhaseLab</title>
+  <meta name="description" content="Interactive slope field plotter for dy/dx = f(x,y) with RK4 curves and AP Calculus Euler's method table. Worked x + y and logistic examples included." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://phaselab.skrafi.dev/slope-field/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="PhaseLab" />
+  <meta property="og:title" content="Slope Field Plotter &amp; Euler's Method Guide — PhaseLab" />
+  <meta property="og:description" content="Interactive slope field plotter for dy/dx = f(x,y) with RK4 curves and AP Calculus Euler's method table. Worked x + y and logistic examples included." />
+  <meta property="og:url" content="https://phaselab.skrafi.dev/slope-field/" />
+  <meta property="og:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Slope Field Plotter &amp; Euler's Method Guide — PhaseLab" />
+  <meta name="twitter:description" content="Plot direction fields for dy/dx = f(x,y), trace RK4 particular solutions, and check AP Calculus BC Euler's method step tables." />
+  <meta name="twitter:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" />
+  <link rel="stylesheet" href="/docs.css" />
+  <script src="/theme-init.js"></script>
+  <script defer src="/nav-prefetch.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Slope Field Plotter & Euler's Method Worked Guide","description":"How to sketch and interpret slope fields for dy/dx = f(x,y), compute Euler's method tables, and analyze logistic equilibrium solutions.","url":"https://phaselab.skrafi.dev/slope-field/","dateModified":"2026-12-21","author":{"@type":"Person","name":"Sheikh Arrafi","alternateName":"SK.Arrafi","url":"https://skrafi.dev"},"publisher":{"@type":"Organization","name":"PhaseLab","url":"https://phaselab.skrafi.dev/"},"mainEntityOfPage":"https://phaselab.skrafi.dev/slope-field/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PhaseLab","item":"https://phaselab.skrafi.dev/"},{"@type":"ListItem","position":2,"name":"Slope Field Guide","item":"https://phaselab.skrafi.dev/slope-field/"}]}]}</script>
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <a href="/" class="doc-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5.25" fill="var(--bg-canvas)" stroke="var(--border-strong)" stroke-width="1.2" />
+          <path d="M4 12h16M12 4v16" stroke="var(--text-muted)" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M5 18.2C8.8 13.8 10.6 12 12 12s3.2-1.8 7-6.2" stroke="var(--accent-green)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="1.8" fill="var(--plot-red)" />
+        </svg>
+        <span>PhaseLab</span>
+      </a>
+      <nav class="doc-nav" aria-label="Primary navigation">
+        <a href="/slope-field/" aria-current="page">Slope Field</a>
+        <a href="/guides/jacobian-linearization/">Jacobian</a>
+        <a href="/embed/">Embed</a>
+        <a href="/">Plotter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">PhaseLab</a> <span aria-hidden="true">/</span>
+      <span>Slope Field &amp; Euler’s Method</span>
+    </nav>
+
+    <div class="doc-eyebrow">First-Order ODE · AP Calculus AB &amp; BC</div>
+    <h1>Slope field plotter &amp; Euler’s method</h1>
+    <p class="doc-lede">
+      A slope field (direction field) graphs short tangent segments of slope <span class="math-serif">dy/dx = f(x, y)</span> across a grid in the <span class="math-serif">(x, y)</span> plane, letting you visualize solution curves and compare Euler’s method approximations against 4th-order Runge–Kutta (RK4) trajectories.
+    </p>
+
+    <div class="doc-actions">
+      <a href="/?mode=slope" class="btn btn-primary">Open Slope Field in PhaseLab →</a>
+      <a href="/?mode=slope&amp;eq=0.5*y*(3-y)" class="btn">Load Logistic Equation</a>
+    </div>
+
+    <div class="eq-box">
+      <div class="eq-label">Worked Example 1 — Non-Autonomous Linear ODE</div>
+      <div class="eq-math">dy/dx = x + y, &nbsp;&nbsp; y(0) = 1</div>
+      <div class="eq-meta">Exact analytical solution: <span class="math-serif">y(x) = 2eˣ − x − 1</span> (so <span class="math-serif">y(1) = 2e − 2 ≈ 3.43656</span>).</div>
+    </div>
+
+    <figure class="doc-figure">
+      <svg viewBox="0 0 640 280" role="img" aria-label="Schematic slope field for dy/dx = x + y showing short tangent segments, the zero-slope isocline y = -x, an RK4 exact solution curve, and a dashed amber Euler approximation underestimating the concave-up solution.">
+        <g stroke="var(--border-hairline)" stroke-width="1">
+          <line x1="80" y1="0" x2="80" y2="280" /><line x1="160" y1="0" x2="160" y2="280" />
+          <line x1="240" y1="0" x2="240" y2="280" /><line x1="400" y1="0" x2="400" y2="280" />
+          <line x1="480" y1="0" x2="480" y2="280" /><line x1="560" y1="0" x2="560" y2="280" />
+          <line x1="0" y1="70" x2="640" y2="70" /><line x1="0" y1="140" x2="640" y2="140" />
+          <line x1="0" y1="210" x2="640" y2="210" />
+        </g>
+        <g stroke="var(--text-muted)" stroke-width="1.2">
+          <line x1="0" y1="210" x2="640" y2="210" />
+          <line x1="240" y1="0" x2="240" y2="280" />
+        </g>
+        <!-- Zero isocline y = -x -->
+        <line x1="170" y1="140" x2="360" y2="280" stroke="var(--accent-green)" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.7" />
+        <!-- Slope segments -->
+        <g stroke="var(--text-muted)" stroke-width="1.5" stroke-linecap="round" opacity="0.65">
+          <line x1="230" y1="185" x2="250" y2="165" />
+          <line x1="230" y1="150" x2="250" y2="124" />
+          <line x1="230" y1="115" x2="250" y2="85" />
+          <line x1="310" y1="185" x2="330" y2="155" />
+          <line x1="310" y1="150" x2="330" y2="115" />
+          <line x1="390" y1="185" x2="410" y2="148" />
+          <line x1="390" y1="140" x2="410" y2="95" />
+          <line x1="150" y1="185" x2="170" y2="178" />
+          <line x1="150" y1="140" x2="170" y2="125" />
+          <line x1="150" y1="100" x2="170" y2="82" />
+          <line x1="310" y1="215" x2="330" y2="215" />
+          <line x1="390" y1="235" x2="410" y2="225" />
+        </g>
+        <!-- Exact / RK4 curve y = 2e^x - x - 1 scaled: x=0 at 240, 1 unit=160px, y=0 at 210, 1 unit=50px -->
+        <path d="M120 198 C160 189 200 176 240 160 C295 135 350 96 400 38" fill="none" stroke="var(--plot-blue)" stroke-width="2.6" />
+        <!-- Euler h = 0.5 polyline from (0,1)->(0.5,1.5)->(1,2.5) -->
+        <polyline points="240,160 320,135 400,85" fill="none" stroke="var(--plot-amber)" stroke-width="2.2" stroke-dasharray="6 4" />
+        <circle cx="240" cy="160" r="4" fill="var(--plot-blue)" />
+        <circle cx="320" cy="135" r="3.6" fill="var(--plot-amber)" />
+        <circle cx="400" cy="85" r="3.6" fill="var(--plot-amber)" />
+        <circle cx="400" cy="38" r="3.6" fill="var(--plot-blue)" />
+        <rect x="410" y="28" width="166" height="19" rx="3" fill="var(--bg-canvas)" opacity="0.92" />
+        <text x="414" y="42" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="600" fill="var(--plot-blue)">Exact / RK4: y(1) ≈ 3.437</text>
+        <rect x="410" y="76" width="166" height="19" rx="3" fill="var(--bg-canvas)" opacity="0.92" />
+        <text x="414" y="90" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="600" fill="var(--plot-amber)">Euler (h=0.5): y(1) = 2.500</text>
+      </svg>
+      <figcaption>Comparison of the true concave-up solution <span class="math-serif">y(x) = 2eˣ − x − 1</span> (blue) and Euler’s tangent-line approximation with <span class="math-serif">h = 0.5</span> (dashed amber). Because <span class="math-serif">y″ = 2eˣ &gt; 0</span>, Euler’s method strictly underestimates the true curve.</figcaption>
+    </figure>
+
+    <section class="doc-section">
+      <h2>Worked Euler’s method table (h = 0.2)</h2>
+      <p>Starting from <span class="math-serif">(x₀, y₀) = (0, 1)</span> with step size <span class="math-serif">h = 0.2</span>, each row advances by <span class="math-serif">xₙ₊₁ = xₙ + h</span> and <span class="math-serif">yₙ₊₁ = yₙ + h · f(xₙ, yₙ)</span>:</p>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Step n</th>
+              <th>xₙ</th>
+              <th>yₙ (Euler)</th>
+              <th>dy/dx = xₙ + yₙ</th>
+              <th>Δy = h · (dy/dx)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">0</td><td class="mono">0.0</td><td class="mono">1.00000</td><td class="mono">1.00000</td><td class="mono">0.20000</td></tr>
+            <tr><td class="mono">1</td><td class="mono">0.2</td><td class="mono">1.20000</td><td class="mono">1.40000</td><td class="mono">0.28000</td></tr>
+            <tr><td class="mono">2</td><td class="mono">0.4</td><td class="mono">1.48000</td><td class="mono">1.88000</td><td class="mono">0.37600</td></tr>
+            <tr><td class="mono">3</td><td class="mono">0.6</td><td class="mono">1.85600</td><td class="mono">2.45600</td><td class="mono">0.49120</td></tr>
+            <tr><td class="mono">4</td><td class="mono">0.8</td><td class="mono">2.34720</td><td class="mono">3.14720</td><td class="mono">0.62944</td></tr>
+            <tr><td class="mono">5</td><td class="mono">1.0</td><td class="mono">2.97664</td><td class="mono">3.97664</td><td class="mono">0.79533</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>With <span class="math-serif">h = 0.5</span>, Euler gives <span class="math-serif">y(1.0) = 2.500</span> (error <span class="math-serif">−0.937</span>). Cutting the step size to <span class="math-serif">h = 0.2</span> reduces the error to <span class="math-serif">−0.460</span> (global error is proportional to <span class="math-serif">h</span>).</p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Worked Example 2 — Logistic slope field</h2>
+      <div class="eq-box">
+        <div class="eq-label">Autonomous Logistic Growth</div>
+        <div class="eq-math">dy/dx = 0.5 y (3 − y)</div>
+        <div class="eq-meta">Equilibrium solutions: <span class="math-serif">y = 0</span> (unstable) and carrying capacity <span class="math-serif">y = 3</span> (asymptotically stable).</div>
+      </div>
+      <ul>
+        <li><strong>Horizontal segments:</strong> slopes equal zero along the entire lines <span class="math-serif">y = 0</span> and <span class="math-serif">y = 3</span>.</li>
+        <li><strong>Inflection point:</strong> growth is fastest where <span class="math-serif">d²y/dx² = 0</span>, halfway between equilibria at <span class="math-serif">y = 1.5</span> (maximum slope <span class="math-serif">0.5(1.5)(1.5) = 1.125</span>).</li>
+        <li><strong>Why segments repeat horizontally:</strong> because <span class="math-serif">x</span> does not appear on the right-hand side, all tangent dashes along any horizontal line <span class="math-serif">y = c</span> are identical.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>Slope field vs. phase portrait</h2>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Slope field (1st-order ODE)</th>
+              <th>Phase portrait (2D autonomous)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Equation</td>
+              <td class="mono">dy/dx = f(x, y)</td>
+              <td class="mono">dx/dt = f(x, y), dy/dt = g(x, y)</td>
+            </tr>
+            <tr>
+              <td>Axes</td>
+              <td>Independent <span class="math-serif">x</span> vs. dependent <span class="math-serif">y</span></td>
+              <td>Two state variables <span class="math-serif">x</span> and <span class="math-serif">y</span> (time is implicit)</td>
+            </tr>
+            <tr>
+              <td>Direction arrows?</td>
+              <td>No — unoriented tangent dashes</td>
+              <td>Yes — oriented flow along increasing <span class="math-serif">t</span></td>
+            </tr>
+            <tr>
+              <td>Crossing curves?</td>
+              <td>Unique solution through each point (Lipschitz)</td>
+              <td>Distinct trajectories never cross</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Common mistakes</h2>
+      <div class="doc-callout">
+        <strong>Forgetting that Euler error depends on concavity</strong>
+        Whenever <span class="math-serif">y″(x) &gt; 0</span> on the interval, tangent lines lie below the curve so Euler’s method <em>underestimates</em>. Whenever <span class="math-serif">y″(x) &lt; 0</span>, Euler’s method <em>overestimates</em>. Always verify <span class="math-serif">d²y/dx²</span> by implicit differentiation.
+      </div>
+      <ul>
+        <li><strong>Updating <span class="math-serif">x</span> before evaluating <span class="math-serif">f(xₙ, yₙ)</span>:</strong> compute the slope using the <em>current</em> point <span class="math-serif">(xₙ, yₙ)</span> before stepping to <span class="math-serif">(xₙ₊₁, yₙ₊₁)</span>.</li>
+        <li><strong>Confusing horizontal isoclines with vertical:</strong> setting <span class="math-serif">dy/dx = 0</span> marks where slopes are horizontal; undefined denominators (like <span class="math-serif">y = 0</span> in <span class="math-serif">dy/dx = −x/y</span>) mark vertical tangents.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How do I plot a slope field in PhaseLab?</summary>
+          <p>Click <strong>Slope</strong> in the top 4-way mode bar inside PhaseLab, enter any expression in <span class="mono">x</span> and <span class="mono">y</span> for <span class="mono">dy/dx</span>, and click anywhere on the canvas to trace a particular solution using RK4.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does PhaseLab draw the Euler approximation on top of the slope field?</summary>
+          <p>Yes. Open the <strong>Analysis</strong> tab while in Slope mode to edit <span class="mono">x₀</span>, <span class="mono">y₀</span>, and step size <span class="mono">h</span>. The live Euler table updates immediately and draws a dashed amber polygonal curve directly on the graph.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I export slope field worksheets for homework or slides?</summary>
+          <p>Yes. Use the Export dropdown in the top bar to download crisp high-DPI PNG, vector SVG, CSV Euler data, or copy runnable Matplotlib Python and LaTeX TikZ code.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        Made with <span class="footer-heart" aria-label="love">❤</span> by
+        <a href="https://github.com/sheikharrafi" target="_blank" rel="noopener noreferrer" class="footer-author">SK.Arrafi</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/">Plotter</a>
+        <a href="/guides/nullclines/">Nullclines</a>
+        <a href="/guides/equilibrium-classification/">Classification</a>
+        <a href="/embed/">Embed</a>
+        <a href="/about/">About</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

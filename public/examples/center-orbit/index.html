@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Center &amp; Closed Orbits Phase Portrait — PhaseLab</title>
+  <meta name="description" content="Worked harmonic center phase portrait A = [0,-2;2,0]: purely imaginary eigenvalues ±2i, circular orbits, conserved energy, and non-hyperbolic warning." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://phaselab.skrafi.dev/examples/center-orbit/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="PhaseLab" />
+  <meta property="og:title" content="Center &amp; Closed Orbits Phase Portrait — PhaseLab" />
+  <meta property="og:description" content="Worked harmonic center phase portrait A = [0,-2;2,0]: purely imaginary eigenvalues ±2i, circular orbits, conserved energy, and non-hyperbolic warning." />
+  <meta property="og:url" content="https://phaselab.skrafi.dev/examples/center-orbit/" />
+  <meta property="og:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Center &amp; Closed Orbits Phase Portrait — PhaseLab" />
+  <meta name="twitter:description" content="Purely imaginary eigenvalues λ = ±2i, closed periodic orbits, and why nonlinear centers require a conserved quantity check." />
+  <meta name="twitter:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" />
+  <link rel="stylesheet" href="/docs.css" />
+  <script src="/theme-init.js"></script>
+  <script defer src="/nav-prefetch.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Center & Closed Orbits Phase Portrait Analysis","description":"Worked eigenanalysis for the 2x2 harmonic center A = [0, -2; 2, 0] with purely imaginary eigenvalues ±2i and closed periodic circles.","url":"https://phaselab.skrafi.dev/examples/center-orbit/","dateModified":"2026-12-22","author":{"@type":"Person","name":"Sheikh Arrafi","alternateName":"SK.Arrafi","url":"https://skrafi.dev"},"publisher":{"@type":"Organization","name":"PhaseLab","url":"https://phaselab.skrafi.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PhaseLab","item":"https://phaselab.skrafi.dev/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://phaselab.skrafi.dev/examples/"},{"@type":"ListItem","position":3,"name":"Center Orbit","item":"https://phaselab.skrafi.dev/examples/center-orbit/"}]}]}</script>
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <a href="/" class="doc-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5.25" fill="var(--bg-canvas)" stroke="var(--border-strong)" stroke-width="1.2" />
+          <path d="M4 12h16M12 4v16" stroke="var(--text-muted)" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M5 18.2C8.8 13.8 10.6 12 12 12s3.2-1.8 7-6.2" stroke="var(--accent-green)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="1.8" fill="var(--plot-red)" />
+        </svg>
+        <span>PhaseLab</span>
+      </a>
+      <nav class="doc-nav" aria-label="Primary navigation">
+        <a href="/examples/">Examples</a>
+        <a href="/guides/">Guides</a>
+        <a href="/slope-field/">Slope Field</a>
+        <a href="/embed/">Embed</a>
+        <a href="/">Plotter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">PhaseLab</a> <span aria-hidden="true">/</span>
+      <a href="/examples/">Examples</a> <span aria-hidden="true">/</span>
+      <span>Center orbit</span>
+    </nav>
+
+    <div class="doc-eyebrow">2D Linear System · Purely Imaginary Eigenvalues</div>
+    <h1>Center &amp; closed orbits phase portrait</h1>
+    <p class="doc-lede">
+      A center occurs when a 2×2 matrix has zero trace and positive determinant, yielding purely imaginary eigenvalues <span class="math-serif">λ = ±βi</span>. Nearby trajectories form a nested family of closed ellipses or circles that neither decay inward nor spiral outward.
+    </p>
+
+    <div class="doc-actions">
+      <a href="/?preset=2_center" class="btn btn-primary">Open Center in PhaseLab →</a>
+      <a href="/trace-determinant-diagram/" class="btn">See on Poincaré Diagram</a>
+    </div>
+
+    <div class="eq-box">
+      <div class="eq-label">Exact PhaseLab Preset Matrix (ID: 2_center)</div>
+      <div class="eq-math">x′ = −2y<br />y′ = 2x &nbsp;&nbsp; (A = [0, −2; 2, 0])</div>
+      <div class="eq-meta">Rotation angular frequency <span class="math-serif">ω = 2 rad/s</span>, orbital period <span class="math-serif">T = 2π/2 = π ≈ 3.1416 s</span>.</div>
+    </div>
+
+    <figure class="doc-figure">
+      <svg viewBox="0 0 640 250" role="img" aria-label="Concentric circular orbits moving counterclockwise around the center equilibrium at (0,0).">
+        <line x1="0" y1="125" x2="640" y2="125" stroke="var(--text-muted)" stroke-width="1" opacity="0.5" />
+        <line x1="320" y1="0" x2="320" y2="250" stroke="var(--text-muted)" stroke-width="1" opacity="0.5" />
+        <circle cx="320" cy="125" r="34" fill="none" stroke="var(--plot-blue)" stroke-width="1.8" />
+        <circle cx="320" cy="125" r="68" fill="none" stroke="var(--plot-blue)" stroke-width="1.9" />
+        <circle cx="320" cy="125" r="102" fill="none" stroke="var(--plot-blue)" stroke-width="2" />
+        <polygon points="422,118 416,129 428,129" fill="var(--plot-blue)" />
+        <polygon points="252,132 246,121 258,121" fill="var(--plot-blue)" />
+        <circle cx="320" cy="125" r="4.8" fill="var(--bg-canvas)" stroke="var(--plot-amber)" stroke-width="2.3" />
+        <text x="434" y="122" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--text-secondary)">CCW: (1,0) → x′=0, y′=+2</text>
+      </svg>
+      <figcaption>Nested closed circles <span class="math-serif">x² + y² = R²</span> revolving counterclockwise around the neutrally stable origin.</figcaption>
+    </figure>
+
+    <section class="doc-section">
+      <h2>Worked eigenanalysis &amp; conserved energy</h2>
+      <div class="matrix-inline">Tr(A)  = 0 + 0 = 0
+det(A) = (0)(0) − (−2)(2) = +4 &gt; 0
+Δ      = Tr² − 4·det = 0 − 16 = −16 &lt; 0
+
+Characteristic polynomial: λ² + 4 = 0  ⇒  λ = ±2i
+General solution:          x(t) = c₁ cos(2t) − c₂ sin(2t)
+                           y(t) = c₁ sin(2t) + c₂ cos(2t)</div>
+      <p>Check the direction of rotation at <span class="math-serif">(1, 0)</span>: <span class="math-serif">x′ = 0, y′ = +2 &gt; 0</span>, so trajectories move straight upward — <strong>counterclockwise</strong>. Furthermore, the energy <span class="math-serif">H(x, y) = x² + y²</span> satisfies:</p>
+      <div class="matrix-inline">dH/dt = 2x·x′ + 2y·y′ = 2x(−2y) + 2y(2x) = 0</div>
+      <p>Zero time derivative proves every circle <span class="math-serif">x² + y² = R²</span> is exactly conserved forever.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Critical warning: linear centers vs. nonlinear centers</h2>
+      <div class="doc-callout">
+        <strong>Centers are NOT structurally stable!</strong>
+        In a nonlinear ODE, finding Jacobian eigenvalues <span class="math-serif">±βi</span> does <em>not</em> guarantee closed orbits. For instance, <span class="math-serif">x′ = −2y − x³</span>, <span class="math-serif">y′ = 2x − y³</span> has the exact same Jacobian at <span class="math-serif">(0, 0)</span>, yet <span class="math-serif">d(x²+y²)/dt = −2(x⁴+y⁴) &lt; 0</span> turns it into a weak <strong>stable spiral sink</strong>!
+      </div>
+    </section>
+
+
+    <section class="doc-section">
+      <h2>Elliptical centres: the general recipe</h2>
+      <p>Not every centre is a circle. For <span class="math-serif">x′ = −ay</span>, <span class="math-serif">y′ = bx</span> with <span class="math-serif">a, b &gt; 0</span>, the trace is still <span class="math-serif">0</span> and the determinant is <span class="math-serif">ab</span>, so <span class="math-serif">λ = ±i√(ab)</span> and the period is <span class="math-serif">T = 2π / √(ab)</span>. The conserved quantity becomes <span class="math-serif">H = bx² + ay²</span> — check: <span class="math-serif">dH/dt = 2bx(−ay) + 2ay(bx) = 0</span>. Level sets of <span class="math-serif">H</span> are ellipses stretched along whichever axis has the smaller coefficient. Example: <span class="math-serif">x′ = −4y</span>, <span class="math-serif">y′ = x</span> gives <span class="math-serif">λ = ±2i</span>, the same period <span class="math-serif">π</span> as the preset, but orbits <span class="math-serif">x² + 4y² = R²</span> that reach twice as far in <span class="math-serif">x</span> as in <span class="math-serif">y</span>. Same eigenvalues, different geometry — eigenvalues fix timing, eigenvectors and the matrix fix shape.</p>
+      <p>Exam recipe: (1) compute <span class="math-serif">τ</span> and <span class="math-serif">D</span>; (2) if <span class="math-serif">τ = 0</span> and <span class="math-serif">D &gt; 0</span>, write <span class="math-serif">λ = ±i√D</span> and <span class="math-serif">T = 2π/√D</span>; (3) find the direction with one test point such as <span class="math-serif">(1, 0)</span>; (4) if the system is nonlinear, stop — a Jacobian centre proves nothing until you find a conserved quantity or apply a Lyapunov argument.</p>
+    </section>
+    <section class="doc-section">
+      <h2>Frequently asked questions</h2>
+      <h3>Is a center asymptotically stable?</h3>
+      <p>No — it is <em>neutrally (Lyapunov) stable</em>. Solutions starting near the origin stay nearby forever, but they never converge back to <span class="math-serif">(0, 0)</span>.</p>
+      <h3>How does a center differ from a limit cycle?</h3>
+      <p>A center has a continuous family of infinitely many nested closed orbits (like <a href="/examples/lotka-volterra/">Lotka–Volterra</a>), whereas a limit cycle (like <a href="/examples/van-der-pol/">Van der Pol</a>) is an <em>isolated</em> closed orbit that nearby trajectories spiral onto or away from.</p>
+    </section>
+  </main>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        Made with <span class="footer-heart" aria-label="love">❤</span> by
+        <a href="https://github.com/sheikharrafi" target="_blank" rel="noopener noreferrer" class="footer-author">SK.Arrafi</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/">Plotter</a>
+        <a href="/examples/stable-spiral/">Stable Spiral</a>
+        <a href="/examples/lotka-volterra/">Lotka–Volterra</a>
+        <a href="/about/">About</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

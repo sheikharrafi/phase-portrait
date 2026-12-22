@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2D &amp; 3D Vector Field Plotter Guide — PhaseLab</title>
+  <meta name="description" content="Plot 2D and 3D direction vector fields, normalize arrow lengths, trace integral curves, and inspect stagnation points with worked ODE examples." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://phaselab.skrafi.dev/vector-field-plotter/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="PhaseLab" />
+  <meta property="og:title" content="2D &amp; 3D Vector Field Plotter Guide — PhaseLab" />
+  <meta property="og:description" content="Plot 2D and 3D direction vector fields, normalize arrow lengths, trace integral curves, and inspect stagnation points with worked ODE examples." />
+  <meta property="og:url" content="https://phaselab.skrafi.dev/vector-field-plotter/" />
+  <meta property="og:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2D &amp; 3D Vector Field Plotter Guide — PhaseLab" />
+  <meta name="twitter:description" content="Visualize normalized 2D and 3D vector fields F(x,y) and F(x,y,z), click to seed RK4 streamlines, and export SVG, PDF, or Python." />
+  <meta name="twitter:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" />
+  <link rel="stylesheet" href="/docs.css" />
+  <script src="/theme-init.js"></script>
+  <script defer src="/nav-prefetch.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"2D & 3D Vector Field Plotter Guide","description":"How to plot normalized 2D and 3D vector fields, distinguish them from slope fields, locate divergence and curl visually, and seed streamlines in PhaseLab.","url":"https://phaselab.skrafi.dev/vector-field-plotter/","dateModified":"2026-12-22","author":{"@type":"Person","name":"Sheikh Arrafi","alternateName":"SK.Arrafi","url":"https://skrafi.dev"},"publisher":{"@type":"Organization","name":"PhaseLab","url":"https://phaselab.skrafi.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PhaseLab","item":"https://phaselab.skrafi.dev/"},{"@type":"ListItem","position":2,"name":"Vector Field Plotter","item":"https://phaselab.skrafi.dev/vector-field-plotter/"}]}]}</script>
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <a href="/" class="doc-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5.25" fill="var(--bg-canvas)" stroke="var(--border-strong)" stroke-width="1.2" />
+          <path d="M4 12h16M12 4v16" stroke="var(--text-muted)" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M5 18.2C8.8 13.8 10.6 12 12 12s3.2-1.8 7-6.2" stroke="var(--accent-green)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="1.8" fill="var(--plot-red)" />
+        </svg>
+        <span>PhaseLab</span>
+      </a>
+      <nav class="doc-nav" aria-label="Primary navigation">
+        <a href="/examples/">Examples</a>
+        <a href="/guides/">Guides</a>
+        <a href="/slope-field/">Slope Field</a>
+        <a href="/embed/">Embed</a>
+        <a href="/">Plotter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">PhaseLab</a> <span aria-hidden="true">/</span>
+      <span>Vector field plotter</span>
+    </nav>
+
+    <div class="doc-eyebrow">Multivariable Calculus &amp; Dynamical Systems</div>
+    <h1>2D &amp; 3D vector field plotter</h1>
+    <p class="doc-lede">
+      A vector field assigns a velocity arrow <span class="math-serif">F(x, y) = (P(x, y), Q(x, y))</span> to every point in the plane — or <span class="math-serif">F(x, y, z)</span> to every point in 3D space. In PhaseLab, every arrow is cleanly normalized so direction stays legible even near fast regions and stagnation points.
+    </p>
+
+    <div class="doc-actions">
+      <a href="/?preset=2_center" class="btn btn-primary">Open 2D Vector Field →</a>
+      <a href="/?preset=3_lorenz_classic" class="btn">Explore 3D Vector Field →</a>
+    </div>
+
+    <section class="doc-section">
+      <h2>Vector field vs. slope field: quick comparison</h2>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Slope field (Direction field)</th>
+              <th>Vector field (Phase velocity)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Equation form</td>
+              <td class="mono">dy/dx = f(x, y)</td>
+              <td class="mono">x′ = P(x, y), y′ = Q(x, y)</td>
+            </tr>
+            <tr>
+              <td>Arrowheads?</td>
+              <td>No — unsigned line segments</td>
+              <td>Yes — oriented forward in time <span class="math-serif">t</span></td>
+            </tr>
+            <tr>
+              <td>Can curl or form loops?</td>
+              <td>No — <span class="math-serif">y(x)</span> must stay single-valued</td>
+              <td>Yes — closed orbits, spirals, limit cycles</td>
+            </tr>
+            <tr>
+              <td>PhaseLab workspace</td>
+              <td><a href="/slope-field/">Slope Field mode</a></td>
+              <td>2D or 3D mode (toggle <strong>Field</strong> or press <kbd>V</kbd>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Reading divergence &amp; curl visually</h2>
+      <ul>
+        <li><strong>Positive divergence (<span class="math-serif">∂P/∂x + ∂Q/∂y &gt; 0</span>):</strong> arrows fan outward from a region, signaling a local source (e.g., <span class="math-serif">F(x, y) = (x, y)</span>).</li>
+        <li><strong>Negative divergence:</strong> arrows converge inward, shrinking phase-space area (dissipative systems such as the damped pendulum or Lorenz attractor).</li>
+        <li><strong>Zero divergence (incompressible):</strong> area is preserved — Hamiltonians such as Lotka–Volterra and the harmonic center <span class="math-serif">F(x, y) = (−2y, 2x)</span> exhibit swirling loops without spiraling in or out.</li>
+        <li><strong>Curl (<span class="math-serif">∂Q/∂x − ∂P/∂y</span>):</strong> nonzero curl signals local rotation: positive gives counterclockwise swirl, negative gives clockwise swirl.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>Python (Matplotlib) quiver snippet</h2>
+      <div class="matrix-inline">import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-3, 3, 15)
+y = np.linspace(-3, 3, 15)
+X, Y = np.meshgrid(x, y)
+U, V = -2*Y, 2*X
+mag = np.hypot(U, V)
+mag[mag == 0] = 1
+
+plt.quiver(X, Y, U/mag, V/mag, color='#475569', pivot='mid')
+plt.axis('equal'); plt.title('Normalized Rotational Field F = (-2y, 2x)'); plt.show()</div>
+    </section>
+
+
+    <section class="doc-section">
+      <h2>Three fields worth memorising (divergence &amp; curl computed)</h2>
+      <div class="matrix-inline">Rotation  F = (−y, x):  div = 0 + 0 = 0,        curl = 1 − (−1) = 2   → pure counterclockwise swirl, circles
+Source    F = (x, y):   div = 1 + 1 = 2,        curl = 0 − 0 = 0     → arrows point straight out, rays
+Saddle    F = (x, −y):  div = 1 + (−1) = 0,     curl = 0 − 0 = 0     → in along y-axis, out along x-axis</div>
+      <p>These three are the building blocks: near any equilibrium, a smooth field looks like a combination of expansion or contraction (divergence, the trace of the Jacobian), rotation (curl), and shear. The saddle field is the warning example — divergence and curl are both zero, yet the origin is violently unstable, because area preservation says nothing about stretching in one direction balanced by squeezing in another. That is exactly why PhaseLab pairs the field picture with eigenvalues instead of trusting arrows alone.</p>
+      <p>Stagnation points, where <span class="math-serif">F = 0</span>, are the equilibria of the system. In the plotter they are where arrow direction becomes undefined and trajectories slow down; switch on <strong>Nullclines</strong> and the equilibria appear where the <span class="math-serif">x′ = 0</span> and <span class="math-serif">y′ = 0</span> curves cross. Export the field as SVG or vector PDF when you need the arrows in a worksheet — both stay sharp at print size.</p>
+    </section>
+    <section class="doc-section">
+      <h2>Frequently asked questions</h2>
+      <h3>Why does PhaseLab normalize vector arrows?</h3>
+      <p>Raw vectors grow huge near the corners of polynomial systems like Duffing (<span class="math-serif">−0.45x³</span>) and shrink tiny near equilibria. Normalizing arrow lengths prevents giant overlapping arrows from obscuring the phase portrait while keeping every arrowhead direction exact.</p>
+      <h3>Can I plot a 3D vector field lattice?</h3>
+      <p>Yes. Switch to <strong>3D</strong> mode (or press <kbd>4</kbd>), keep <strong>Field</strong> enabled, and drag directly on the canvas to orbit the 3D arrow cube smoothly around the X (red), Y (green), and Z (blue) axes.</p>
+    </section>
+  </main>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        Made with <span class="footer-heart" aria-label="love">❤</span> by
+        <a href="https://github.com/sheikharrafi" target="_blank" rel="noopener noreferrer" class="footer-author">SK.Arrafi</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/">Plotter</a>
+        <a href="/slope-field/">Slope Field</a>
+        <a href="/equilibrium-point-calculator/">Equilibria</a>
+        <a href="/about/">About</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

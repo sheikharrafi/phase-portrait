@@ -3,7 +3,7 @@
  * Usage:
  *   INDEXNOW_KEY=<your-key> APP_URL=https://phaselab.skrafi.dev npm run indexnow
  */
-import { normalizeOrigin, SEO_PRESET_PAGES } from '../lib/seo.js';
+import { normalizeOrigin, SEO_PRESET_PAGES, STATIC_DOC_PAGES } from '../lib/seo.js';
 
 const key = String(process.env.INDEXNOW_KEY || '').trim();
 if (!key || !/^[A-Za-z0-9-]{8,128}$/.test(key)) {
@@ -19,9 +19,10 @@ if (!origin) {
 
 const host = new URL(origin).host;
 const includePresets = String(process.env.INDEXNOW_INCLUDE_PRESETS || '').toLowerCase() === 'true';
+const canonicalDocs = STATIC_DOC_PAGES.map((d) => `${origin}${d.path}`);
 const urlList = includePresets
-  ? [`${origin}/`, ...SEO_PRESET_PAGES.map((p) => `${origin}/?preset=${encodeURIComponent(p.id)}`)]
-  : [`${origin}/`];
+  ? [`${origin}/`, ...canonicalDocs, ...SEO_PRESET_PAGES.map((p) => `${origin}/?preset=${encodeURIComponent(p.id)}`)]
+  : [`${origin}/`, ...canonicalDocs];
 
 const payload = {
   host,

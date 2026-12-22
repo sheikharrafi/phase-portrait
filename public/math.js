@@ -35,11 +35,94 @@ export const PRESETS = {
     { id: '3_shilnikov', group: 'Linear Systems', name: 'Spiral Saddle (Shilnikov Type)', mode: 'matrix', mat: [-0.3, -2.4, 0, 2.4, -0.3, 0, 0, 0, 0.9] },
     { id: '3_source', group: 'Linear Systems', name: '3D Unstable Source: diag(0.8, 1.3, 1.9)', mode: 'matrix', mat: [0.8, 0, 0, 0, 1.3, 0, 0, 0, 1.9] },
     // Nonlinear 3D attractors
+    { id: '3_lorenz_classic', group: 'Nonlinear Attractors', name: 'Lorenz Butterfly (Classic: 10, 28, 8/3)', mode: 'equations', eq: { dx: '10*(y - x)', dy: 'x*(28 - z) - y', dz: 'x*y - (8/3)*z' } },
     { id: '3_lorenz', group: 'Nonlinear Attractors', name: 'Lorenz Attractor (Scaled)', mode: 'equations', eq: { dx: '2.5*(y - x)', dy: 'x*(7 - 2.5*z) - y', dz: '2.5*x*y - 0.8*z' } },
+    { id: '3_rossler_classic', group: 'Nonlinear Attractors', name: 'Rössler Attractor (Classic: c = 5.7)', mode: 'equations', eq: { dx: '-(y + z)', dy: 'x + 0.2*y', dz: '0.2 + z*(x - 5.7)' } },
     { id: '3_rossler', group: 'Nonlinear Attractors', name: 'Rössler Attractor (Scaled)', mode: 'equations', eq: { dx: '-(y + z)', dy: 'x + 0.2*y', dz: '0.2 + z*(x - 2.2)' } },
     // Parametric 3D solutions
     { id: '3_sol_helix', group: 'Parametric Solutions', name: '3D Damped Helix', mode: 'solution', sol: { x: 'c1*exp(-0.25*t)*cos(2.5*t)', y: 'c1*exp(-0.25*t)*sin(2.5*t)', z: 'c3*exp(-0.6*t)' }, c: { c1: 2.6, c2: 1.0, c3: 2.8 } },
   ],
+};
+
+/**
+ * Interactive bifurcation / parameter sliders for classic nonlinear presets.
+ * Changing a slider rebuilds dx/dt, dy/dt, (dz/dt) expressions cleanly.
+ */
+export const PRESET_PARAMS = {
+  '2_vdp': {
+    dim: 2,
+    params: [{ key: 'mu', label: 'μ', min: 0, max: 4, step: 0.1, value: 1.2 }],
+    build: (p) => ({
+      dx: 'y',
+      dy: `${fmt(p.mu, 2)}*(1 - x^2)*y - x`,
+    }),
+  },
+  '2_hopf': {
+    dim: 2,
+    params: [
+      { key: 'mu', label: 'μ', min: -1, max: 2, step: 0.1, value: 0.8 },
+      { key: 'c', label: 'α', min: 0.1, max: 1, step: 0.05, value: 0.25 },
+    ],
+    build: (p) => ({
+      dx: `${fmt(p.mu, 2)}*x - y - ${fmt(p.c, 2)}*x*(x^2 + y^2)`,
+      dy: `x + ${fmt(p.mu, 2)}*y - ${fmt(p.c, 2)}*y*(x^2 + y^2)`,
+    }),
+  },
+  '2_lotka': {
+    dim: 2,
+    params: [
+      { key: 'alpha', label: 'α', min: 0.4, max: 2.6, step: 0.1, value: 1.4 },
+      { key: 'beta', label: 'β', min: 0.2, max: 1.6, step: 0.1, value: 0.8 },
+      { key: 'gamma', label: 'γ', min: 0.2, max: 1.6, step: 0.1, value: 0.6 },
+      { key: 'delta', label: 'δ', min: 0.4, max: 2.2, step: 0.1, value: 1.0 },
+    ],
+    build: (p) => ({
+      dx: `x*(${fmt(p.alpha, 2)} - ${fmt(p.beta, 2)}*y)`,
+      dy: `y*(${fmt(p.gamma, 2)}*x - ${fmt(p.delta, 2)})`,
+    }),
+  },
+  '2_pend': {
+    dim: 2,
+    params: [{ key: 'b', label: 'b', min: 0, max: 1.5, step: 0.05, value: 0.35 }],
+    build: (p) => ({
+      dx: 'y',
+      dy: `-sin(x) - ${fmt(p.b, 2)}*y`,
+    }),
+  },
+  '2_duffing': {
+    dim: 2,
+    params: [
+      { key: 'beta', label: 'β', min: 0.1, max: 1.0, step: 0.05, value: 0.45 },
+      { key: 'delta', label: 'δ', min: 0, max: 1.0, step: 0.05, value: 0.25 },
+    ],
+    build: (p) => ({
+      dx: 'y',
+      dy: `x - ${fmt(p.beta, 2)}*x^3 - ${fmt(p.delta, 2)}*y`,
+    }),
+  },
+  '3_lorenz_classic': {
+    dim: 3,
+    params: [
+      { key: 'sigma', label: 'σ', min: 1, max: 20, step: 0.5, value: 10 },
+      { key: 'rho', label: 'ρ', min: 0.5, max: 35, step: 0.5, value: 28 },
+    ],
+    build: (p) => ({
+      dx: `${fmt(p.sigma, 2)}*(y - x)`,
+      dy: `x*(${fmt(p.rho, 2)} - z) - y`,
+      dz: 'x*y - (8/3)*z',
+    }),
+  },
+  '3_rossler_classic': {
+    dim: 3,
+    params: [
+      { key: 'c', label: 'c', min: 1.5, max: 7.0, step: 0.1, value: 5.7 },
+    ],
+    build: (p) => ({
+      dx: '-(y + z)',
+      dy: 'x + 0.2*y',
+      dz: `0.2 + z*(x - ${fmt(p.c, 2)})`,
+    }),
+  },
 };
 
 export function findPresetById(id) {
@@ -844,3 +927,490 @@ export function rk4Step(evalFn, x, y, z, h) {
     z: z + (h / 6) * (k1.dz + 2 * k2.dz + 2 * k3.dz + k4.dz),
   };
 }
+
+// =========================================================================
+// Batch B: Slope Field (dy/dx), 1D Phase Line (dx/dt), Newton Equilibria
+// =========================================================================
+
+export const SLOPE_PRESETS = [
+  { id: 'slope_xy', name: 'dy/dx = x + y (Classic AP Exam)', expr: 'x + y', x0: 0, y0: 1, h: 0.5 },
+  { id: 'slope_y', name: 'dy/dx = y (Exponential Growth)', expr: 'y', x0: 0, y0: 1, h: 0.5 },
+  { id: 'slope_logistic', name: 'dy/dx = 0.5·y·(3 − y) (Logistic)', expr: '0.5*y*(3 - y)', x0: 0, y0: 0.5, h: 0.5 },
+  { id: 'slope_circle', name: 'dy/dx = −x / y (Circles)', expr: '-x / y', x0: 0, y0: 2, h: 0.25 },
+  { id: 'slope_cos', name: 'dy/dx = cos(x) (Antiderivatives)', expr: 'cos(x)', x0: 0, y0: 0, h: 0.5 },
+  { id: 'slope_saddle', name: 'dy/dx = x^2 − y (Isocline Curve)', expr: 'x^2 - y', x0: -1, y0: 1, h: 0.5 },
+];
+
+export const PHASELINE_PRESETS = [
+  { id: 'line_logistic', name: "x′ = x(2 − x) (Logistic)", expr: 'x*(2 - x)' },
+  { id: 'line_saddle', name: "x′ = 1 − x² (Two Equilibria)", expr: '1 - x^2' },
+  { id: 'line_bistable', name: "x′ = x(1 − x)(x − 2) (Bistable)", expr: 'x*(1 - x)*(x - 2)' },
+  { id: 'line_semi', name: "x′ = x² (Semi-Stable Trap)", expr: 'x^2' },
+  { id: 'line_sin', name: "x′ = sin(x) (Periodic)", expr: 'sin(x)' },
+];
+
+export function rk4SlopeStep(slopeFn, x, y, h) {
+  const safeVal = (px, py) => {
+    const v = slopeFn(px, py);
+    return Number.isFinite(v) ? v : NaN;
+  };
+  const k1 = safeVal(x, y);
+  if (!Number.isFinite(k1)) return NaN;
+  const k2 = safeVal(x + 0.5 * h, y + 0.5 * h * k1);
+  if (!Number.isFinite(k2)) return NaN;
+  const k3 = safeVal(x + 0.5 * h, y + 0.5 * h * k2);
+  if (!Number.isFinite(k3)) return NaN;
+  const k4 = safeVal(x + h, y + h * k3);
+  if (!Number.isFinite(k4)) return NaN;
+  return y + (h / 6) * (k1 + 2 * k2 + 2 * k3 + k4);
+}
+
+export function computeEulerTable(slopeFn, x0, y0, h = 0.5, steps = 6) {
+  const rows = [];
+  let x = Number(x0);
+  let y = Number(y0);
+  const stepSize = Number(h);
+  const count = Math.max(1, Math.min(20, Math.floor(steps)));
+  if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(stepSize) || stepSize === 0) {
+    return rows;
+  }
+  for (let i = 0; i <= count; i++) {
+    const slope = slopeFn(x, y);
+    if (!Number.isFinite(slope)) {
+      rows.push({ step: i, x, y, slope: NaN, dy: NaN });
+      break;
+    }
+    const dy = stepSize * slope;
+    rows.push({ step: i, x, y, slope, dy });
+    x = x + stepSize;
+    y = y + dy;
+    if (!Number.isFinite(y) || Math.abs(y) > 1e6) break;
+  }
+  return rows;
+}
+
+export function numericalJacobian2D(evalFn, x, y, eps = 1e-5) {
+  const xp = evalFn(x + eps, y, 0);
+  const xm = evalFn(x - eps, y, 0);
+  const yp = evalFn(x, y + eps, 0);
+  const ym = evalFn(x, y - eps, 0);
+  const inv = 1 / (2 * eps);
+  return [
+    (xp.dx - xm.dx) * inv,
+    (yp.dx - ym.dx) * inv,
+    (xp.dy - xm.dy) * inv,
+    (yp.dy - ym.dy) * inv,
+  ];
+}
+
+export function classifyEquilibrium2D(jac, { isLinear = false } = {}) {
+  const analysis = analyze2x2(jac);
+  const [e1, e2] = analysis.eigenvalues;
+  const tol = 1e-4;
+  const zeroDetTol = 1e-5;
+  const hasZeroReal = Math.abs(e1.re) < tol || Math.abs(e2.re) < tol;
+  const isDegenerate = Math.abs(analysis.det) < zeroDetTol || Math.abs(analysis.thirdVal) < 1e-4;
+  const isPureCenter = Math.abs(analysis.tr) < tol && analysis.det > zeroDetTol;
+
+  let shortLabel = 'Equilibrium';
+  let typeKey = 'other';
+  let isNonHyperbolic = false;
+  let warning = '';
+
+  if (isPureCenter) {
+    isNonHyperbolic = !isLinear;
+    typeKey = 'center';
+    shortLabel = isLinear ? 'Center' : 'Center (unconfirmed)';
+    warning = isLinear
+      ? 'Purely imaginary eigenvalues yield closed harmonic orbits for this exact linear system.'
+      : 'Non-hyperbolic center (Re(λ) ≈ 0): linearization alone cannot prove closed orbits in a nonlinear system. Confirm with a conserved quantity, Lyapunov function, or symmetry.';
+  } else if (Math.abs(analysis.det) < zeroDetTol) {
+    isNonHyperbolic = !isLinear;
+    typeKey = 'degenerate';
+    shortLabel = analysis.rank === 0 ? 'Zero Jacobian' : 'Non-isolated / det ≈ 0';
+    if (!isLinear) {
+      warning = 'Non-hyperbolic equilibrium (det(J) ≈ 0): Hartman–Grobman does not apply. Higher-order terms decide local stability.';
+    }
+  } else if (analysis.det < 0) {
+    typeKey = 'saddle';
+    shortLabel = 'Saddle';
+  } else if (analysis.thirdVal < -1e-4) {
+    if (hasZeroReal) {
+      isNonHyperbolic = !isLinear;
+      typeKey = 'center';
+      shortLabel = 'Center / borderline spiral';
+      warning = 'Eigenvalues lie very close to the imaginary axis. Numerical precision or higher-order terms can switch stability.';
+    } else if (analysis.tr < 0) {
+      typeKey = 'spiral_sink';
+      shortLabel = 'Stable spiral';
+    } else {
+      typeKey = 'spiral_source';
+      shortLabel = 'Unstable spiral';
+    }
+  } else {
+    typeKey = analysis.tr < 0 ? 'sink' : 'source';
+    shortLabel = Math.abs(analysis.thirdVal) < 1e-4
+      ? (analysis.tr < 0 ? 'Degenerate sink' : 'Degenerate source')
+      : (analysis.tr < 0 ? 'Stable node' : 'Unstable node');
+    if (isDegenerate && !isLinear) {
+      warning = 'Repeated eigenvalue (Δ ≈ 0): a small nonlinear perturbation can turn a degenerate node into a spiral.';
+    }
+  }
+
+  return {
+    ...analysis,
+    jacobian: jac.map((v) => (Math.abs(v) < 1e-8 ? 0 : v)),
+    shortLabel,
+    typeKey,
+    isNonHyperbolic,
+    warning,
+  };
+}
+
+export function findEquilibria2D(
+  evalFn,
+  bounds = { xMin: -5, xMax: 5, yMin: -5, yMax: 5 },
+  options = {}
+) {
+  const { gridN = 7, maxRoots = 16, dedupTol = 2e-3, residTol = 1e-6, isLinear = false } = options;
+  const xMin = Number(bounds.xMin);
+  const xMax = Number(bounds.xMax);
+  const yMin = Number(bounds.yMin);
+  const yMax = Number(bounds.yMax);
+  const spanX = Math.max(0.5, xMax - xMin);
+  const spanY = Math.max(0.5, yMax - yMin);
+
+  const seeds = [[0, 0]];
+  for (let i = 0; i < gridN; i++) {
+    const fx = gridN === 1 ? 0.5 : (i + 0.5) / gridN;
+    for (let j = 0; j < gridN; j++) {
+      const fy = gridN === 1 ? 0.5 : (j + 0.5) / gridN;
+      seeds.push([xMin + fx * spanX, yMin + fy * spanY]);
+    }
+  }
+
+  const found = [];
+
+  for (const [sx, sy] of seeds) {
+    let x = sx;
+    let y = sy;
+    let converged = false;
+
+    for (let iter = 0; iter < 36; iter++) {
+      const val = evalFn(x, y, 0);
+      if (!Number.isFinite(val.dx) || !Number.isFinite(val.dy)) break;
+      const err = Math.hypot(val.dx, val.dy);
+      if (err < residTol) {
+        converged = true;
+        break;
+      }
+
+      const [j00, j01, j10, j11] = numericalJacobian2D(evalFn, x, y);
+      if (!Number.isFinite(j00) || !Number.isFinite(j01) || !Number.isFinite(j10) || !Number.isFinite(j11)) break;
+
+      let stepX = 0;
+      let stepY = 0;
+      const det = j00 * j11 - j01 * j10;
+      if (Math.abs(det) > 1e-10) {
+        stepX = -(j11 * val.dx - j01 * val.dy) / det;
+        stepY = -(-j10 * val.dx + j00 * val.dy) / det;
+      } else {
+        // Tiny Levenberg–Marquardt fallback near singular Jacobians
+        const damp = 1e-3;
+        const a = j00 * j00 + j10 * j10 + damp;
+        const b = j00 * j01 + j10 * j11;
+        const d = j01 * j01 + j11 * j11 + damp;
+        const r0 = j00 * val.dx + j10 * val.dy;
+        const r1 = j01 * val.dx + j11 * val.dy;
+        const mDet = a * d - b * b;
+        if (Math.abs(mDet) < 1e-14) break;
+        stepX = -(d * r0 - b * r1) / mDet;
+        stepY = -(-b * r0 + a * r1) / mDet;
+      }
+
+      if (!Number.isFinite(stepX) || !Number.isFinite(stepY)) break;
+      // Cap oversized jumps
+      const stepMag = Math.hypot(stepX, stepY);
+      const maxJump = Math.max(spanX, spanY) * 0.5;
+      if (stepMag > maxJump) {
+        stepX *= maxJump / stepMag;
+        stepY *= maxJump / stepMag;
+      }
+
+      // Backtracking line search
+      let alpha = 1;
+      let accepted = false;
+      for (let ls = 0; ls < 8; ls++) {
+        const nx = x + alpha * stepX;
+        const ny = y + alpha * stepY;
+        const nv = evalFn(nx, ny, 0);
+        if (Number.isFinite(nv.dx) && Number.isFinite(nv.dy)) {
+          const nErr = Math.hypot(nv.dx, nv.dy);
+          if (nErr < err || nErr < residTol) {
+            x = nx;
+            y = ny;
+            accepted = true;
+            break;
+          }
+        }
+        alpha *= 0.5;
+      }
+      if (!accepted) break;
+      if (Math.hypot(x - sx, y - sy) > Math.max(spanX, spanY) * 4) break;
+    }
+
+    if (!converged) continue;
+    const marginX = spanX * 0.08;
+    const marginY = spanY * 0.08;
+    if (x < xMin - marginX || x > xMax + marginX || y < yMin - marginY || y > yMax + marginY) continue;
+
+    const finalVal = evalFn(x, y, 0);
+    const residual = Math.hypot(finalVal.dx, finalVal.dy);
+    if (!Number.isFinite(residual) || residual > residTol * 10) continue;
+
+    const cleanX = Math.abs(x) < 1e-6 ? 0 : x;
+    const cleanY = Math.abs(y) < 1e-6 ? 0 : y;
+
+    const existing = found.find((r) => Math.hypot(r.x - cleanX, r.y - cleanY) < dedupTol);
+    if (existing) {
+      if (residual < existing.residual) {
+        existing.x = cleanX;
+        existing.y = cleanY;
+        existing.residual = residual;
+      }
+      continue;
+    }
+    found.push({ x: cleanX, y: cleanY, residual });
+  }
+
+  found.sort((a, b) => (Math.abs(a.x - b.x) > 1e-3 ? a.x - b.x : a.y - b.y));
+  return found.slice(0, maxRoots).map((pt) => {
+    const jac = numericalJacobian2D(evalFn, pt.x, pt.y);
+    const info = classifyEquilibrium2D(jac, { isLinear });
+    return {
+      x: pt.x,
+      y: pt.y,
+      residual: pt.residual,
+      ...info,
+    };
+  });
+}
+
+export function findEquilibria1D(fFn, xMin = -5, xMax = 5, samples = 300) {
+  const step = (xMax - xMin) / samples;
+  const candidates = [];
+
+  const safeF = (x) => {
+    const v = fFn(x);
+    return Number.isFinite(v) ? v : NaN;
+  };
+
+  let prevX = xMin;
+  let prevF = safeF(prevX);
+
+  for (let i = 1; i <= samples; i++) {
+    const curX = xMin + i * step;
+    const curF = safeF(curX);
+    if (Number.isFinite(prevF) && Number.isFinite(curF)) {
+      if (Math.abs(prevF) < 1e-7) {
+        candidates.push(prevX);
+      } else if (prevF * curF < 0) {
+        // Bisection refinement
+        let a = prevX;
+        let b = curX;
+        let fa = prevF;
+        for (let it = 0; it < 44; it++) {
+          const mid = 0.5 * (a + b);
+          const fm = safeF(mid);
+          if (!Number.isFinite(fm)) break;
+          if (Math.abs(fm) < 1e-10) {
+            a = b = mid;
+            break;
+          }
+          if (fa * fm < 0) {
+            b = mid;
+          } else {
+            a = mid;
+            fa = fm;
+          }
+        }
+        candidates.push(0.5 * (a + b));
+      } else if (i < samples) {
+        // Detect tangent / even-multiplicity roots (e.g. x' = x^2 -> semi-stable at 0)
+        const nextF = safeF(curX + step);
+        if (Number.isFinite(nextF) && Math.abs(curF) <= Math.abs(prevF) && Math.abs(curF) <= Math.abs(nextF)) {
+          // Golden-section search on |f(x)| inside [prevX, curX + step]
+          let a = prevX;
+          let b = curX + step;
+          const phi = 0.6180339887498949;
+          let c = b - phi * (b - a);
+          let d = a + phi * (b - a);
+          let fc = Math.abs(safeF(c));
+          let fd = Math.abs(safeF(d));
+          for (let it = 0; it < 40; it++) {
+            if (fc < fd) {
+              b = d; d = c; fd = fc; c = b - phi * (b - a); fc = Math.abs(safeF(c));
+            } else {
+              a = c; c = d; fc = fd; d = a + phi * (b - a); fd = Math.abs(safeF(d));
+            }
+          }
+          const root = 0.5 * (a + b);
+          if (Math.abs(safeF(root)) < 1e-5) candidates.push(root);
+        }
+      }
+    }
+    prevX = curX;
+    prevF = curF;
+  }
+
+  const roots = [];
+  for (const r of candidates) {
+    if (r < xMin - 1e-3 || r > xMax + 1e-3) continue;
+    const fVal = safeF(r);
+    if (!Number.isFinite(fVal) || Math.abs(fVal) > 1e-4) continue;
+    const cleanR = Math.abs(r) < 1e-5 ? 0 : r;
+    if (roots.some((ex) => Math.abs(ex.x - cleanR) < 5e-3)) continue;
+
+    const eps = 1e-4;
+    const df = (safeF(cleanR + eps) - safeF(cleanR - eps)) / (2 * eps);
+    const leftVal = safeF(cleanR - 0.02);
+    const rightVal = safeF(cleanR + 0.02);
+    let kind = 'neutral';
+    let label = 'Non-isolated / flat';
+    if (leftVal > 0 && rightVal < 0) {
+      kind = 'stable';
+      label = 'Stable (attractor)';
+    } else if (leftVal < 0 && rightVal > 0) {
+      kind = 'unstable';
+      label = 'Unstable (repeller)';
+    } else if ((leftVal > 0 && rightVal > 0) || (leftVal < 0 && rightVal < 0)) {
+      kind = 'semistable';
+      label = leftVal > 0 ? 'Semi-stable (→ • →)' : 'Semi-stable (← • ←)';
+    }
+
+    roots.push({
+      x: cleanR,
+      df: Math.abs(df) < 1e-6 ? 0 : df,
+      kind,
+      label,
+    });
+  }
+
+  return roots.sort((a, b) => a.x - b.x);
+}
+
+// =========================================================================
+// Adaptive Dormand–Prince RK45, Saddle Separatrix Seeds, & 1D Potential
+// =========================================================================
+
+/**
+ * Single Dormand–Prince 5(4) embedded Runge–Kutta step.
+ * Returns updated state, embedded 4th/5th-order error norm, and next state.
+ */
+export function rk45Step(evalFn, x, y, z, h) {
+  const k1 = evalFn(x, y, z);
+  const k2 = evalFn(
+    x + h * (1 / 5) * k1.dx,
+    y + h * (1 / 5) * k1.dy,
+    z + h * (1 / 5) * k1.dz
+  );
+  const k3 = evalFn(
+    x + h * ((3 / 40) * k1.dx + (9 / 40) * k2.dx),
+    y + h * ((3 / 40) * k1.dy + (9 / 40) * k2.dy),
+    z + h * ((3 / 40) * k1.dz + (9 / 40) * k2.dz)
+  );
+  const k4 = evalFn(
+    x + h * ((44 / 45) * k1.dx - (56 / 15) * k2.dx + (32 / 9) * k3.dx),
+    y + h * ((44 / 45) * k1.dy - (56 / 15) * k2.dy + (32 / 9) * k3.dy),
+    z + h * ((44 / 45) * k1.dz - (56 / 15) * k2.dz + (32 / 9) * k3.dz)
+  );
+  const k5 = evalFn(
+    x + h * ((19372 / 6561) * k1.dx - (25360 / 2187) * k2.dx + (64448 / 6561) * k3.dx - (212 / 729) * k4.dx),
+    y + h * ((19372 / 6561) * k1.dy - (25360 / 2187) * k2.dy + (64448 / 6561) * k3.dy - (212 / 729) * k4.dy),
+    z + h * ((19372 / 6561) * k1.dz - (25360 / 2187) * k2.dz + (64448 / 6561) * k3.dz - (212 / 729) * k4.dz)
+  );
+  const k6 = evalFn(
+    x + h * ((9017 / 3168) * k1.dx - (355 / 33) * k2.dx + (46732 / 5247) * k3.dx + (49 / 176) * k4.dx - (5103 / 18656) * k5.dx),
+    y + h * ((9017 / 3168) * k1.dy - (355 / 33) * k2.dy + (46732 / 5247) * k3.dy + (49 / 176) * k4.dy - (5103 / 18656) * k5.dy),
+    z + h * ((9017 / 3168) * k1.dz - (355 / 33) * k2.dz + (46732 / 5247) * k3.dz + (49 / 176) * k4.dz - (5103 / 18656) * k5.dz)
+  );
+
+  // 5th-order solution
+  const x5 = x + h * ((35 / 384) * k1.dx + (500 / 1113) * k3.dx + (125 / 192) * k4.dx - (2187 / 6784) * k5.dx + (11 / 84) * k6.dx);
+  const y5 = y + h * ((35 / 384) * k1.dy + (500 / 1113) * k3.dy + (125 / 192) * k4.dy - (2187 / 6784) * k5.dy + (11 / 84) * k6.dy);
+  const z5 = z + h * ((35 / 384) * k1.dz + (500 / 1113) * k3.dz + (125 / 192) * k4.dz - (2187 / 6784) * k5.dz + (11 / 84) * k6.dz);
+
+  const k7 = evalFn(x5, y5, z5);
+
+  // Error estimate (5th - 4th order difference)
+  const e1 = 71 / 57600, e3 = -71 / 16695, e4 = 71 / 1920, e5 = -17253 / 339200, e6 = 22 / 525, e7 = -1 / 40;
+  const ex = h * (e1 * k1.dx + e3 * k3.dx + e4 * k4.dx + e5 * k5.dx + e6 * k6.dx + e7 * k7.dx);
+  const ey = h * (e1 * k1.dy + e3 * k3.dy + e4 * k4.dy + e5 * k5.dy + e6 * k6.dy + e7 * k7.dy);
+  const ez = h * (e1 * k1.dz + e3 * k3.dz + e4 * k4.dz + e5 * k5.dz + e6 * k6.dz + e7 * k7.dz);
+
+  const err = Math.hypot(ex, ey, ez);
+  return { x: x5, y: y5, z: z5, err };
+}
+
+/**
+ * Generates stable/unstable manifold seed directions (±ε v) around 2D saddle equilibria.
+ */
+export function computeSeparatrixSeeds2D(equilibria = [], eps = 0.045) {
+  const seeds = [];
+  for (const eq of equilibria) {
+    const isSaddle = eq.typeKey === 'saddle' || (Number.isFinite(eq.det) && eq.det < -1e-6);
+    if (!isSaddle || !Array.isArray(eq.eigenLines)) continue;
+    for (const line of eq.eigenLines) {
+      const len = Math.hypot(line.vx, line.vy);
+      if (len < 1e-8) continue;
+      const ux = line.vx / len;
+      const uy = line.vy / len;
+      const isUnstable = line.lambda > 0;
+      for (const sgn of [-1, 1]) {
+        seeds.push({
+          x: eq.x + sgn * eps * ux,
+          y: eq.y + sgn * eps * uy,
+          eqX: eq.x,
+          eqY: eq.y,
+          dir: isUnstable ? 1 : -1,
+          kind: isUnstable ? 'unstable' : 'stable',
+        });
+      }
+    }
+  }
+  return seeds;
+}
+
+/**
+ * Computes the 1D potential energy curve V(x) = -∫ f(x) dx via composite trapezoidal integration.
+ * Shifted so V(0) ≈ 0 (or min/max balanced cleanly around zero).
+ */
+export function computePotential1D(fFn, xMin = -5, xMax = 5, samples = 240) {
+  const n = Math.max(40, Math.floor(samples));
+  const dx = (xMax - xMin) / n;
+  const pts = [];
+  let acc = 0;
+  let prevF = fFn(xMin);
+  if (!Number.isFinite(prevF)) prevF = 0;
+  pts.push({ x: xMin, v: 0 });
+  for (let i = 1; i <= n; i++) {
+    const x = xMin + i * dx;
+    let curF = fFn(x);
+    if (!Number.isFinite(curF) || Math.abs(curF) > 1e4) {
+      pts.push({ x, v: NaN });
+      prevF = 0;
+      continue;
+    }
+    acc += -0.5 * (prevF + curF) * dx;
+    pts.push({ x, v: acc });
+    prevF = curF;
+  }
+  // Re-center around the value closest to x = 0 (or mean)
+  let zeroRef = pts.reduce((best, p) =>
+    Number.isFinite(p.v) && Math.abs(p.x) < Math.abs(best.x) ? p : best,
+    { x: Infinity, v: 0 }
+  );
+  const shift = Number.isFinite(zeroRef.v) ? zeroRef.v : 0;
+  return pts.map((p) => ({ x: p.x, v: Number.isFinite(p.v) ? p.v - shift : NaN }));
+}
+

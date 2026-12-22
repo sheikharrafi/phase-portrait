@@ -12,6 +12,7 @@ import {
   DEFAULT_TITLE,
   DEFAULT_DESCRIPTION,
   SEO_PRESET_PAGES,
+  STATIC_DOC_PAGES,
 } from '../lib/seo.js';
 
 test('resolveOrigin prefers valid APP_URL over request headers', () => {
@@ -42,19 +43,25 @@ test('buildRobotsTxt references dynamic sitemap.xml and Agentmap', () => {
   assert.match(txt, /Disallow: \/api\//);
 });
 
-test('buildSitemapXml emits valid XML with lastmod and preset deep links', () => {
-  const xml = buildSitemapXml('https://phaselab.example.com', '2026-12-18T00:00:00.000Z');
-  assert.match(xml, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
-  assert.match(xml, /<loc>https:\/\/phaselab\.example\.com\/<\/loc>/);
-  assert.match(xml, /<lastmod>2026-12-18<\/lastmod>/);
-  assert.match(xml, /<image:loc>https:\/\/phaselab\.example\.com\/og-image\.png<\/image:loc>/);
-  for (const preset of SEO_PRESET_PAGES) {
-    assert.ok(xml.includes(`?preset=${preset.id}`), `Missing preset ${preset.id} in sitemap`);
+test('buildSitemapXml omits query-param presets by default and supports optional preset mode', () => {
+  const defaultXml = buildSitemapXml('https://phaselab.example.com', '2026-12-22T00:00:00.000Z');
+  assert.match(defaultXml, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
+  assert.match(defaultXml, /<loc>https:\/\/phaselab\.example\.com\/<\/loc>/);
+  assert.match(defaultXml, /<lastmod>2026-12-22<\/lastmod>/);
+  assert.match(defaultXml, /<image:loc>https:\/\/phaselab\.example\.com\/og-image\.png<\/image:loc>/);
+  assert.ok(!defaultXml.includes('?preset='), 'Default sitemap must omit query-param duplicates');
+  for (const doc of STATIC_DOC_PAGES) {
+    assert.ok(
+      defaultXml.includes(`<loc>https://phaselab.example.com${doc.path}</loc>`),
+      `Missing ${doc.path} in default sitemap`
+    );
   }
-  const canonicalOnly = buildSitemapXml('https://phaselab.example.com', '2026-12-18T00:00:00.000Z', {
-    includePresetsInSitemap: false,
+  const withPresets = buildSitemapXml('https://phaselab.example.com', '2026-12-22T00:00:00.000Z', {
+    includePresetsInSitemap: true,
   });
-  assert.ok(!canonicalOnly.includes('?preset='), 'Static canonical sitemap must omit query-param duplicates');
+  for (const preset of SEO_PRESET_PAGES) {
+    assert.ok(withPresets.includes(`?preset=${preset.id}`), `Missing preset ${preset.id} in preset sitemap`);
+  }
 });
 
 test('SEO title and meta descriptions stay within Google and Bing length limits', () => {
@@ -63,6 +70,13 @@ test('SEO title and meta descriptions stay within Google and Bing length limits'
     DEFAULT_DESCRIPTION.length >= 100 && DEFAULT_DESCRIPTION.length <= 155,
     `Description length ${DEFAULT_DESCRIPTION.length} out of range`
   );
+  for (const doc of STATIC_DOC_PAGES) {
+    assert.ok(doc.title.length >= 25 && doc.title.length <= 60, `Doc ${doc.path} title length ${doc.title.length} out of range`);
+    assert.ok(
+      doc.description.length >= 100 && doc.description.length <= 155,
+      `Doc ${doc.path} desc length ${doc.description.length} out of range`
+    );
+  }
   for (const preset of SEO_PRESET_PAGES) {
     assert.ok(preset.title.length <= 60, `Preset ${preset.id} title too long (${preset.title.length})`);
     assert.ok(
@@ -76,6 +90,9 @@ test('buildLlmsTxt, buildWebManifest, and buildArdManifest return expected struc
   const llms = buildLlmsTxt('https://phaselab.example.com');
   assert.match(llms, /# PhaseLab/);
   assert.match(llms, /Van der Pol/);
+  for (const doc of STATIC_DOC_PAGES) {
+    assert.ok(llms.includes(`https://phaselab.example.com${doc.path}`), `Missing ${doc.path} in llms.txt`);
+  }
   const manifest = buildWebManifest();
   assert.equal(manifest.short_name, 'PhaseLab');
   assert.equal(manifest.display, 'standalone');
@@ -87,23 +104,29 @@ test('buildLlmsTxt, buildWebManifest, and buildArdManifest return expected struc
   assert.ok(Array.isArray(ard.entries[0].representativeQueries) && ard.entries[0].representativeQueries.length >= 2);
 });
 
-test('injectSeoHead injects canonical, OG image, JSON-LD, and optional GSC verification safely', () => {
+test('injectSeoHead maps preset canonicals to dedicated example pages and omits deprecated FAQPage JSON-LD', () => {
   const tpl = `<!DOCTYPE html><html><head><!-- SEO_META_START --><title>Old</title><!-- SEO_META_END --></head><body></body></html>`;
   const out = injectSeoHead(tpl, {
     origin: 'https://phaselab.example.com',
     presetId: '2_vdp',
-    lastModIso: '2026-12-18T12:00:00.000Z',
+    lastModIso: '2026-12-22T12:00:00.000Z',
     googleSiteVerification: 'abc123_XYZ-verification',
   });
   assert.match(out, /Van der Pol Oscillator Phase Portrait/);
-  assert.match(out, /rel="canonical" href="https:\/\/phaselab\.example\.com\/\?preset=2_vdp"/);
+  assert.match(out, /rel="canonical" href="https:\/\/phaselab\.example\.com\/examples\/van-der-pol\/"/);
   assert.match(out, /property="og:image" content="https:\/\/phaselab\.example\.com\/og-image\.png"/);
   assert.match(out, /name="google-site-verification" content="abc123_XYZ-verification"/);
   assert.match(out, /"@type":"WebApplication"/);
-  assert.match(out, /"@type":"FAQPage"/);
+  assert.ok(!out.includes('"@type":"FAQPage"'), 'Deprecated FAQPage JSON-LD should be omitted');
   assert.match(out, /"url":"https:\/\/skrafi\.dev"/);
-  assert.match(out, /"dateModified":"2026-12-18T12:00:00\.000Z"/);
-  assert.match(out, /Jacobian matrix/);
+  assert.match(out, /"dateModified":"2026-12-22T12:00:00\.000Z"/);
+  assert.match(out, /Jacobian linearization/);
+
+  const unmapped = injectSeoHead(tpl, {
+    origin: 'https://phaselab.example.com',
+    presetId: '2_sink',
+  });
+  assert.match(unmapped, /rel="canonical" href="https:\/\/phaselab\.example\.com\/"/);
 });
 
 test('injectSeoHead ignores invalid verification tokens and escapes script tags in JSON-LD', () => {

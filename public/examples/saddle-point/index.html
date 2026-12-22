@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Saddle Point Phase Portrait &amp; Eigenvalues — PhaseLab</title>
+  <meta name="description" content="Worked 2D saddle point analysis for A=[1,2;2,1]: eigenvalues 3 and -1, stable/unstable eigenvectors, Wronskian, and general solution X(t)." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://phaselab.skrafi.dev/examples/saddle-point/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="PhaseLab" />
+  <meta property="og:title" content="Saddle Point Phase Portrait &amp; Eigenvalues — PhaseLab" />
+  <meta property="og:description" content="Worked 2D saddle point analysis for A=[1,2;2,1]: eigenvalues 3 and -1, stable/unstable eigenvectors, Wronskian, and general solution X(t)." />
+  <meta property="og:url" content="https://phaselab.skrafi.dev/examples/saddle-point/" />
+  <meta property="og:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Saddle Point Phase Portrait &amp; Eigenvalues — PhaseLab" />
+  <meta name="twitter:description" content="Complete linear eigenanalysis, stable/unstable manifolds, Wronskian, and general solution for A = [1, 2; 2, 1]." />
+  <meta name="twitter:image" content="https://phaselab.skrafi.dev/og-image.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" />
+  <link rel="stylesheet" href="/docs.css" />
+  <script src="/theme-init.js"></script>
+  <script defer src="/nav-prefetch.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Saddle Point Phase Portrait & Eigenvalue Analysis","description":"Step-by-step worked solution of the 2x2 linear saddle system X′ = [1, 2; 2, 1] X with eigenvalues 3 and -1.","url":"https://phaselab.skrafi.dev/examples/saddle-point/","dateModified":"2026-12-21","author":{"@type":"Person","name":"Sheikh Arrafi","alternateName":"SK.Arrafi","url":"https://skrafi.dev"},"publisher":{"@type":"Organization","name":"PhaseLab","url":"https://phaselab.skrafi.dev/"},"mainEntityOfPage":"https://phaselab.skrafi.dev/examples/saddle-point/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PhaseLab","item":"https://phaselab.skrafi.dev/"},{"@type":"ListItem","position":2,"name":"Saddle Point","item":"https://phaselab.skrafi.dev/examples/saddle-point/"}]}]}</script>
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <a href="/" class="doc-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5.25" fill="var(--bg-canvas)" stroke="var(--border-strong)" stroke-width="1.2" />
+          <path d="M4 12h16M12 4v16" stroke="var(--text-muted)" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M5 18.2C8.8 13.8 10.6 12 12 12s3.2-1.8 7-6.2" stroke="var(--accent-green)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="1.8" fill="var(--plot-red)" />
+        </svg>
+        <span>PhaseLab</span>
+      </a>
+      <nav class="doc-nav" aria-label="Primary navigation">
+        <a href="/guides/equilibrium-classification/">Classification</a>
+        <a href="/guides/jacobian-linearization/">Jacobian</a>
+        <a href="/slope-field/">Slope Field</a>
+        <a href="/embed/">Embed</a>
+        <a href="/">Plotter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">PhaseLab</a> <span aria-hidden="true">/</span>
+      <span>Examples</span> <span aria-hidden="true">/</span>
+      <span>Saddle point</span>
+    </nav>
+
+    <div class="doc-eyebrow">2D Linear System · Opposite-Sign Eigenvalues</div>
+    <h1>Saddle point phase portrait</h1>
+    <p class="doc-lede">
+      A saddle point arises whenever a 2×2 matrix has one positive and one negative real eigenvalue (<span class="math-serif">det(A) &lt; 0</span>). Almost every trajectory escapes to infinity along the unstable eigenvector, except those lying exactly on the stable eigenvector line.
+    </p>
+
+    <div class="doc-actions">
+      <a href="/?preset=2_saddle" class="btn btn-primary">Open in PhaseLab →</a>
+      <a href="/guides/equilibrium-classification/" class="btn">Full 2×2 classification table</a>
+    </div>
+
+    <div class="eq-box">
+      <div class="eq-label">Exact PhaseLab Preset Matrix (ID: 2_saddle)</div>
+      <div class="eq-math">x′ = x + 2y<br />y′ = 2x + y &nbsp;&nbsp; (A = [1, 2; 2, 1])</div>
+      <div class="eq-meta">Symmetric matrix ⇒ orthogonal eigenvectors <span class="math-serif">(1, 1)ᵀ ⊥ (1, −1)ᵀ</span>.</div>
+    </div>
+
+    <figure class="doc-figure">
+      <svg viewBox="0 0 640 270" role="img" aria-label="2D saddle point phase portrait showing unstable eigenvector y = x pointing outward, stable eigenvector y = -x pointing inward, and hyperbolic trajectories curving toward y = x.">
+        <g stroke="var(--text-muted)" stroke-width="1">
+          <line x1="0" y1="135" x2="640" y2="135" opacity="0.5" />
+          <line x1="320" y1="0" x2="320" y2="270" opacity="0.5" />
+        </g>
+        <!-- Unstable manifold y = x (red) -->
+        <line x1="190" y1="265" x2="450" y2="5" stroke="var(--plot-red)" stroke-width="2" stroke-dasharray="6 4" />
+        <!-- Stable manifold y = -x (green) -->
+        <line x1="190" y1="5" x2="450" y2="265" stroke="var(--accent-green)" stroke-width="2" stroke-dasharray="6 4" />
+        <!-- Hyperbolic branches -->
+        <path d="M250 14 C312 88 338 98 422 24" fill="none" stroke="var(--plot-blue)" stroke-width="2" />
+        <path d="M390 256 C328 182 302 172 218 246" fill="none" stroke="var(--plot-blue)" stroke-width="2" />
+        <path d="M188 78 C268 135 280 120 202 222" fill="none" stroke="var(--plot-blue)" stroke-width="1.8" opacity="0.8" />
+        <path d="M452 192 C372 135 360 150 438 48" fill="none" stroke="var(--plot-blue)" stroke-width="1.8" opacity="0.8" />
+        <!-- Saddle origin -->
+        <circle cx="320" cy="135" r="5" fill="var(--bg-canvas)" stroke="var(--plot-red)" stroke-width="2.4" />
+        <rect x="444" y="16" width="142" height="17" rx="3" fill="var(--bg-canvas)" opacity="0.92" />
+        <text x="448" y="29" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--plot-red)">λ₁ = 3, v₁ = (1, 1)ᵀ</text>
+        <rect x="44" y="16" width="152" height="17" rx="3" fill="var(--bg-canvas)" opacity="0.92" />
+        <text x="48" y="29" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--accent-green)">λ₂ = −1, v₂ = (1, −1)ᵀ</text>
+      </svg>
+      <figcaption>Phase plane of <span class="math-serif">A = [1, 2; 2, 1]</span>. Flow moves inward along <span class="math-serif">y = −x</span> (green) and escapes outward along <span class="math-serif">y = x</span> (red).</figcaption>
+    </figure>
+
+    <section class="doc-section">
+      <h2>Worked eigenanalysis &amp; general solution</h2>
+      <div class="matrix-inline">Tr(A)  = 1 + 1 = 2
+det(A) = (1)(1) − (2)(2) = −3 &lt; 0
+Δ      = Tr² − 4·det = 4 − (−12) = 16
+
+Characteristic polynomial: λ² − 2λ − 3 = (λ − 3)(λ + 1) = 0
+Eigenvalues:               λ₁ = 3,   λ₂ = −1
+Eigenvectors:              v₁ = (1, 1)ᵀ,   v₂ = (1, −1)ᵀ
+Wronskian:                 W(t) = det[v₁, v₂]·e^(Tr·t) = −2e^(2t) ≠ 0
+General solution:          X(t) = c₁(1, 1)ᵀe^(3t) + c₂(1, −1)ᵀe^(−t)</div>
+      <p>Notice that <span class="math-serif">det(A) = −3 &lt; 0</span> immediately guarantees a saddle point even when <span class="math-serif">Tr(A) &gt; 0</span>. Because <span class="math-serif">λ₁ = 3</span>, any nonzero <span class="math-serif">c₁</span> grows exponentially and pulls the trajectory asymptotic to <span class="math-serif">y = x</span>.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Initial value problem (IVP) walkthrough</h2>
+      <p>Suppose a trajectory starts at <span class="math-serif">X(0) = (2, 0)ᵀ</span>. Using the general solution <span class="math-serif">X(t) = c₁(1, 1)ᵀe^(3t) + c₂(1, −1)ᵀe^(−t)</span>, solve <span class="math-serif">c₁ + c₂ = 2</span> and <span class="math-serif">c₁ − c₂ = 0</span> to get <span class="math-serif">c₁ = 1, c₂ = 1</span>:</p>
+      <div class="matrix-inline">x(t) = e^(3t) + e^(−t)
+y(t) = e^(3t) − e^(−t)</div>
+      <p>Notice the invariant hyperbola obtained by multiplying <span class="math-serif">(x + y)(x − y)</span>: since <span class="math-serif">x + y = 2c₁e^(3t)</span> and <span class="math-serif">x − y = 2c₂e^(−t)</span>, eliminating <span class="math-serif">t</span> yields <span class="math-serif">(x + y)(x − y)³ = 16c₁c₂³</span>. Every off-manifold curve approaches the unstable line <span class="math-serif">y = x</span> as <span class="math-serif">t → +∞</span> and the stable line <span class="math-serif">y = −x</span> as <span class="math-serif">t → −∞</span>.</p>
+      <p>In PhaseLab, enable the <strong>Separatrices</strong> toggle in the Layers panel to highlight both eigenlines directly over the vector field and click anywhere near <span class="math-serif">y = −x</span> to see how tiny rounding errors eventually bend trajectories away along <span class="math-serif">y = x</span>.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Python (Matplotlib) streamplot snippet</h2>
+      <div class="matrix-inline">import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-4, 4, 30)
+y = np.linspace(-4, 4, 30)
+X, Y = np.meshgrid(x, y)
+U, V = X + 2*Y, 2*X + Y
+
+plt.streamplot(X, Y, U, V, density=1.2, color='#1d4ed8')
+plt.plot([-4, 4], [-4, 4], '--', color='#dc2626', label='Unstable y = x')
+plt.plot([-4, 4], [4, -4], '--', color='#15803d', label='Stable y = -x')
+plt.axhline(0, color='#94a3b8', lw=0.7); plt.axvline(0, color='#94a3b8', lw=0.7)
+plt.legend(); plt.title('Saddle Point: A = [1, 2; 2, 1]'); plt.show()</div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Thinking Tr(A) &gt; 0 implies an unstable node/source:</strong> always check <span class="math-serif">det(A)</span> first. Whenever <span class="math-serif">det(A) &lt; 0</span>, the origin is a saddle regardless of trace sign.</li>
+        <li><strong>Labeling a saddle “semi-stable”:</strong> a saddle is strictly <em>unstable</em> in the Lyapunov sense because arbitrarily small perturbations off the stable line grow unboundedly.</li>
+        <li><strong>Reversing eigenvector arrow directions:</strong> the eigenvalue sign decides the arrow. Here <span class="math-serif">λ₁ = +3 &gt; 0</span> points <em>away</em> from the origin along <span class="math-serif">(1, 1)ᵀ</span>, while <span class="math-serif">λ₂ = −1 &lt; 0</span> points <em>toward</em> the origin along <span class="math-serif">(1, −1)ᵀ</span>.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>Frequently asked questions</h2>
+      <h3>Can a saddle point occur in a nonlinear system?</h3>
+      <p>Yes. Whenever a nonlinear equilibrium has Jacobian determinant <span class="math-serif">det(J) &lt; 0</span>, it is hyperbolic and locally topologically conjugate to a linear saddle by the Hartman–Grobman theorem — for example, the upright equilibrium <span class="math-serif">(±π, 0)</span> of the damped pendulum and the barrier <span class="math-serif">(0, 0)</span> of the Duffing double-well oscillator.</p>
+      <h3>What is the separatrix of a saddle point?</h3>
+      <p>The stable manifold (incoming branch) acts as a separatrix dividing initial conditions that flow into different regions of phase space, such as competing basins of attraction.</p>
+    </section>
+  </main>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        Made with <span class="footer-heart" aria-label="love">❤</span> by
+        <a href="https://github.com/sheikharrafi" target="_blank" rel="noopener noreferrer" class="footer-author">SK.Arrafi</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/">Plotter</a>
+        <a href="/guides/equilibrium-classification/">Classification</a>
+        <a href="/examples/duffing-oscillator/">Duffing</a>
+        <a href="/about/">About</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

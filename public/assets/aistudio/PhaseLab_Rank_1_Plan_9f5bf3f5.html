@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>PhaseLab Rank 1 Plan — প্রমাণভিত্তিক রিপোর্ট</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f4; --paper:#ffffff; --ink:#12202e; --muted:#5a6b7a; --line:#d8e0e7;
+  --teal:#0b7a66; --teal-soft:#e0f2ec; --amber:#b45309; --amber-soft:#fdf0dd;
+  --red:#b42318; --red-soft:#fdecea; --navy:#12283d; --navy2:#1b3a57;
+  --chip:#e8eef3; --code:#eef3f7;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0c141d;--paper:#131f2c;--ink:#e6edf3;--muted:#9db0c0;--line:#26384a;
+  --teal:#2fbf9f;--teal-soft:#123128;--amber:#f0a04b;--amber-soft:#33240f;
+  --red:#ff8a7a;--red-soft:#3a1a16;--navy:#0a1622;--navy2:#12283d;--chip:#1c2d3f;--code:#1a2a3a;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;font-size:16.5px;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--teal);text-decoration:none;word-break:break-word}
+a:hover{text-decoration:underline}
+code,.mono{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--code);padding:.08em .38em;border-radius:5px}
+h1,h2,h3{font-family:"Noto Serif Bengali",serif;line-height:1.3;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 70px}
+/* hero */
+.hero{background:linear-gradient(150deg,var(--navy) 0%,var(--navy2) 78%);color:#eaf2f8;margin:0 -18px;padding:34px 22px 30px;position:relative;overflow:hidden}
+.hero svg{position:absolute;right:-30px;top:-20px;width:420px;max-width:70vw;opacity:.5;pointer-events:none}
+.hero .kicker{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7fd8c3}
+.hero h1{font-size:clamp(28px,6vw,44px);font-weight:800;max-width:720px;margin:10px 0 12px;position:relative}
+.hero p{max-width:700px;margin:0 0 18px;color:#c6d6e4;position:relative}
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;max-width:860px}
+.verdict div{border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:14px 16px;background:rgba(255,255,255,.06)}
+.verdict b{display:block;font-size:15px}
+.verdict .yes b{color:#7fd8c3}.verdict .no b{color:#ffb59d}
+.verdict span{font-size:14.5px;color:#d5e2ee}
+.meta{margin-top:18px;font-size:13.5px;color:#9db8cc;position:relative}
+.meta code{background:rgba(255,255,255,.12);color:#eaf2f8}
+.hero p code{background:rgba(127,216,195,.18);color:#a7ecd9}
+/* nav */
+nav.toc{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0 10px;display:flex;gap:8px;flex-wrap:wrap}
+nav.toc a{background:var(--paper);border:1px solid var(--line);color:var(--ink);padding:7px 13px;border-radius:999px;font-size:14px;font-weight:600;min-height:36px;display:inline-flex;align-items:center}
+nav.toc a:hover{border-color:var(--teal);text-decoration:none;color:var(--teal)}
+section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px 24px;margin:18px 0}
+section>h2{font-size:clamp(22px,4.5vw,30px);font-weight:800;margin-bottom:6px}
+.lede{color:var(--muted);margin:0 0 18px;max-width:820px}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin-bottom:7px}
+.callout{border-radius:12px;padding:15px 17px;margin:16px 0;font-size:15.5px}
+.callout.warn{background:var(--amber-soft);border:1px solid var(--amber)}
+.callout.good{background:var(--teal-soft);border:1px solid var(--teal)}
+.callout.bad{background:var(--red-soft);border:1px solid var(--red)}
+.callout b:first-child{display:block;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--paper)}
+.card h4{margin:0 0 6px;font-size:16.5px}
+.card p,.card li{font-size:15px}
+.card ul{padding-left:18px;margin-bottom:0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--ink);margin:0 4px 4px 0}
+.tag.hi{background:var(--teal-soft);color:var(--teal)}
+.tag.mid{background:var(--amber-soft);color:var(--amber)}
+.tag.lo{background:var(--chip);color:var(--muted)}
+.tag.risk{background:var(--red-soft);color:var(--red)}
+.src{font-size:13px;color:var(--muted)}
+/* keyword table */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.filters button{font-family:inherit;font-weight:600;font-size:14.5px;padding:8px 15px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.kw-head,.kw-row{display:grid;grid-template-columns:2.2fr 1.6fr .9fr .9fr 1.5fr;gap:12px;padding:12px 10px;align-items:start}
+.kw-head{font-weight:700;font-size:13.5px;color:var(--muted);border-bottom:2px solid var(--line)}
+.kw-row{border-bottom:1px solid var(--line);font-size:15px}
+.kw-row .k{font-family:"JetBrains Mono",monospace;font-size:13.5px;font-weight:600;line-height:1.5}
+.bar{height:8px;background:var(--chip);border-radius:99px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.bar.comp i{background:var(--amber)}
+/* competitor */
+details.comp{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+details.comp summary{cursor:pointer;padding:14px 16px;font-weight:700;font-size:16px;min-height:44px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;list-style:none}
+details.comp summary::-webkit-details-marker{display:none}
+details.comp summary .name{font-family:"JetBrains Mono",monospace;font-size:15px}
+details.comp .body{padding:0 16px 16px;font-size:15px}
+details.comp .body p{margin-bottom:8px}
+.weak{color:var(--red);font-weight:600}.strong{color:var(--teal);font-weight:600}
+/* timeline */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tabs button{font-family:inherit;font-weight:700;font-size:15px;padding:10px 18px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+.panel{display:none}.panel.on{display:block}
+.panel ol{padding-left:24px}
+.panel li{margin-bottom:11px}
+/* sitemap tree */
+.tree{font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.9;background:var(--code);border-radius:12px;padding:16px 18px;overflow-wrap:anywhere}
+.tree b{color:var(--teal)}
+figure{margin:16px 0}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+.sources{font-size:14px}
+.sources li{margin-bottom:6px;overflow-wrap:anywhere}
+footer{color:var(--muted);font-size:14px;text-align:center;padding:10px 0 0}
+@media(max-width:760px){
+  .verdict,.grid2,.grid3{grid-template-columns:1fr}
+  section{padding:20px 16px}
+  .kw-head{display:none}
+  .kw-row{grid-template-columns:1fr;gap:5px;padding:14px 4px}
+  .kw-row>div::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .kw-row>div:first-child::before{content:""}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+<svg viewBox="0 0 400 320" fill="none" aria-hidden="true">
+<g stroke="#7fd8c3" stroke-width="1.6" opacity=".85">
+<path d="M200 160 m-130 0 a130 95 0 1 1 260 0 a130 95 0 1 1 -260 0"/>
+<path d="M200 160 m-95 0 a95 68 0 1 1 190 0 a95 68 0 1 1 -190 0"/>
+<path d="M200 160 m-60 0 a60 42 0 1 1 120 0 a60 42 0 1 1 -120 0"/>
+<path d="M200 160 m-28 0 a28 19 0 1 1 56 0 a28 19 0 1 1 -56 0"/>
+</g>
+<circle cx="200" cy="160" r="4" fill="#ffb59d"/>
+<g stroke="#5b87ad" stroke-width="1"><path d="M0 160H400M200 0V320"/></g>
+</svg>
+<div class="kicker">PhaseLab · Evidence-based SEO + Product Plan</div>
+<h1>Google-এ Rank #1: প্রমাণসহ পুরো প্ল্যান</h1>
+<p><code>phaselab.skrafi.dev</code> — keyword demand, মানুষের আসল দরকার, competitor-দের দুর্বলতা, documentation আর Google ranking কৌশল — সব এক রিপোর্টে — মূল দাবিগুলোর পাশে source link, আর যেখানে সংখ্যা estimate সেখানে স্পষ্ট label।</p>
+<div class="verdict">
+<div class="yes"><b>✓ সম্ভব: “phase portrait plotter”</b><span>এই head term-এর SERP-এ বড় ব্র্যান্ড না, ছোট ও নতুন tool site-রাই উপরে — Toolipedia, Online Science Tools, Made Good Designs, profpi, Learnbin Lab। তাই #1 পাওয়া বাস্তবসম্মত লক্ষ্য।</span></div>
+<div class="no"><b>✗ প্রথম লক্ষ্য নয়: “ODE solver online”</b><span>ওখানে symbolic step-by-step solver-দের ভিড় — আলাদা intent, অনেক বড় প্রতিযোগিতা। Numeric plotter দিয়ে ওটা ধরতে গেলে intent mismatch হবে।</span></div>
+</div>
+<p class="meta">গবেষণার তারিখ: ২১ ডিসেম্বর ২০২৬ (Asia/Dhaka) · Competitor তথ্য ওই দিন খুলে পড়া পেজ থেকে · PhaseLab নিজে live যাচাই করা</p>
+</header>
+
+<nav class="toc" aria-label="বিষয়সূচি">
+<a href="#summary">সারসংক্ষেপ</a><a href="#keywords">Keyword</a><a href="#users">মানুষের দরকার</a>
+<a href="#competitors">Competitor অডিট</a><a href="#weakness">ওদের দুর্বলতা</a><a href="#docs">Documentation</a>
+<a href="#switch">কেন আমাদেরটা</a><a href="#google">Google প্ল্যান</a><a href="#roadmap">30/60/90 দিন</a>
+<a href="#risks">ঝুঁকি ও সীমা</a><a href="#sources">Source</a>
+</nav>
+
+<section id="summary">
+<h2>সারসংক্ষেপ: ছয়টা মূল সিদ্ধান্ত</h2>
+<p class="lede">আগের তাড়াহুড়োর প্ল্যান বাদ। নিচের প্রতিটা সিদ্ধান্তের পেছনে খুলে-পড়া পেজের প্রমাণ আছে।</p>
+<ol>
+<li><b>Head term জেতা যায়, পাশের বড় term নয়।</b> “phase portrait plotter online” search-এ উপরে আসে <a href="https://toolipedia.app/slope-field-phase-portrait-plotter">toolipedia.app</a>, <a href="https://onlinesciencetools.com/tools/phaseportrait">onlinesciencetools.com</a>, <a href="https://madegooddesigns.com/tools/vector-field/">madegooddesigns.com</a>, <a href="https://www.profpi.com/tools/ode-explorer/">profpi.com</a>, <a href="https://lab.learnbin.net/tools/vector-field-generator-differential-equation-phase-portrait-plotter/">lab.learnbin.net</a> — WolframAlpha/GeoGebra/Desmos-এর dedicated tool page নয়।</li>
+<li><b>PhaseLab-এর সবচেয়ে দুর্লভ সম্পদ ইতিমধ্যে আছে:</b> এক tool-এ 2D + 3D, matrix/equations/solution input, eigenvectors, nullclines, time-series view, copy-link/report আর PNG export (live যাচাই, <a href="https://phaselab.skrafi.dev/">phaselab.skrafi.dev</a>)। বেশিরভাগ rival 2D-only — Online Science Tools নিজেই বলে এটি “designed specifically for 2D autonomous systems”।</li>
+<li><b>সবচেয়ে বড় SEO ত্রুটি tool-এ না, architecture-এ:</b> একটা indexable URL একসাথে “phase portrait plotter”, “slope field generator”, “Lorenz attractor simulator”, “nullclines calculator” আর “trace-determinant classification” — সবগুলোর সেরা উত্তর হতে পারে না। শক্তিশালী rival-রা intent আলাদা URL-এ ভাগ করেছে: <a href="https://www.odeplot.com/system-2d.html">ODEPLOT</a>-এর আলাদা 2D/second-order/3D পেজ, <a href="https://www.fibub.com/science/ode-solver/">fibub</a>-এর আলাদা ODE/vector-field/Lotka-Volterra/chaos পেজ।</li>
+<li><b>জেতার wedge “আরেকটা plotter” নয়:</b> (ক) slope-field mode — অনেক বড় AP/undergrad দর্শকের জন্য, (খ) publication-grade export (SVG/PDF/CSV + shareable state + embed), (গ) যাচাইযোগ্য analysis (equilibria table-এ Jacobian/eigenvalues/trace-determinant + সৎ non-hyperbolic সতর্কতা), (ঘ) citable reference layer। প্রমাণ: Made Good Designs PDF, 300 DPI PNG, SVG দেয় “for notes, worksheets or a poster” বলে; <a href="https://shelvean.github.io/math-tools/nonlinearphaseportraits.html">Shelvean</a>-এর পেজে APA/MLA/BibTeX citation + Zenodo DOI আছে।</li>
+<li><b>FAQ/HowTo schema বা IndexNow-এর উপর Google প্ল্যান বানানো যাবে না।</b> Secondary source অনুযায়ী Google ৭ মে ২০২৬ থেকে সব site-এর FAQ rich result বন্ধ করেছে, HowTo সরিয়েছে সেপ্টেম্বর ২০২৩-এ (<a href="https://andme.agency/guides/structured-data-2026/">andme.agency</a>, <a href="https://serpkin.com/guides/structured-data">serpkin.com</a>)। IndexNow-এ Bing/Naver/Yandex আছে — “Google isn’t on the list” (<a href="https://marketeer.pro/blog/use-indexnow-get-pages-crawled">marketeer.pro</a>)।</li>
+<li><b>Subdomain বাধা নয়।</b> Google-এর অবস্থান, secondary coverage-এ উদ্ধৃত: subdomain বনাম subfolder-এ indexing/ranking পছন্দ নেই — “choose whatever is easiest for you to organize and manage” (<a href="https://nomlen.com/blog/subdomain-vs-subdirectory-seo">nomlen.com</a>)। নিজের domain ভাবা যায় trust/মনে-রাখার জন্য, ranking জাদুর জন্য নয়।</li>
+</ol>
+<div class="callout good"><b>বাস্তবসম্মত সময়সীমা (estimate)</b>
+আলাদা prerendered পেজ ship হলে long-tail preset/theory query-তে প্রথম পেজ ৩০–৯০ দিনে; “phase portrait plotter”-এ প্রথম পেজ প্রায় ৩–৬ মাসে, কিছু বৈধ education link সহ; #1 পেতে Toolipedia/Online Science Tools-কে relevance-এ হারিয়ে ওদের নেই এমন link অর্জন করতে হবে — এই niche-এ সম্ভব, কারণ incumbent-রা পাতলা/নতুন, কিন্তু কখনোই guarantee করা যায় না।</div>
+<div class="callout warn"><b>প্রমাণের সীমা — আগে পড়ো</b>
+Keyword demand tier-গুলো <b>estimate</b>, exact volume নয়। Google Trends live চেষ্টা করা হয়েছিল, unusual-traffic/CAPTCHA পেজ এসেছে — তাই কোনো Trends সংখ্যা উদ্ধৃত হয়নি। Paid keyword tool বা Search Console access ছিল না। যেখানে estimate, সেখানে স্পষ্ট লেখা আছে।</div>
+</section>
+
+<section id="keywords">
+<h2>১. মানুষ আসলে কী লিখে search করে</h2>
+<p class="lede">Demand tier অনুমান করা হয়েছে: কোন query-তে dedicated tool page আসে, কতজন competitor ওই exact phrase-এর পেজ বানিয়েছে, curriculum-এর বিস্তার (AP Calculus + undergrad ODE + multivariable calculus), আর competitor-দের “also known as” synonym তালিকা থেকে — যেমন Toolipedia এক পেজেই slope field generator, direction field calculator, phase portrait plotter, slope field calculator, phase plane plotter-কে synonym হিসেবে তালিকাভুক্ত করেছে।</p>
+
+<figure>
+<svg viewBox="0 0 720 330" width="100%" role="img" aria-label="Demand বনাম competition scatter chart (estimate)">
+<g font-family="JetBrains Mono,monospace" font-size="12" fill="var(--muted)">
+<line x1="70" y1="285" x2="690" y2="285" stroke="var(--line)" stroke-width="2"/>
+<line x1="70" y1="285" x2="70" y2="25" stroke="var(--line)" stroke-width="2"/>
+<text x="380" y="315" text-anchor="middle">Competition →</text>
+<text x="34" y="160" transform="rotate(-90 34 160)" text-anchor="middle">Demand (est.) →</text>
+</g>
+<g font-family="Hind Siliguri,sans-serif" font-size="13" fill="var(--ink)">
+<circle cx="560" cy="60" r="11" fill="var(--amber)"/><text x="578" y="65">slope field generator</text>
+<circle cx="645" cy="48" r="11" fill="var(--red)"/><text x="520" y="38">ODE solver / diff. eq. calculator</text>
+<circle cx="380" cy="95" r="13" fill="var(--teal)"/><text x="400" y="90" font-weight="700">phase portrait plotter ★</text>
+<circle cx="470" cy="110" r="10" fill="var(--amber)"/><text x="488" y="115">vector field plotter</text>
+<circle cx="380" cy="140" r="9" fill="var(--teal)"/><text x="396" y="145">phase plane / direction field</text>
+<circle cx="380" cy="175" r="9" fill="var(--teal)"/><text x="396" y="180">Lorenz · Lotka-Volterra simulator</text>
+<circle cx="250" cy="205" r="8" fill="var(--teal)"/><text x="266" y="210">Van der Pol · equilibrium calculator</text>
+<circle cx="180" cy="245" r="8" fill="var(--teal)"/><text x="196" y="250">nullclines · trace-determinant · Rössler</text>
+</g>
+</svg>
+<figcaption>Demand বনাম competition (estimate, niche-এর ভেতরে আপেক্ষিক)। ★ = PhaseLab-এর defensible head term। উপরে-বামে থাকা term-গুলোই আগে ধরার মতো: demand আছে, competition কম।</figcaption>
+</figure>
+
+<div class="filters" role="group" aria-label="Keyword filter">
+<button type="button" data-f="all" aria-pressed="true">সব keyword</button>
+<button type="button" data-f="win" aria-pressed="false">আগে জেতা যাবে</button>
+<button type="button" data-f="big" aria-pressed="false">বড় demand</button>
+<button type="button" data-f="learn" aria-pressed="false">শেখার intent</button>
+<button type="button" data-f="avoid" aria-pressed="false">এখন এড়িয়ে চলো</button>
+</div>
+
+<div class="kw-head"><div>Keyword</div><div>Intent — মানুষ কী চায়</div><div>Demand (est.)</div><div>Competition</div><div>PhaseLab target page</div></div>
+<div id="kwlist"></div>
+
+<div class="callout warn"><b>Seasonality (estimate, curriculum-চালিত)</b>
+Slope-field demand AP Calculus পড়ানো/পরীক্ষার মৌসুমে বাড়ার কথা — slope fields AP Topic 7.3/7.4 (AB ও BC দুটোতেই), Euler’s method Topic 7.5 শুধু BC, Unit 7 প্রায় ৫–১০% (<a href="https://www.albert.io/blog/slope-field-generator/">albert.io</a>, <a href="https://www.calclearn.org/guides/slope-fields-eulers-method">calclearn.org</a>)। Phase-portrait demand undergrad ODE semester অনুসরণ করবে। Search Console data এলে মাস ধরে যাচাই করতে হবে; seasonal দাবি fact হিসেবে প্রকাশ করা যাবে না।</div>
+
+<p><b>মূল inference:</b> PhaseLab-এর বর্তমান product-এর পাশের “money term” হলো slope field (নতুন mode লাগবে) আর vector field (মূলত reframing/export upgrade), আর defensible head term হলো phase portrait plotter। “Differential equation calculator” আগে ধরতে গেলে numeric plotter-কে symbolic step-solver-দের বিরুদ্ধে দাঁড়াতে হবে, যাদের পেজ closed-form solution আর steps-এর প্রতিশ্রুতি দেয় (<a href="https://freetoolcabin.com/differential-equation-solver/">freetoolcabin.com</a>, <a href="https://starlighttools.org/calculus/differential-equation-calculator">starlighttools.org</a>) — intent mismatch, জেতার সম্ভাবনা কম।</p>
+</section>
+
+<section id="users">
+<h2>২. মানুষের আসল দরকার</h2>
+<p class="lede">Competitor positioning আর curriculum পেজ থেকে পাওয়া প্রমাণ অনুযায়ী চার ধরনের ব্যবহারকারী:</p>
+<div class="grid2">
+<div class="card"><h4>AP Calculus ছাত্র ও শিক্ষক</h4><p>Slope field আঁকা, equation↔field মেলানো, initial condition দিয়ে solution trace করা, Euler’s method table (BC)। Albert-এর generator স্পষ্টভাবে “for AP® Calculus AB and BC students and teachers”, window/spacing “most textbook and AP Exam grids” অনুযায়ী, tap-to-trace আর Euler steps সহ (<a href="https://www.albert.io/blog/slope-field-generator/">albert.io</a>)। CalcLearn-এ ১২টা পর্যন্ত curve, Euler table, PNG/SVG download, copy-link আছে (<a href="https://www.calclearn.org/interactives/slope-field-generator">calclearn.org</a>)।</p></div>
+<div class="card"><h4>Undergrad ODE / dynamical systems ছাত্র</h4><p>Homework আর exam prep — equilibria বের করা, nullclines আঁকা, Jacobian eigenvalues দিয়ে classify করা, হাতে sketch করে tool দিয়ে যাচাই। Online Science Tools classification-কে বলে “on every differential equations exam” আসে, worked solution সহ practice problem দেয়। হাতে আঁকার routine: equilibria → nullclines → sign regions → Jacobian/trace-determinant → eigenvector direction → global trajectories (<a href="http://jovanaeducation.com/guides/ode-php-5">jovanaeducation.com</a>, <a href="https://sheffield.pressbooks.pub/introducingmathematicalbiology/chapter/phase-portraits/">Sheffield Pressbooks</a>)।</p></div>
+<div class="card"><h4>শিক্ষক / lecturer</h4><p>Slide, worksheet, answer key, embeddable demo। Made Good Designs-এর লক্ষ্য “notes, worksheets or a poster”, calculus/physics worksheet আর homework answer key। Toolipedia free embed code দেয়।</p></div>
+<div class="card"><h4>Researcher / report লেখক</h4><p>Publication figure আর reproducible সংখ্যা। সংকেত: SVG/PDF/CSV export (Made Good; fibub-এর Lotka-Volterra পেজে CSV + report image/PDF/Word; <a href="https://geekychris.github.io/tools/ode/">geekychris</a>-এ CSV+PNG), citation block/DOI (Shelvean), SciPy/NumPy-এর বিরুদ্ধে validation (fibub)।</p></div>
+</div>
+<h3>Output দরকার, প্রমাণ অনুযায়ী সাজানো</h3>
+<ol>
+<li>সঠিক ছবি দ্রুত, click করে trajectory যোগ করা</li>
+<li>Equilibria + classification eigenvalues সহ (শুধু label নয়)</li>
+<li>PNG <b>এবং</b> SVG/PDF export print/slide-এর জন্য, CSV data-র জন্য</li>
+<li>Exact system encode করা shareable link</li>
+<li>Homework reasoning-এ copy করা যায় এমন steps/ব্যাখ্যা (worked example, Jacobian arithmetic, trace/determinant)</li>
+<li>Printable worksheet mode (blank + answer-key জোড়া)</li>
+<li>Course page-এর জন্য embed</li>
+</ol>
+<p>PhaseLab আজ দৃশ্যত PNG, copy-link, copy-report দেয় (live যাচাই); SVG/PDF/CSV/embed/citation দেখা যায়নি।</p>
+<div class="callout warn"><b>Forum প্রমাণের ঘাটতি</b>
+<code>site:reddit.com</code> ও <code>site:math.stackexchange.com</code> search-এ এই গবেষণার index কোনো result দেয়নি। এটা গবেষণার সীমাবদ্ধতা, “মানুষ ওখানে জিজ্ঞেস করে না”-র প্রমাণ নয়। তাই intent curriculum/competitor পেজে grounded; public-এ “users say…” লেখার আগে সরাসরি forum পড়ে যাচাই করতে হবে।</div>
+</section>
+
+<section id="competitors">
+<h2>৩. Competitor অডিট — কে কী করেছে, কোথায় ফাঁক</h2>
+<p class="lede">Content depth খোলা পেজের text থেকে qualitative বিচার, exact word count মাপা হয়নি। “দেখা যায়নি” মানে পড়া page text/UI প্রমাণে ছিল না; interaction-এর আড়ালে থাকতে পারে। Ads: named competitor-দের index text-এ ad unit দেখা যায়নি — live visual check ছাড়া “ওরা ad-free” দাবি করা যাবে না।</p>
+<div id="complist"></div>
+<h3>বড় নামগুলো কেন head term-এ নেই</h3>
+<div class="grid3">
+<div class="card"><h4>WolframAlpha / MathWorld</h4><p>Reference, dedicated plotter page নয়। MathWorld-এর <a href="https://mathworld.wolfram.com/PhasePortrait.html">“Phase Portrait” definition page</a> citation সহ আছে, কিন্তু head term-এ free dedicated tool page rank করছে না পর্যবেক্ষণে।</p></div>
+<div class="card"><h4>GeoGebra</h4><p>Materials/applet, একটা canonical tool নয়। Phase Plane Sketcher applet-এ eigenvalues/vectors, ৮টা curve (<a href="https://www.geogebra.org/m/bhvavnjr">geogebra.org/m/bhvavnjr</a>) — কিন্তু fragmented user material, linear-only, repeated-eigenvalue সীমাবদ্ধতা নিজেরাই বলে।</p></div>
+<div class="card"><h4>Desmos</h4><p>User graph — <a href="https://www.desmos.com/calculator/tvjag852ja">“Phase Portrait 2D” user calculator</a>। Product feature page নয়; setup-এর বোঝা ব্যবহারকারীর উপর।</p></div>
+</div>
+<p style="margin-top:14px"><b>Authority সংকেত</b> (backlink count নয় — paid tool ছাড়া পাওয়া যায়নি): Shelvean-এর ৯১-tool catalog + DOI; fibub-এর GitHub changelog ও cross-linked tool suite; Online Science Tools-এর related-tools graph; ODEPLOT-এর multi-page topical cluster; university/textbook পেজ learn-intent-এ rank করে। PhaseLab-এর এখন এগুলোর কিছুই দৃশ্য নয়, skrafi.dev-এর footer link ছাড়া (live যাচাই)।</p>
+</section>
+
+<section id="weakness">
+<h2>৪. ওদের দুর্বলতা = আমাদের fix তালিকা</h2>
+<p class="lede">Public complaint/review প্রমাণ index search-এ পাওয়া যায়নি, তাই নিচেরগুলো <b>পর্যবেক্ষণ করা friction</b> — সেভাবেই label করা।</p>
+<div class="grid2">
+<div class="card"><h4>2D-only ছাদ</h4><p>Online Science Tools, Toolipedia, Learnbin, profpi, Shelvean (এই পেজ) Lorenz/Rössler 3D-তে দেখাতে পারে না; course মাঝপথে tool বদলাতে হয়। <b>Fix:</b> PhaseLab-এর 2D+3D একসাথে — ইতিমধ্যে আছে, জোরে বলতে হবে।</p></div>
+<div class="card"><h4>Slope-field mode নেই</h4><p>Phase-portrait-first tool-এ slope field নেই (উল্টোটাও)। AP ছাত্র আর ODE ছাত্র প্রায়ই একই মানুষ, এক বছর ব্যবধানে; Toolipedia/profpi/geekychris দুটো মিলিয়ে combined demand প্রমাণ করেছে। <b>Fix:</b> slope-field mode ship করা — সবচেয়ে বড় wedge।</p></div>
+<div class="card"><h4>Export দারিদ্র্য</h4><p>PNG-only (ODEPLOT, geekychris) বা download-ই দেখা যায় না (profpi, Toolipedia, Shelvean) — worksheet/slide/paper-এ চলে না। Made Good Designs-এর পুরো positioning এই ব্যথারই ইঙ্গিত। <b>Fix:</b> SVG + PDF + CSV।</p></div>
+<div class="card"><h4>Receipt ছাড়া classification</h4><p>Jacobian/eigenvalues/trace-determinant arithmetic ছাড়া label দিলে ছাত্রকে homework-এর জন্য আবার হিসাব করতে হয়। আরও খারাপ: nonlinear system-এ linearisation থেকে “centre” label গাণিতিকভাবে undecidable — geekychris, fibub, Toolipedia সবাই সতর্ক করে, মানে যারা করে না তারা বিভ্রান্ত করে। <b>Fix:</b> equilibria table-এ পুরো হিসাব + সৎ সতর্কতা।</p></div>
+<div class="card"><h4>ধীর / ভারী শুরু</h4><p>Learnbin-এর Python engine-এ ১০–২০ সেকেন্ড one-time setup (নিজেদের সতর্কতা); fibub-এর ঘনত্ব overwhelming; GeoGebra/Desmos-এ construction জানতে হয় (slopefield() syntax, NSolveODE), <code>x′=…, y′=…</code> টাইপ করলেই হয় না। <b>Fix:</b> instant load, সরাসরি equation input — ধরে রাখতে হবে।</p></div>
+<div class="card"><h4>পাতলা বা keyword-stuffed content</h4><p>profpi-এর indexable text কয়েক paragraph; Toolipedia-র “also known as” তালিকা আর Online Science Tools-এর “calculator, generator, and plotter” FAQ SEO-first শোনায়। <b>Fix:</b> সত্যিকারের worked content দিয়ে quality opening নেওয়া।</p></div>
+<div class="card"><h4>Sharing/citation ফাঁক</h4><p>কিছু rival URL-এ state encode করে (ODEPLOT, geekychris, CalcLearn, PhaseLab copy-link); embed + citation একসাথে প্রায় কারোই নেই (Toolipedia embed; Shelvean citation; দুটো + SVG একসাথে কাউকে দেখা যায়নি)। <b>Fix:</b> embed + citation + SVG একসাথে — কেউ করেনি।</p></div>
+<div class="card"><h4>Mobile</h4><p>কেউ কেউ phone support দাবি করে (Toolipedia, fibub, Online Science Tools “tap the canvas”); এক university vector-field পেজ স্পষ্ট বলে “not supported for small screens” (<a href="https://teaching.smp.uq.edu.au/scims/Adv_calculus/Vector_field.html">teaching.smp.uq.edu.au</a>)। <b>Fix:</b> PhaseLab-এর নিজের mobile UX যাচাই করে এই legacy ব্যথা হারানো — এই গবেষণায় mobile test হয়নি, desktop only।</p></div>
+</div>
+</section>
+
+<section id="docs">
+<h2>৫. Documentation: যাতে PhaseLab-ই reference হয়</h2>
+<p class="lede">Competitor-রা প্রত্যেকে একটা টুকরো দখল করেছে — Online Science Tools: practice problem; Made Good: verification table; fibub: numerical validation + bifurcation গভীরতা; Shelvean: DOI citation; geekychris: সৎ সীমা + share-link spec; textbook: definition আর hand-sketch algorithm। <b>এক জায়গায় যা কোথাও নেই:</b> এমন tool যেখানে প্রতিটা theory দাবি তার live, shareable, exportable instance থেকে এক click দূরে।</p>
+<p><b>প্রতিটা পেজের ছাঁচ:</b> definition → formula → worked example → “open in plotter” deep link → common mistakes → FAQ → citation।</p>
+<ol>
+<li><code>/learn/phase-portrait/</code> — definition (MathWorld-এর মতো), phase plane বনাম time series, trajectory/nullcline/vector field পড়া।</li>
+<li><code>/learn/equilibrium-classification/</code> — trace-determinant table + interactive τ–Δ diagram, degenerate/star/line of equilibria সহ সব case, non-hyperbolic সতর্কতা।</li>
+<li><code>/learn/nullclines/</code> — x/y-nullcline, sign region, intersection হিসেবে equilibria, worked competing-species example।</li>
+<li><code>/learn/jacobian-linearization/</code> — Jacobian, Hartman–Grobman শর্ত, centre/zero-eigenvalue undecidability।</li>
+<li><code>/learn/limit-cycles/</code> + <code>/learn/hopf-bifurcation/</code> — Van der Pol/Hopf preset deep link, parameter sweep নির্দেশনা।</li>
+<li><code>/learn/how-to-sketch-phase-portrait/</code> — ছয় ধাপের exam routine, পুরো worked system, printable checklist।</li>
+<li><code>/learn/slope-fields/</code> + Euler’s method — AP-aligned (Topic 7.3–7.5), matching/sketching/concavity প্রশ্নের ধরন।</li>
+<li><code>/examples/&lt;system&gt;/</code> — sink, saddle, spiral, centre, pendulum, Van der Pol, Lotka-Volterra, Duffing, Lorenz, Rössler, SIR, competing species: equation, equilibria, eigenvalues, interpretation, export-ready figure।</li>
+<li><code>/reference/formula-sheet/</code> — printable এক পেজের PDF: classification table, RK4, Jacobian, nullcline নিয়ম।</li>
+<li><code>/embed/</code> + <code>/cite/</code> — embed code generator (preset/state URL দিয়ে), APA/MLA/BibTeX citation, exported figure-এর licence (যেমন CC BY), version/changelog।</li>
+</ol>
+<div class="callout good"><b>ভালো খবর: শূন্য থেকে লিখতে হবে না</b>
+PhaseLab-এর homepage-এ tool-এর নিচে ইতিমধ্যে অনেকটা আছে — stability table, Wronskian, Jacobian, limit cycles, Hopf, RK4, 3D table, ১০টা FAQ (live যাচাই)। কাজটা হলো <b>ভাগ করা, worked number দিয়ে বাড়ানো, আর interlink করা</b>।</div>
+</section>
+
+<section id="switch">
+<h2>৬. মানুষ জনপ্রিয় site ছেড়ে PhaseLab-এ কেন আসবে</h2>
+<div class="grid2">
+<div class="card"><h4>আজই সত্যি (live যাচাই)</h4><ul>
+<li>2D + 3D এক tool-এ</li>
+<li>Matrix <b>এবং</b> equations <b>এবং</b> parametric-solution input</li>
+<li>Eigenvectors + nullclines + flow family layer</li>
+<li>Phase/Time view, animation scrub</li>
+<li>Copy report/link, saved systems</li>
+<li>Ads/signup দেখা যায়নি, theory on-page</li>
+</ul></div>
+<div class="card"><h4>দাবি করার আগে বানাতে হবে</h4><ul>
+<li>Slope-field mode</li>
+<li>SVG/PDF/CSV export</li>
+<li>Nonlinear system-এর equilibria table Jacobian/eigenvalues সহ (বর্তমান Analysis tab-এর গভীরতা যাচাই বাকি)</li>
+<li>Embed, citation, worksheet mode</li>
+<li>RK45/adaptive option tolerance সহ (fibub/geekychris এই bar বসিয়েছে)</li>
+</ul></div>
+</div>
+<h3>Homepage-এ কয়েক সেকেন্ডে বোঝানো</h3>
+<p>এখন tool প্রথম viewport ভরে রাখে আর H1 (“Phase portrait plotter for 2D &amp; 3D systems”) তার নিচে (live যাচাই)। Tool-first ঠিক আছে intent মেটানোর জন্য, কিন্তু প্রথমবারের visitor/search snippet-এর প্রতিশ্রুতিটা দেখা দরকার: tool-এর উপরে compact headline bar —</p>
+<div class="callout good"><b>প্রস্তাবিত headline bar</b>
+“Free 2D &amp; 3D phase portrait plotter — equilibria, nullclines, eigenvalues. No signup. Export SVG/PNG.” + তিনটা proof chip (2D+3D · RK4 trajectories · shareable links) + preset shortcut (Lorenz, Van der Pol, saddle) যা instant load হয়। Canvas-ই dominant থাকবে; marketing hero দিয়ে tool fold-এর নিচে ঠেলা যাবে না। Title tag ইতিমধ্যে head term ভালো target করেছে: “PhaseLab — 2D &amp; 3D Phase Portrait Plotter &amp; ODE Tool”।</div>
+</section>
+
+<section id="google">
+<h2>৭. Google যাতে প্রথম পেজে রাখে — ranking প্ল্যান</h2>
+
+<h3>৭.১ Architecture: আলাদা prerendered পেজ, এক intent করে</h3>
+<p><code>/</code> phase-portrait-plotter head page হিসেবেই থাকুক (ইতিমধ্যে impression পাচ্ছে; সরানো যাবে না)। যোগ হবে:</p>
+<div class="tree">
+<b>/</b> — phase portrait plotter (head term, এখনকার homepage)<br>
+<b>/slope-field-generator/</b> · <b>/vector-field-plotter/</b> · /phase-plane-plotter/ (শুধু / থেকে সত্যিই আলাদা হলে; নইলে cannibalisation এড়াতে /-এই মিশিয়ে দাও)<br>
+<b>/nullclines-calculator/</b> · <b>/equilibrium-point-calculator/</b> · <b>/trace-determinant-diagram/</b><br>
+<b>/lorenz-attractor-simulator/</b> · <b>/van-der-pol-oscillator/</b> · <b>/lotka-volterra-simulator/</b> · /rossler-attractor/<br>
+/bifurcation-diagram/ (feature এলে তবেই — ভুয়া tool নয়)<br>
+<b>/examples/</b> hub + প্রতিটা preset system-এর পেজ, tool preloaded<br>
+<b>/learn/</b> hub + §৫-এর theory পেজ<br>
+/about/ · /cite/ · /embed/ · /changelog/ · /privacy/
+</div>
+<p style="margin-top:12px">প্রতিটা tool page = একই app shell, ঠিক mode/preset preloaded, <b>সাথে</b> unique server-rendered title/H1/intro/worked example/FAQ। Preset পেজ thin duplicate হলে চলবে না: unique equation, equilibria/eigenvalue table, interpretation, figure লাগবে।</p>
+
+<h3>৭.২ Internal linking</h3>
+<p>Hub-and-spoke: homepage থেকে slope/vector/Lorenz/VdP/LV tool-এ link; প্রতিটা learn পেজ থেকে তার tool + ২টা sibling learn পেজ; প্রতিটা example থেকে classification/nullcline theory; footer nav-এ tool তালিকা (আসল <code>&lt;a href&gt;</code>, click handler নয়)। Learn/examples-এ breadcrumb।</p>
+
+<h3>৭.৩ Schema — সৎ প্রত্যাশা</h3>
+<ul>
+<li><code>WebApplication</code>/<code>SoftwareApplication</code> (name, offers.price=0, applicationCategory, operatingSystem) + <code>BreadcrumbList</code> + author হিসেবে <code>Organization</code>/<code>Person</code>।</li>
+<li>Software rich result-এর জন্য rating/review লাগে (<a href="https://developers.google.com/search/docs/appearance/structured-data/software-app">developers.google.com</a>) — <b>aggregateRating/review বানিয়ে বসানো যাবে না</b>; আগে আসল review অর্জন করতে হবে।</li>
+<li>FAQ/HowTo markup ক্ষতিকর নয়, কিন্তু ২০২৬-এ Google rich result দেয় না; visible FAQ content রাখো user/AI answer-এর জন্য, schema-র জন্য নয়।</li>
+</ul>
+
+<h3>৭.৪ Technical SEO</h3>
+<ul>
+<li><b>প্রতিটা indexable route prerender/SSG:</b> title, meta description, canonical, H1, intro, worked example, internal link, JSON-LD server HTML-এ। Hash/fragment route আলাদা index নাও হতে পারে; catch-all 200 soft-404 তৈরি করে — অজানা route-এ আসল 404 দিতে হবে (<a href="https://sppeedy.com/blogs/single-page-application-seo">sppeedy.com</a>, <a href="https://patrickstox.com/technical-seo/javascript-seo/spa-seo/">patrickstox.com</a>)।</li>
+<li><b>Canonical:</b> প্রতি পেজে self-referencing absolute canonical server HTML-এ; state/share URL (<code>?system=…</code>) clean tool page-এ canonicalise হবে; host/protocol/trailing-slash সব জায়গায় এক রূপ।</li>
+<li><b>Sitemap:</b> route list থেকে generated, শুধু canonical 200 URL, সত্যি <code>lastmod</code>, robots.txt-এ উল্লেখ, Search Console-এ submit। পেজ ship হলেই homepage-only থেকে বাড়াতে হবে।</li>
+<li><b>Performance/mobile:</b> canvas app যেন theory text দিয়ে LCP আটকে না দেয়; 3D lazy-load; mid-range Android-এ test; click-to-add-trajectory-র tap target; pinch zoom যেন page scroll-এর সাথে না লড়ে।</li>
+<li><b>IndexNow:</b> Bing ইত্যাদির জন্য বসানো যায় (সস্তা), কিন্তু Google-এ শূন্য effect আশা করতে হবে। Google discovery = sitemap + internal link + গুরুত্বপূর্ণ পেজে URL Inspection।</li>
+<li><b>Image:</b> example/learn পেজে exported figure আসল <code>&lt;img&gt;</code> হিসেবে descriptive alt/filename সহ (শুধু canvas image search-এ অদৃশ্য)।</li>
+</ul>
+
+<h3>৭.৫ E-E-A-T / trust</h3>
+<p>Google-এর helpful-content নির্দেশনা: people-first, who/how/why স্পষ্ট, trust সবচেয়ে গুরুত্বপূর্ণ, E-E-A-T একক ranking factor নয় (<a href="https://khaoticdigital.com/guides/seo/content/helpful-content/">khaoticdigital.com</a> — Google-এর সারাংশ; মূল: developers.google.com-এর helpful content পেজ)। বাস্তবে: named author page (SK.Arrafi — footer credit-এর বাইরে বাড়ানো), “how it computes” পেজ (RK4 step, equilibrium root-finding, classification নিয়ম, জানা system-এর বিরুদ্ধে validation test — fibub/Made Good-এর verification table-এর মতো), সৎ সীমা (stiff system, centre undecidability, numerical equilibria root মিস করতে পারে), তারিখসহ changelog, contact/feedback, privacy statement (কিছু upload হয় না — সত্যি হলে)।</p>
+
+<h3>৭.৬ Subdomain বনাম নিজের domain</h3>
+<p>প্রমাণ: Google ranking পছন্দ নেই বলে জানায় (<a href="https://nomlen.com/blog/subdomain-vs-subdirectory-seo">nomlen.com</a>, <a href="https://floxolab.com/seo/guides/subdomains-vs-subfolders-seo">floxolab.com</a>)। বাস্তব দিক: <code>phaselab.skrafi.dev</code> skrafi.dev যা, তাই inherit করে; আলাদা domain শিক্ষকের কাছে মনে রাখা/cite করা সহজ, brand আলাদা থাকে, কিন্তু দুটোই এই topic-এ প্রায় শূন্য history থেকে শুরু।</p>
+<div class="callout good"><b>সিদ্ধান্তের নিয়ম</b>
+প্রথম ৩০ দিনের মধ্যে, outreach শুরুর আগে ঠিক করো। PhaseLab দীর্ঘমেয়াদি product হলে এখনই নিজের domain নাও, subdomain 301 করো, path হুবহু রাখো, দুটোই Search Console-এ verify করো। skrafi.dev-এর portfolio piece হলে থেকে যাও — ranking এতে নির্ধারিত হবে না। দুটোকে duplicate হিসেবে চালানো যাবে না। Link জমার আগে সরলে সস্তা; পরে redirect লাগবে।</div>
+
+<h3>৭.৭ Backlink — বৈধ, student-tool উপযোগী</h3>
+<ul>
+<li><b>GitHub:</b> public repo/README live demo link, example, “cite this tool” সহ। fibub/geekychris/Shelvean সবাই GitHub/changelog সংকেত দেখায়।</li>
+<li><b>শিক্ষক/course পেজ:</b> ODE/AP শিক্ষক ও university resource পেজকে embed + worksheet PDF offer — pitch হলো free, no-signup, embeddable। যেসব পেজ ইতিমধ্যে slope-field/phase-plane applet-এ link করে, সেগুলো target।</li>
+<li><b>Directory/repository:</b> MERLOT material submission (<a href="https://www.merlot.org/merlot/materials.htm?page=1&keywords=calculus&sort.property=relevance&category=2534">merlot.org</a>), GeoGebra material থেকে link back, AlternativeTo/Product Hunt launch — slope-field + export ship হওয়ার পর, যাতে launch-এর গল্প হয় “2D+3D+slope fields, free, export SVG”।</li>
+<li><b>Community:</b> Reddit r/math, r/learnmath, r/askmath, Math StackExchange — <b>শুধু যেখানে সত্যিই উত্তর দেওয়া হচ্ছে</b>, disclosure সহ; Show HN 3D/export release-এর জন্য। Link scheme, paid link, comment spam নয় — এত ছোট niche-এ reputation-ই সম্পদ।</li>
+<li><b>নিজে থেকে link টানে এমন asset:</b> formula-sheet PDF, trace-determinant interactive diagram, স্পষ্ট licence সহ figure-ওয়ালা preset example পেজ, attribution link সহ embed code।</li>
+</ul>
+
+<h3>৭.৮ Measurement</h3>
+<p>Search Console: intent cluster ধরে query/page (head বনাম slope বনাম preset বনাম learn), title ধরে impression→CTR, template ধরে indexed-page সংখ্যা, soft-404/canonical report। Product: preset load, export, copy-link, embed install। Semester cycle-এর বিপরীতে মাসে review; impression যেখানে demand দেখায় সেখানেই পেজ বাড়াও।</p>
+</section>
+
+<section id="roadmap">
+<h2>৮. 30 / 60 / 90 দিনের অগ্রাধিকার প্ল্যান</h2>
+<div class="tabs" role="group" aria-label="সময়কাল">
+<button type="button" data-p="p30" aria-pressed="true">দিন ০–৩০ · ভিত্তি + wedge</button>
+<button type="button" data-p="p60" aria-pressed="false">দিন ৩১–৬০ · সম্প্রসারণ</button>
+<button type="button" data-p="p90" aria-pressed="false">দিন ৬১–৯০ · authority</button>
+</div>
+<div class="panel on" id="p30"><ol>
+<li>Domain সিদ্ধান্ত (§৭.৬); prerender pipeline; আসল 404; canonical/sitemap/robots; Search Console + Bing Webmaster।</li>
+<li>Homepage headline bar + proof chip; About/How-it-computes/Cite পেজ; SoftwareApplication + Breadcrumb schema।</li>
+<li><b>Slope-field mode</b> + <code>/slope-field-generator/</code> (AP-aligned content, Euler table) আর <code>/vector-field-plotter/</code> reframing ship করা।</li>
+<li><b>SVG + PDF + CSV export</b> আর share-state URL; embed code v1।</li>
+<li>Homepage theory ভেঙে <code>/learn/equilibrium-classification/</code>, <code>/learn/nullclines/</code>, <code>/learn/how-to-sketch-phase-portrait/</code> worked example সহ; internal linking pass।</li>
+</ol></div>
+<div class="panel" id="p60"><ol start="6">
+<li><code>/lorenz-attractor-simulator/</code>, <code>/van-der-pol-oscillator/</code>, <code>/lotka-volterra-simulator/</code>, সব preset-এর <code>/examples/*</code> eigenvalue table ও figure সহ।</li>
+<li><code>/nullclines-calculator/</code>, <code>/equilibrium-point-calculator/</code>, interactive <code>/trace-determinant-diagram/</code>।</li>
+<li>Formula-sheet PDF + worksheet mode (blank + answer key); MERLOT/GeoGebra submission; GitHub README/citation; শিক্ষক outreach (১০–২০টা personalised email, embed/worksheet offer সহ)।</li>
+<li>Validation পেজ test table সহ (জানা equilibria/eigenvalues, যেখানে সম্ভব RK4 বনাম exact); পাওয়া classification edge case fix।</li>
+</ol></div>
+<div class="panel" id="p90"><ol start="10">
+<li>Combined tool-এর Product Hunt / Show HN launch; নিয়ম মেনে Reddit/community post।</li>
+<li><code>/learn/</code> সম্পূর্ণ করা (Jacobian, limit cycles, Hopf, slope-field বনাম phase portrait); bifurcation পেজ <b>শুধু</b> আসল sweep feature থাকলে।</li>
+<li>Search Console iteration: high-impression/low-CTR পেজের title/description নতুন করে লেখা; দেখা long-tail query-র পেজ যোগ; cannibalising পেজ prune/merge।</li>
+<li>Rating schema-র আগে প্রথম আসল review/testimonial (শিক্ষকদের কাছ থেকে) অর্জন।</li>
+</ol></div>
+<div class="callout good"><b>#1 পেতে যা লাগবে (estimate)</b>
+Head-term relevance-এ Toolipedia/Online Science Tools-এর সমান হওয়া (homepage + content depth দিয়ে), product-এ ওদের হারানো (3D + slope + export + embed), আর ওদের নেই এমন অল্প কিছু প্রাসঙ্গিক education link অর্জন। প্রথম পেজের সময়: long-tail-এ সপ্তাহ, head term-এ মাস; #1 হলো ৩–১২ মাসের লক্ষ্য, link অর্জন আর semester timing-এর উপর নির্ভর করে — ৩০ দিনের প্রতিশ্রুতি নয়।</div>
+</section>
+
+<section id="risks">
+<h2>৯. ঝুঁকি ও সৎ সীমা</h2>
+<ul>
+<li><b>কোনো guarantee নেই:</b> Google ranking competitor, link আর algorithm বদলের উপর নির্ভর করে; “full-proof” বলে কিছু নেই। তারিখ দিয়ে #1-এর প্রতিশ্রুতি যে দেয়, সে কিছু বিক্রি করছে।</li>
+<li><b>এখানে data পাওয়া যায়নি:</b> exact search volume, keyword difficulty, backlink count/authority score, competitor traffic, PhaseLab Search Console query, Core Web Vitals field data, mobile UX test, competitor পেজে ads আছে কিনা (visual), exact schema JSON-LD, forum complaint প্রমাণ। Demand tier আর timeline এই কারণেই estimate বলে label করা।</li>
+<li><b>Intent ঝুঁকি:</b> সবচেয়ে বড় term ধরতে symbolic ODE solving বানানো আলাদা product; numeric scope সৎভাবে বলতে হবে, নইলে bounce/quality signal mismatch-কে শাস্তি দেবে।</li>
+<li><b>Correctness ঝুঁকি:</b> ভুল classify করা equilibria (বিশেষ করে centre, degenerate case, মিস করা root) SEO লাভের চেয়ে দ্রুত শিক্ষকের trust ধ্বংস করে; validation + সতর্কতা ranking infrastructure, polish নয়।</li>
+<li><b>Thin-page ঝুঁকি:</b> unique worked content ছাড়া গণহারে preset/learn পেজ low-value হিসেবে ধরা হতে পারে; সংখ্যার চেয়ে quality।</li>
+<li><b>Platform ঝুঁকি:</b> AI Overview/answer engine learn-intent click শুষে নিতে পারে; tool-intent আর export/embed asset-ই hedge।</li>
+</ul>
+<h3>যা যাচাই করা যায়নি</h3>
+<ul>
+<li>Google Trends relative interest/seasonality (২১ ডিসেম্বর ২০২৬ live চেষ্টায় bot-check পেজ); autocomplete আর People Also Ask-এর হুবহু তালিকা।</li>
+<li>Reddit r/math, r/askmath আর Math StackExchange-এর user complaint (index site: search-এ result আসেনি)।</li>
+<li>Exact search volume, backlink profile, domain authority, competitor traffic/ads/mobile rendering, competitor JSON-LD বিবরণ।</li>
+<li>PhaseLab mobile UX, performance metric, nonlinear equilibria-র Analysis-tab গভীরতা, desktop inspection-এ না-দেখা UI-এর আড়ালে PNG-র বাইরে export আছে কিনা।</li>
+<li>Search Console data (১৯ ডিসেম্বর ২০২৬ থেকে impression mission brief থেকে নেওয়া, স্বাধীনভাবে যাচাই হয়নি)।</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2>Source তালিকা</h2>
+<p class="lede">সব পড়া ২১ ডিসেম্বর ২০২৬। “Live যাচাই” = research browser-এ খুলে দেখা; বাকিগুলো search-index পেজ text/result থেকে পড়া।</p>
+<ul class="sources">
+<li>PhaseLab (live যাচাই) — <a href="https://phaselab.skrafi.dev/">https://phaselab.skrafi.dev/</a></li>
+<li>Toolipedia — <a href="https://toolipedia.app/slope-field-phase-portrait-plotter">https://toolipedia.app/slope-field-phase-portrait-plotter</a></li>
+<li>Online Science Tools — <a href="https://onlinesciencetools.com/tools/phaseportrait">https://onlinesciencetools.com/tools/phaseportrait</a></li>
+<li>Made Good Designs — <a href="https://madegooddesigns.com/tools/vector-field/">https://madegooddesigns.com/tools/vector-field/</a> · <a href="https://madegooddesigns.com/tools/bifurcation-diagram/">https://madegooddesigns.com/tools/bifurcation-diagram/</a></li>
+<li>profpi — <a href="https://www.profpi.com/tools/ode-explorer/">https://www.profpi.com/tools/ode-explorer/</a></li>
+<li>Learnbin Lab — <a href="https://lab.learnbin.net/tools/vector-field-generator-differential-equation-phase-portrait-plotter/">https://lab.learnbin.net/tools/vector-field-generator-differential-equation-phase-portrait-plotter/</a></li>
+<li>ODEPLOT — <a href="https://www.odeplot.com/system-2d.html">https://www.odeplot.com/system-2d.html</a> · <a href="https://www.odeplot.com/second-order.html">https://www.odeplot.com/second-order.html</a> · <a href="https://www.odeplot.com/system-3d.html">https://www.odeplot.com/system-3d.html</a> · <a href="https://www.odeplot.com/faq.html">https://www.odeplot.com/faq.html</a></li>
+<li>geekychris — <a href="https://geekychris.github.io/tools/ode/">https://geekychris.github.io/tools/ode/</a></li>
+<li>Shelvean — <a href="https://shelvean.github.io/math-tools/nonlinearphaseportraits.html">https://shelvean.github.io/math-tools/nonlinearphaseportraits.html</a> · <a href="https://shelvean.github.io/math-tools/catalog.html">https://shelvean.github.io/math-tools/catalog.html</a></li>
+<li>fibub — <a href="https://www.fibub.com/science/ode-solver/">https://www.fibub.com/science/ode-solver/</a> · <a href="https://www.fibub.com/science/vector-field-plotter/">https://www.fibub.com/science/vector-field-plotter/</a> · <a href="https://www.fibub.com/science/lotka-volterra-simulator/">https://www.fibub.com/science/lotka-volterra-simulator/</a> · <a href="https://www.fibub.com/science/chaos-explorer/">https://www.fibub.com/science/chaos-explorer/</a> · <a href="https://www.fibub.com/science/continuation-solver/">https://www.fibub.com/science/continuation-solver/</a></li>
+<li>Slope-field competitor — <a href="https://examgrapher.com/calculus/slope-field-graphing-calculator/">examgrapher.com</a> · <a href="https://graphingcalculatorfree.com/calculators/slope-field-generator/">graphingcalculatorfree.com</a> · <a href="https://www.albert.io/blog/slope-field-generator/">albert.io</a> · <a href="https://sagecalculator.com/direction-field-calculator/">sagecalculator.com</a> · <a href="https://www.calclearn.org/interactives/slope-field-generator">calclearn.org</a> · <a href="https://www.calclearn.org/guides/slope-fields-eulers-method">calclearn.org/guides</a></li>
+<li>Vector/ODE competitor — <a href="https://capsuletools.app/vector-field-plotter/">capsuletools.app</a> · <a href="https://quickcalculators.in/maths/higher-school/vector-field-plotter/">quickcalculators.in</a> · <a href="https://stemcalculators.app/calculators/math-calculus/differential-equations/vector-field-plotter">stemcalculators.app</a> · <a href="https://freetoolcabin.com/differential-equation-solver/">freetoolcabin.com</a> · <a href="https://starlighttools.org/calculus/differential-equation-calculator">starlighttools.org</a></li>
+<li>Simulator — <a href="https://novasolver.jp/en/tools/phase-space-portrait.html">novasolver.jp</a> · <a href="https://novasolver.jp/en/tools/population-dynamics.html">novasolver.jp/population</a> · <a href="https://novasolver.jp/en/tools/differential-equations.html">novasolver.jp/ode</a> · <a href="https://www.scifunlab.com/simulations/science/biology/predator-prey">scifunlab.com</a></li>
+<li>Classification/theory — <a href="https://fasttool.app/guides/equilibrium-points-jacobian-phase-plane/">fasttool.app</a> · <a href="https://caffeinatedmath.com/en/calc/phase-plane">caffeinatedmath.com</a> · <a href="http://jovanaeducation.com/guides/ode-php-5">jovanaeducation.com</a> · <a href="https://sheffield.pressbooks.pub/introducingmathematicalbiology/chapter/phase-portraits/">sheffield.pressbooks.pub</a> · <a href="https://mathworld.wolfram.com/PhasePortrait.html">mathworld.wolfram.com</a></li>
+<li>GeoGebra/Desmos — <a href="https://www.geogebra.org/m/bhvavnjr">geogebra.org/m/bhvavnjr</a> · <a href="https://www.geogebra.org/m/xaacmfpv">geogebra.org/m/xaacmfpv</a> · <a href="https://www.geogebra.org/m/s6jq7cxg">geogebra.org/m/s6jq7cxg</a> · <a href="https://www.desmos.com/calculator/tvjag852ja">desmos.com/calculator/tvjag852ja</a></li>
+<li>Google/schema/IndexNow — <a href="https://developers.google.com/search/docs/appearance/structured-data/software-app">developers.google.com</a> · <a href="https://andme.agency/guides/structured-data-2026/">andme.agency</a> · <a href="https://serpkin.com/guides/structured-data">serpkin.com</a> · <a href="https://marketeer.pro/blog/use-indexnow-get-pages-crawled">marketeer.pro</a> · <a href="https://khaoticdigital.com/guides/seo/content/helpful-content/">khaoticdigital.com</a></li>
+<li>Subdomain/SPA technical — <a href="https://nomlen.com/blog/subdomain-vs-subdirectory-seo">nomlen.com</a> · <a href="https://floxolab.com/seo/guides/subdomains-vs-subfolders-seo">floxolab.com</a> · <a href="https://sppeedy.com/blogs/single-page-application-seo">sppeedy.com</a> · <a href="https://patrickstox.com/technical-seo/javascript-seo/spa-seo/">patrickstox.com</a></li>
+<li>Directory — <a href="https://www.merlot.org/merlot/materials.htm?page=1&keywords=calculus&sort.property=relevance&category=2534">merlot.org</a></li>
+</ul>
+</section>
+
+<footer>PhaseLab Rank 1 Plan · গবেষণা ২১ ডিসেম্বর ২০২৬ · Demand tier ও timeline estimate — exact volume নয়</footer>
+</div>
+
+<script>
+var KW=[
+["slope field generator / calculator / plotter","আঁকা: dy/dx=f(x,y), solution curve, AP homework","High","High","/slope-field-generator/ (নতুন mode লাগবে)",100,85,"big"],
+["direction field calculator / plotter","আঁকা: slope field-ই, undergrad শব্দে","Medium–High","Medium","একই পেজে H2 synonym; আলাদা পেজ শুধু content সত্যিই আলাদা হলে",70,55,"win"],
+["differential equation calculator / ODE solver online / solver with steps","Symbolic/numeric solution + steps","High","Very high","Head-on target নয়; /ode-solver/ শুধু numeric system solver, সৎ scope সহ",100,100,"avoid big"],
+["phase portrait plotter / generator / calculator","2D system plot, equilibria, trajectory","Medium–High","Medium","/ homepage (রাখো) — একটাই canonical target বাছো",75,55,"win big"],
+["phase plane plotter / calculator / analysis","একই tool, textbook শব্দে","Medium","Medium","/phase-plane-plotter/ বা head page-এর section",55,55,"win"],
+["vector field plotter / generator (2D, 3D)","F=(P,Q), arrow/streamline, div/curl","Medium–High","Medium–High","/vector-field-plotter/",70,70,"big"],
+["Lorenz attractor simulator / Lorenz system simulator","Chaos demo, σ ρ β parameter","Medium","Medium","/lorenz-attractor-simulator/",55,55,"win"],
+["Van der Pol oscillator simulator","Limit cycle, μ slider","Low–Medium","Low–Medium","/van-der-pol-oscillator/",40,40,"win"],
+["Lotka-Volterra simulator / predator-prey simulator","Ecology model, phase plane + time series","Medium","Medium","/lotka-volterra-simulator/",55,55,"win"],
+["Rossler attractor simulator","আঁকা/শেখা","Low","Low","/rossler-attractor/ (Lorenz hub-এর সাথে)",25,25,"win"],
+["nullclines calculator / plot nullclines online","x-nullcline/y-nullcline + equilibria","Low","Low","/nullclines-calculator/",25,25,"win"],
+["equilibrium point calculator / classify equilibrium points / Jacobian eigenvalues calculator","f=g=0, Jacobian, classification","Low–Medium","Low–Medium","/equilibrium-point-calculator/",40,40,"win"],
+["trace determinant diagram / trace-determinant classification","τ–Δ plane, node/saddle/spiral/center","Low","Low","/trace-determinant-diagram/",25,25,"win learn"],
+["eigenvalue classification phase portrait / stable node saddle spiral center","শেখা","Low–Medium","Low","/learn/equilibrium-classification/ + tool page-এ table",40,25,"learn win"],
+["bifurcation diagram generator / tool","Logistic map বা parameter sweep","Low–Medium","Medium","/bifurcation-diagram/ শুধু feature ship হলে; নইলে theory page",40,55,"learn"],
+["Hopf bifurcation / limit cycle explained","শেখা","Low","Low–Medium","/learn/hopf-bifurcation/, /learn/limit-cycles/",25,40,"learn"],
+["how to sketch a phase portrait (by hand) / phase portrait examples","Exam method, worked example","Medium","Medium","/learn/how-to-sketch-phase-portrait/",55,55,"learn"],
+["phase portrait vs slope field / direction field vs phase portrait","পার্থক্য বোঝা","Low","Low","/learn/phase-portrait-vs-slope-field/",25,25,"learn win"],
+["Poincare section / Poincare map tool","আঁকা/শেখা","Low","Low","/poincare-section/ feature থাকলে",25,25,"win"],
+["[system] phase portrait (pendulum, Duffing, competing species, SIR…)","Long-tail আঁকা/শেখা","Low প্রতিটা, Medium মোট","Low","/examples/<system>/ preset পেজ",40,25,"win learn"],
+["slope field worksheet / printable slope field / phase portrait worksheet PDF","শিক্ষকের output","Low–Medium","Low","Export feature + /worksheets/ landing",40,25,"win"]
+];
+var list=document.getElementById('kwlist');
+function renderKw(f){
+  list.innerHTML='';
+  KW.forEach(function(r){
+    if(f!=='all' && r[7].split(' ').indexOf(f)<0) return;
+    var d=document.createElement('div');d.className='kw-row';
+    d.innerHTML='<div><div class="k"></div></div><div data-l="Intent"></div>'+
+      '<div data-l="Demand (est.)"><span class="tag '+(r[5]>=70?'hi':r[5]>=40?'mid':'lo')+'">'+r[2]+'</span><div class="bar"><i style="width:'+r[5]+'%"></i></div></div>'+
+      '<div data-l="Competition"><span class="tag '+(r[6]>=85?'risk':r[6]>=55?'mid':'lo')+'">'+r[3]+'</span><div class="bar comp"><i style="width:'+r[6]+'%"></i></div></div>'+
+      '<div data-l="Target page"><code></code></div>';
+    d.children[0].firstChild.textContent=r[0];
+    d.children[1].textContent=r[1];
+    d.children[4].firstChild.textContent=r[4];
+    list.appendChild(d);
+  });
+  if(!list.children.length) list.innerHTML='<p style="padding:14px">এই filter-এ কোনো keyword নেই।</p>';
+}
+renderKw('all');
+document.querySelectorAll('.filters button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+    b.setAttribute('aria-pressed','true');renderKw(b.dataset.f);
+  });
+});
+
+var COMP=[
+["Online Science Tools","https://onlinesciencetools.com/tools/phaseportrait","বড় tools site-এর একটা tool page; related-tools internal link","2D preset (center/spiral/saddle/node/pendulum/VdP/predator-prey), nullclines, equilibria+classification, RK4 click trajectory","3D নেই (নিজেরাই বলে), slope-field mode দেখা যায়নি, export দেখা যায়নি","শক্তিশালী: formula, damped-pendulum worked example, ৬টা FAQ, worked solution সহ ৪টা practice problem","দেখা যায়নি"],
+["ODEPLOT","https://www.odeplot.com/system-2d.html","Intent অনুযায়ী আলাদা পেজ — rival-দের মধ্যে সেরা architecture","2D system, second-order, 3D Lorenz/Rössler/Chen, auto parameter slider, brush/zoom/fullscreen, shareable link","প্রতি পেজে পাতলা text, classification গভীরতা অস্পষ্ট, SVG/PDF দেখা যায়নি","FAQ পেজ; copyright/donation সংকেত; worked theory কম","PNG"],
+["Learnbin Lab","https://lab.learnbin.net/tools/vector-field-generator-differential-equation-phase-portrait-plotter/","Subdomain tool page","Particle flow, divergence/curl, SymPy/Pyodide দিয়ে symbolic equilibria, অনেক preset","Python engine ১০–২০ সেকেন্ড setup সতর্কতা; Euler particle (accuracy); 2D only; ভারী পেজ","লম্বা theory/tech-stack text, application, disclaimer; প্রকাশ ২০২৬-০৪-১৫","PDF report দাবি করে"],
+["profpi","https://www.profpi.com/tools/ode-explorer/","একটা tool page","Slope field + phase portrait, click trajectory, equilibria classification, RK4","খুব পাতলা indexable content; preset/export/3D দেখা যায়নি","Engineering দাবিতে trust: whitelisted parser, ২,৬০০+ case-এর fuzz suite","দেখা যায়নি"],
+["Toolipedia","https://toolipedia.app/slope-field-phase-portrait-plotter","একটা combined slope+phase পেজ; “also known as” synonym block","Slope field + phase portrait, y-at-x value, Jacobian classification table, embed code","3D নেই, nullclines/eigenvalues গভীরতা দেখা যায়নি, export দেখা যায়নি","১৫টা FAQ, mistakes section, updated ২০২৬-১২-১৬; free/no-signup/no-watermark বার্তা","Embed; download দেখা যায়নি"],
+["Made Good Designs","https://madegooddesigns.com/tools/vector-field/","একটা print-focused tool page (+ bifurcation পেজ)","Vector/slope/phase preset (১৮টা), RK4 streamline, divergence/curl probe, to-scale axes","Equilibria classification/nullclines/3D দেখা যায়নি; print-first UX","চমৎকার verification table (div/curl বনাম exact, streamline check), computed value সহ preset table","PDF, 300 DPI PNG, SVG"],
+["geekychris","https://geekychris.github.io/tools/ode/","এক পেজ, hash address সহ ৩টা tab","যেকোনো system, Euler/RK4/RK45, nullclines, classified equilibria (saddle-focus সহ), 3D Lorenz/SIR, slope+Euler বনাম exact, energy drift, documented share-link format","Hash tab দুর্বল SEO URL; personal GitHub Pages host; SVG/PDF নেই","গভীর সৎ সীমা (stiff system, centre undecidable), তারিখ Oct 2026, feedback link","CSV, PNG"],
+["Shelvean","https://shelvean.github.io/math-tools/nonlinearphaseportraits.html","৯১-tool catalog-এর একটা tool","Vector field, nullclines, equilibria, trajectory, solver/step control","Tool page-এ ব্যাখ্যামূলক text কম; এই পেজে 2D only; export দেখা যায়নি","Citation block + Zenodo DOI, named author; catalog বিস্তার = internal-link authority","দেখা যায়নি"],
+["fibub","https://www.fibub.com/science/ode-solver/","Tool অনুযায়ী আলাদা পেজ (ODE, vector, LV, chaos, continuation…)","RK4/RK45 “as SciPy”, phase portrait+nullclines, equilibria+eigenvalues, bifurcation sweep + continuation (fold/Hopf), basins of attraction, Poincaré map","ঘন/overwhelming পেজ; ODE পেজে SVG দেখা যায়নি","শক্তিশালী validation গল্প: SciPy/NumPy তুলনা, worked VdP/Hopf/pitchfork সংখ্যা, changelog/GitHub, offline/privacy test","CSV; কিছু পেজে report format"]
+];
+var cl=document.getElementById('complist');
+COMP.forEach(function(c,i){
+  var d=document.createElement('details');d.className='comp';if(i===0)d.open=true;
+  d.innerHTML='<summary><span class="name"></span><span class="tag">export: '+c[6]+'</span></summary><div class="body">'+
+  '<p><b>কাঠামো:</b> '+c[2]+'</p><p><span class="strong">আছে:</span> '+c[3]+'</p>'+
+  '<p><span class="weak">নেই / দুর্বল:</span> '+c[4]+'</p><p><b>Content ও trust:</b> '+c[5]+'</p>'+
+  '<p class="src">Source: <a href="'+c[1]+'">'+c[1]+'</a> (পড়া ২০২৬-১২-২১)</p></div>';
+  d.querySelector('.name').textContent=c[0];
+  cl.appendChild(d);
+});
+
+document.querySelectorAll('.tabs button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+    b.setAttribute('aria-pressed','true');
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.p)});
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+PhaseLab — দুই রিপোর্ট মিলিয়ে Final P0 Spec (২১ ডিসেম্বর ২০২৬, recheck-এর পর)
+
+==================================================
+আগে সত্যি অবস্থান (recheck-এ যাচাই করা)
+==================================================
+- "PhaseLab ইতিমধ্যে Google-এ ২ নম্বরে" — প্রমাণিত নয়। একই search আবার চালিয়ে
+  প্রথম ফলগুলোতে PhaseLab পাওয়া যায়নি। আসল প্রমাণ হবে Search Console-এর
+  position data। আমরা পেছন থেকে শুরু করছি — কিন্তু সামনের সবাই ছোট tool site
+  (Toolipedia, Online Science Tools, geekychris), Wolfram/GeoGebra-র মতো দৈত্য নয়,
+  তাই ধরা সম্ভব।
+- Live site-এ এখন: sitemap-এ মাত্র ১টা URL, soft-404 এখনো আছে (ভুল URL-এও 200)।
+  Code-এ slope field, Newton equilibrium finder, separatrix, embed,
+  TikZ/Python export — কিছুই নেই। Slider, nullclines, eigenvalue, Poincaré আছে।
+- সবচেয়ে শক্ত competitor geekychris: ওর কাছে 3D + nullclines + Newton
+  equilibrium + slope field ইতিমধ্যে একসাথে আছে। runcell.dev-ও slope field +
+  Newton + Jacobian classification দেয়। Toolipedia দেয় embed, Made Good দেয়
+  PDF/SVG export। অর্থাৎ শুধু একটা feature যোগ করলেই জেতা যাবে না —
+  feature + আলাদা page + documentation, তিনটাই লাগবে।
+- Helium রিপোর্ট থেকে নেওয়ার মতো: Strogatz অধ্যায় ধরে feature সাজানো
+  (1D phase line, separatrix, centre সতর্কতা, potential well) আর
+  TikZ/Python code export-এর আইডিয়া।
+
+==================================================
+আমার সুপারিশ: কোনটা আগে
+==================================================
+প্রথমে Batch A (page architecture), তারপর Batch B (slope field)।
+কারণ: sitemap-এ ১টা URL থাকলে নতুন feature বানালেও Google সেটাকে আলাদা
+page হিসেবে index করবে না — feature-এর SEO লাভ পাওয়া যাবে না।
+Architecture ঠিক হলে slope field-এর নিজের page (/slope-field/) সরাসরি
+"slope field generator" keyword-এর জন্য লড়তে পারবে।
+তবে দুটো batch-এরই spec নিচে তৈরি — তুমি চাইলে উল্টো ক্রমেও শুরু করা যায়।
+
+==================================================
+Batch A — আলাদা page architecture (/examples/ + /guides/)
+==================================================
+লক্ষ্য: এক-URL ceiling ভাঙা। প্রতিটা preset/topic-এর নিজের আসল page।
+
+প্রথম ব্যাচের page (৪টা দিয়ে শুরু, পরে বাড়বে):
+1. /examples/van-der-pol/        — Van der Pol phase portrait
+2. /examples/lotka-volterra/     — Lotka–Volterra phase portrait
+3. /examples/lorenz-attractor-3d/ — Lorenz attractor 3D
+4. /guides/jacobian-linearization/ — Jacobian ও linearization গাইড
+
+প্রতিটা page-এ থাকতে হবে:
+- নিজের <title>, meta description, canonical (নিজের URL-এর দিকে)
+- Tool-টা ওই preset দিয়ে preload করা অবস্থায়
+- ব্যাখ্যা: system-টা কী, equation, parameter বদলালে কী হয়
+- একটা worked example (সংখ্যা দিয়ে, ধাপে ধাপে)
+- FAQ (৩–৫টা প্রশ্ন, যেগুলো ছাত্ররা আসলে search করে)
+- Homepage ও অন্য example page-এর দিকে internal link
+
+সাথে:
+- sitemap.xml-এ সব নতুন page যোগ করা
+- প্রতিটা page যেন server থেকে আসল HTML পাঠায় (শুধু JS দিয়ে title বদলালে
+  Google/Bing-এর কাছে সব page একই দেখায় — আগের duplicate canonical সমস্যাটাই
+  আবার হবে)
+- Soft-404 ঠিক করা: ভুল URL-এ আসল 404 status (তুমি বলেছিলে এখন থাক —
+  architecture-এর কাজের সময় একসাথে সেরে ফেলা সস্তা, সিদ্ধান্ত তোমার)
+
+নিজে যাচাই করার test (কাজ শেষে):
+[ ] প্রতিটা page খুলে view-source-এ আলাদা title ও canonical দেখা যায়
+[ ] sitemap.xml-এ homepage + ৪টা নতুন URL আছে
+[ ] ভুল URL (যেমন /examples/xyz/) দিলে 404 আসে, 200 নয়
+[ ] Search Console-এ প্রতিটা URL আলাদাভাবে URL Inspection-এ "indexable" দেখায়
+
+==================================================
+Batch B — Slope field mode + equilibrium finder
+==================================================
+লক্ষ্য: সবচেয়ে বড় missing feature; "slope field generator" আলাদা বড়
+keyword (AP Calculus-এর ছাত্ররাই মূল traffic)।
+
+Feature spec:
+- 1D mode: dy/dx = f(x, y) — slope field আঁকা, click করে solution curve
+- 2D mode-এর সাথে toggle: Phase Portrait | Slope Field | 1D Phase Line
+- Newton method দিয়ে equilibrium point খোঁজা (একাধিক starting point থেকে,
+  যাতে root miss না হয়), প্রতিটার Jacobian + eigenvalue + classification
+  (node/saddle/spiral/centre) টেবিল আকারে
+- সতর্কতা যেখানে দরকার: centre হলে "linearization দিয়ে নিশ্চিত বলা যায় না"
+  লিখে দেওয়া; degenerate ক্ষেত্রে ভুল classification না দেখানো
+  (ভুল উত্তর ছাত্রের বিশ্বাস নষ্ট করে — correctness-ই এখানে trust)
+- Export: SVG + PNG, আর Python (Matplotlib) ও LaTeX (TikZ) code export —
+  এটা competitor-দের কারো কাছেই ঠিকমতো নেই, assignment/report-এ সরাসরি
+  ব্যবহার করা যায় বলেই ছাত্ররা ফিরে আসবে
+- নিজের page: /slope-field/ (Batch A-র architecture-এর ওপর), নিজের
+  title/canonical/ব্যাখ্যা/FAQ সহ
+
+নিজে যাচাই করার test (কাজ শেষে):
+[ ] dy/dx = x + y দিলে slope field ঠিক আঁকে, click-এ solution curve আসে
+[ ] Van der Pol-এ equilibrium (0,0) খুঁজে পায়, classification ঠিক দেখায়
+[ ] Centre উদাহরণে (x' = -y, y' = x) সতর্কবার্তা দেখায়, জোর করে "stable" বলে না
+[ ] SVG export খুললে ছবি ভাঙে না; Python code চালালে একই ছবি আসে
+[ ] /slope-field/ page-এর title/canonical homepage থেকে আলাদা
+
+==================================================
+এরপরের ধাপ (P1, এখন নয়)
+==================================================
+- Embed code (শিক্ষক/blog-এর জন্য) — Toolipedia-র সুবিধা ধরা
+- Separatrix আঁকা, potential well (Strogatz ধারা)
+- আরও example page (saddle, sink, Rössler, nullclines calculator)
+- Backlink: GitHub README, নিজের YouTube description, tool directory,
+  skrafi.dev থেকে descriptive anchor text-এ link
+- প্রতি সপ্তাহে Search Console: impression আছে click নেই → title ঠিক করা;
+  position 8–20 → content/link বাড়ানো
+
+সৎ সময়সীমা: long-tail page-এ প্রথম পেজ সপ্তাহ–মাসের মধ্যে সম্ভব;
+"phase portrait plotter" head keyword-এ #1 হতে content + backlink + সময়
+লাগবে (আনুমানিক ৩–১২ মাস), guarantee দেওয়া যায় না।
