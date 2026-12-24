@@ -138,3 +138,13 @@ test('injectSeoHead ignores invalid verification tokens and escapes script tags 
   const serialized = serializeJsonLd({ note: '</script><script>' });
   assert.ok(!serialized.includes('</script>'));
 });
+
+// Soft-404 guard: Vercel must not use a framework SPA fallback, otherwise
+// unknown paths return the homepage with HTTP 200 instead of public/404.html.
+import { readFileSync as readFileSyncForVercel } from 'node:fs';
+test('vercel.json disables framework SPA fallback so 404.html is served', () => {
+  const config = JSON.parse(readFileSyncForVercel(new URL('../vercel.json', import.meta.url), 'utf8'));
+  assert.equal(config.framework, null);
+  assert.equal(config.outputDirectory, 'public');
+  assert.ok(!config.rewrites?.some((r) => r.destination === '/index.html'));
+});
