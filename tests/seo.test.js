@@ -148,3 +148,18 @@ test('vercel.json disables framework SPA fallback so 404.html is served', () => 
   assert.equal(config.outputDirectory, 'public');
   assert.ok(!config.rewrites?.some((r) => r.destination === '/index.html'));
 });
+
+// Vercel Web Analytics guard: every real page must load the insights script
+// (same-origin, allowed by CSP script-src/connect-src 'self').
+import { readdirSync } from 'node:fs';
+test('all public pages include Vercel Web Analytics script', () => {
+  const skip = new Set(['embed/index.html', 'assets/aistudio/PhaseLab_Rank_1_Plan_9f5bf3f5.html']);
+  const walk = (dir, prefix = '') => readdirSync(new URL(`../public/${dir}`, import.meta.url), { withFileTypes: true })
+    .flatMap((e) => e.isDirectory() ? walk(`${dir}${e.name}/`, `${prefix}${e.name}/`) : [`${prefix}${e.name}`]);
+  const pages = walk('').filter((p) => p.endsWith('.html') && !skip.has(p));
+  assert.ok(pages.length >= 27);
+  for (const page of pages) {
+    const html = readFileSyncForVercel(new URL(`../public/${page}`, import.meta.url), 'utf8');
+    assert.ok(html.includes('<script defer src="/_vercel/insights/script.js"></script>'), page);
+  }
+});
